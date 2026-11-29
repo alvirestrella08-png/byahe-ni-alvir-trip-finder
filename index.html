@@ -111,11 +111,11 @@
             animation: receiptUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes modalPop {
-            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
         .modal-pop {
-            animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
         @keyframes confettiDrift {
             0% { opacity: 0; transform: translateY(-10px) rotate(0deg); }
@@ -206,6 +206,11 @@
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
 
+    <!-- 3-Step Onboarding Welcome Banner Overlay -->
+    <div id="onboardingOverlay" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div id="onboardingBox" class="modal-pop w-full max-w-2xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto"></div>
+    </div>
+
     <!-- Extra-Large Wildlife Animation Stage -->
     <div id="wildlifeStage" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center overflow-hidden bg-slate-900/20 backdrop-blur-[1px]"></div>
 
@@ -235,6 +240,12 @@
             </div>
 
             <div class="flex items-center gap-2">
+                <button type="button" onclick="reopenIntro()"
+                    class="px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs font-extrabold text-phBlue flex items-center gap-1.5 transition">
+                    <span>👋</span>
+                    <span>Meet Alvir</span>
+                </button>
+
                 <button type="button" id="btnSound" onclick="toggleSound()"
                     class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition"
                     aria-label="Toggle Sound Effects">
@@ -463,6 +474,10 @@
 
     <script>
         const state = {
+            introStep: 1,
+            introOpen: true,
+            accessType: 'friend',
+            referrerName: '',
             lang: 'tl',
             step: 1,
             totalPax: 2,
@@ -668,6 +683,310 @@
 
         function t() {
             return I18N[state.lang];
+        }
+
+        function checkIconSvg(bgClass = 'bg-phBlue', strokeColor = '#FFFFFF') {
+            return `
+                <span class="w-6 h-6 rounded-lg ${bgClass} inline-flex items-center justify-center shrink-0 shadow-2xs">
+                    <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="${strokeColor}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="4.5 10.5 8.5 14.5 15.5 6.5"></polyline>
+                    </svg>
+                </span>
+            `;
+        }
+
+        function renderOnboarding() {
+            const overlay = document.getElementById('onboardingOverlay');
+            const box = document.getElementById('onboardingBox');
+            if (!overlay || !box) return;
+
+            if (!state.introOpen) {
+                overlay.classList.add('hidden');
+                return;
+            }
+            overlay.classList.remove('hidden');
+
+            if (state.introStep === 1) {
+                box.className = 'modal-pop w-full max-w-xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
+                box.innerHTML = `
+                    <div class="bg-gradient-to-r from-phBlue via-phBlueDark to-phBlue text-white px-6 py-5 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+                            <div class="w-1/2 bg-phYellow"></div>
+                            <div class="w-1/2 bg-phRed"></div>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
+                            Welcome · 1 of 3
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2.5 leading-snug">
+                            Welcome to my personalized travel assessment guide!
+                        </h2>
+                        <p class="text-xs text-blue-200 font-medium mt-1">
+                            Your Personalized Travel Assessment Guide
+                        </p>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="p-4 rounded-2xl bg-blue-50/75 border border-blue-200/80 space-y-1.5">
+                            <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
+                                Ginawa ko 'to para mas natin malaman kung anong pinaka-swak na trip for you :)
+                            </p>
+                            <p class="text-xs font-medium text-slate-500">
+                                I created this so we can easily find the best-fit trip tailored for you :)
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+                                ${checkIconSvg('bg-phBlue', '#FFFFFF')}
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Swak sa Budget at Pacing</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Tailored to your budget & group pace</div>
+                                </div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
+                                ${checkIconSvg('bg-phRed', '#FFFFFF')}
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Mabilis at Walang Hassle</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Quick step-by-step assessment</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-500">Step 1 of 3 · Welcome</span>
+                        <button type="button" onclick="nextIntroStep()"
+                            class="px-6 py-2.5 rounded-2xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                            OK →
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (state.introStep === 2) {
+                const isFriend = state.accessType === 'friend';
+                const canProceed = isFriend || state.referrerName.trim().length > 0;
+                box.className = 'modal-pop w-full max-w-xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
+                box.innerHTML = `
+                    <div class="bg-gradient-to-r from-phBlue via-phBlueDark to-phBlue text-white px-6 py-5 relative overflow-hidden">
+                        <div class="absolute top-0 left-0 right-0 h-1.5 flex">
+                            <div class="w-1/2 bg-phRed"></div>
+                            <div class="w-1/2 bg-phYellow"></div>
+                        </div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
+                            Exclusive Access · 2 of 3
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2.5 leading-snug">
+                            Exclusive Booking for Friends & Friends of Friends
+                        </h2>
+                        <p class="text-xs text-blue-200 font-medium mt-1">
+                            Eksklusibo lang ito para sa mga kaibigan at kakilala ni Alvir
+                        </p>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" onclick="setAccessType('friend')"
+                                class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${isFriend ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                ${checkIconSvg(isFriend ? 'bg-phBlue' : 'bg-slate-200', isFriend ? '#FFFFFF' : '#64748B')}
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Direct Friend ni Alvir</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Personal friend / direct contact</div>
+                                </div>
+                            </button>
+
+                            <button type="button" onclick="setAccessType('referral')"
+                                class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${!isFriend ? 'border-phRed bg-red-50/60' : 'border-slate-200 bg-white hover:border-phRed/40'}">
+                                ${checkIconSvg(!isFriend ? 'bg-phRed' : 'bg-slate-200', !isFriend ? '#FFFFFF' : '#64748B')}
+                                <div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Friend of a Friend / Referred</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Ni-refer ng common friend</div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <label for="referrerInput" class="block text-xs sm:text-sm font-extrabold text-slate-900">
+                                Sino ang nag-refer o common friend natin?
+                                <span class="font-medium text-slate-500 text-xs">
+                                    ${isFriend ? '(Optional kung direct friend)' : '(Required)'}
+                                </span>
+                            </label>
+                            <p class="text-[11px] text-slate-500">
+                                Type the name of whoever referred you or our common friend
+                            </p>
+                            <input id="referrerInput" type="text"
+                                value="${state.referrerName.replace(/"/g, '&quot;')}"
+                                oninput="updateReferrerName(this.value)"
+                                placeholder="Hal. Joyce Santos / pangalan ng nag-refer..."
+                                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-phBlue" />
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                        <button type="button" onclick="prevIntroStep()"
+                            class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100">
+                            ← Back
+                        </button>
+                        <button type="button" id="introStep2OkBtn" ${canProceed ? '' : 'disabled'} onclick="nextIntroStep()"
+                            class="px-6 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition ${canProceed ? 'bg-phBlue hover:bg-phBlueDark text-white shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                            OK →
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Banner 3: Meet the Owner (1/3 Left Photo Column, 2/3 Right Content Column)
+            box.className = 'modal-pop w-full max-w-4xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
+            box.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3">
+                    <!-- Left 1/3 Column: Full Vertical Photo -->
+                    <div class="md:col-span-1 relative min-h-[260px] md:min-h-full bg-phBlueDark overflow-hidden">
+                        <img src="1000034697.jpg" alt="Alvir Estrada Estrella"
+                            class="w-full h-full object-cover object-center absolute inset-0" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/15 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 right-4 text-white">
+                            <span class="inline-block px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
+                                Meet the Owner · 3 of 3
+                            </span>
+                            <div class="text-lg font-extrabold tracking-tight mt-1.5 leading-tight">Alvir Estrella</div>
+                            <div class="text-[11px] text-slate-200 font-medium">Freediver · Travel Coordinator</div>
+                        </div>
+                    </div>
+
+                    <!-- Right 2/3 Column: Details & Checkmark Highlights -->
+                    <div class="md:col-span-2 flex flex-col justify-between">
+                        <div>
+                            <div class="bg-gradient-to-r from-phBlue to-phBlueDark text-white px-6 py-4 border-b border-blue-900/40">
+                                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+                                    Meet the Owner, Alvir
+                                </h2>
+                                <p class="text-xs text-blue-200 font-semibold mt-0.5">
+                                    Freediver · Travel Coordinator · Your Personal Trip Buddy
+                                </p>
+                            </div>
+
+                            <div class="p-5 sm:p-6 space-y-4">
+                                <div class="p-4 rounded-2xl bg-blue-50/75 border border-blue-200/80 space-y-1.5">
+                                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-phRed">
+                                        Bakit Bumabalik ang mga Kaibigan at Kliyente · Why Clients Keep Coming Back
+                                    </div>
+                                    <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                                        Madaling kausap, transparent, at talagang mahilig mag-travel at mag-freedive—tinuturing ni Alvir ang bawat solo traveler, barkada, at pamilya na parang personal na kaibigan.
+                                    </p>
+                                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                                        Approachable, transparent, and genuinely passionate about travel and freediving—Alvir treats solo travelers, barkadas, and families like personal friends with honest pricing, practical flight-timing advice, and realistic itineraries.
+                                    </p>
+                                </div>
+
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phBlue', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Smart Itinerary & Energy Guide</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Malinaw na gabay sa pagod at pacing para swak sa schedule ng grupo.
+                                            </p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Clear daily fatigue/energy guidance.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phRed', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">First-Hand Experience</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Bawat tour at ruta ay personal nang napuntahan at subok na kasama ang trusted local operators.
+                                            </p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Personally explored & partnered with trusted operators.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phBlue', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">On-Tour Photo & Guide Option</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Pwedeng sumama para mag-guide at mag-picture sa buong tour kapag ni-request.
+                                            </p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Available to join, guide & take photos upon request.</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
+                                        ${checkIconSvg('bg-phRed', '#FFFFFF')}
+                                        <div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Budget to Midrange Options</div>
+                                            <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
+                                                Malinaw na pagpipilian mula Budget B at Budget A hanggang Midrange Hotel.
+                                            </p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5">Clear choices from Budget B/A up to Midrange.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+                            <button type="button" onclick="prevIntroStep()"
+                                class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 font-bold text-xs hover:bg-slate-100">
+                                ← Back
+                            </button>
+                            <button type="button" onclick="finishOnboarding()"
+                                class="px-6 py-2.5 rounded-2xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
+                                Simulan ang Trip Assessment →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function nextIntroStep() {
+            if (state.introStep === 2 && state.accessType === 'referral' && !state.referrerName.trim()) return;
+            if (state.introStep < 3) {
+                state.introStep++;
+                renderOnboarding();
+            } else {
+                finishOnboarding();
+            }
+        }
+
+        function prevIntroStep() {
+            if (state.introStep > 1) {
+                state.introStep--;
+                renderOnboarding();
+            }
+        }
+
+        function setAccessType(type) {
+            state.accessType = type;
+            renderOnboarding();
+        }
+
+        function updateReferrerName(val) {
+            state.referrerName = val;
+            const btn = document.getElementById('introStep2OkBtn');
+            if (btn) {
+                const ok = state.accessType === 'friend' || state.referrerName.trim().length > 0;
+                btn.disabled = !ok;
+                btn.className = ok
+                    ? 'px-6 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-phBlue hover:bg-phBlueDark text-white shadow-sm'
+                    : 'px-6 py-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition bg-slate-200 text-slate-400 cursor-not-allowed';
+            }
+        }
+
+        function finishOnboarding() {
+            state.introOpen = false;
+            renderOnboarding();
+        }
+
+        function reopenIntro() {
+            state.introStep = 1;
+            state.introOpen = true;
+            renderOnboarding();
         }
 
         function getAudioCtx() {
@@ -976,14 +1295,12 @@
                         <rect width="400" height="162" fill="url(#twSky)"/>
                         <circle cx="322" cy="40" r="17" fill="#FCD116"/>
                         <rect y="162" width="400" height="48" fill="#1E293B"/>
-                        <!-- Taipei 101 Inspired Spire -->
                         <rect x="188" y="24" width="24" height="138" fill="#0EA5E9" stroke="#F8FAFC" stroke-width="1.5"/>
                         <polygon points="182,58 218,58 212,42 188,42" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
                         <polygon points="180,82 220,82 214,66 186,66" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
                         <polygon points="178,106 222,106 216,90 184,90" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
                         <polygon points="176,130 224,130 218,114 182,114" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
                         <line x1="200" y1="8" x2="200" y2="24" stroke="#FCD116" stroke-width="3"/>
-                        <!-- Jiufen Red Lanterns -->
                         <ellipse cx="96" cy="72" rx="11" ry="14" fill="#CE1126" stroke="#FCD116" stroke-width="1.5"/>
                         <ellipse cx="132" cy="54" rx="9" ry="12" fill="#CE1126" stroke="#FCD116" stroke-width="1.5"/>
                         <ellipse cx="278" cy="66" rx="11" ry="14" fill="#CE1126" stroke="#FCD116" stroke-width="1.5"/>
@@ -1253,7 +1570,6 @@
             render();
         }
 
-        // Step 5 Duration Selection with 3D2N Warning Pop-Up Banner
         function selectDuration(code) {
             if (code === '3D2N') {
                 state.duration = '3D2N';
@@ -1439,11 +1755,15 @@
                     : 'No, di ako maselan (Standard lang \'to)';
 
             const scopeLabel = state.destTab === 'intl' ? 'International' : 'Local (Philippines)';
+            const accessLabel = state.accessType === 'friend'
+                ? `Direct Friend${state.referrerName.trim() ? ` (${state.referrerName.trim()})` : ''}`
+                : `Referred by ${state.referrerName.trim()}`;
 
             return [
                 '================================',
                 '      ALVIR\'S TRIP PLANNER',
                 '================================',
+                `Access    : ${accessLabel}`,
                 `Lang Mode : ${state.lang.toUpperCase()}`,
                 `Total Pax : ${state.totalPax}`,
                 `Breakdown : ${state.adults} Adults (18-59)`,
@@ -1702,7 +2022,6 @@
                         <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s7Title}</h2>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s7Sub}</p>
 
-                        <!-- Local vs International Sub-Tabs -->
                         <div class="mt-3 grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
                             <button type="button" onclick="setDestTab('local')"
                                 class="py-2 px-3 rounded-xl text-xs font-extrabold transition ${state.destTab === 'local' ? 'bg-phBlue text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
@@ -1815,6 +2134,7 @@
         }
 
         function render() {
+            renderOnboarding();
             renderStepStrip();
             renderSlideshow();
             renderLiveSnapshot();
