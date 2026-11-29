@@ -3,26 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Byahe ni Alvir + Trip Finder</title>
+    <title>PH FLAGSHIP — Premium Cinematic Jeepney Experience</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Rubik+Marker+Hatch&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        route: ['"Oswald"', 'sans-serif'],
+                        route: ['"Rubik Marker Hatch"', '"Oswald"', 'sans-serif'],
+                        signboard: ['"Oswald"', '"Rubik Marker Hatch"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
                         phBlue: '#0038A8',
-                        phBlueDark: '#002776',
+                        phBlueDark: '#00236B',
                         phRed: '#CE1126',
-                        phRedDark: '#9E0B1B',
+                        phRedDark: '#960A19',
                         phYellow: '#FCD116',
+                        obsidian: '#070B14',
+                        cabin: '#0E1626',
                     }
                 }
             }
@@ -30,55 +33,154 @@
     </script>
     <style>
         body {
-            background: linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 50%, #FEF9C3 100%);
-            color: #0F172A;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(0, 56, 168, 0.28), transparent 42%),
+                radial-gradient(circle at 85% 18%, rgba(206, 17, 38, 0.22), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(252, 209, 22, 0.14), transparent 45%),
+                linear-gradient(160deg, #060911 0%, #0C1322 52%, #070B14 100%);
+            color: #F8FAFC;
+        }
+        .signboard-font {
+            font-family: 'Rubik Marker Hatch', 'Oswald', sans-serif;
+            letter-spacing: 0.04em;
         }
         .route-badge {
             font-family: 'Oswald', sans-serif;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             text-transform: uppercase;
+        }
+        .chrome-panel {
+            background: linear-gradient(180deg, rgba(17, 26, 46, 0.94) 0%, rgba(10, 15, 28, 0.96) 100%);
+            border: 1px solid rgba(226, 232, 240, 0.18);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                0 18px 40px -18px rgba(0, 0, 0, 0.85);
+        }
+        .chrome-trim {
+            background: linear-gradient(90deg, #64748B 0%, #F8FAFC 22%, #94A3B8 50%, #F8FAFC 78%, #475569 100%);
         }
         .thin-scroll::-webkit-scrollbar {
             width: 6px;
             height: 6px;
         }
         .thin-scroll::-webkit-scrollbar-track {
-            background: transparent;
+            background: rgba(15, 23, 42, 0.4);
         }
         .thin-scroll::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
+            background: rgba(148, 163, 184, 0.45);
             border-radius: 9999px;
         }
         @keyframes flagWave {
             0%, 100% { transform: skewY(0deg) scaleX(1); }
-            50% { transform: skewY(-2.5deg) scaleX(0.97); }
+            50% { transform: skewY(-3deg) scaleX(0.96); }
         }
         .animate-flag {
             transform-origin: left center;
             animation: flagWave 2.6s ease-in-out infinite;
         }
         @keyframes slideFade {
-            from { opacity: 0.45; transform: scale(1.015); }
+            from { opacity: 0.35; transform: scale(1.02); }
             to { opacity: 1; transform: scale(1); }
         }
         .slide-enter {
-            animation: slideFade 0.35s ease-out forwards;
+            animation: slideFade 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes jeepBob {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-2.5px) rotate(-0.8deg); }
+        }
+        .jeep-bob {
+            animation: jeepBob 1.1s ease-in-out infinite;
+        }
+        @keyframes sparklePulse {
+            0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+        }
+        .eye-sparkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparklePulse 0.85s ease-in-out infinite;
+        }
+        @keyframes batokHandStroke {
+            0% { transform: translate(18px, -10px) rotate(-14deg); }
+            25% { transform: translate(-12px, 8px) rotate(-22deg); }
+            50% { transform: translate(14px, 14px) rotate(-12deg); }
+            75% { transform: translate(-14px, -6px) rotate(-20deg); }
+            100% { transform: translate(18px, -10px) rotate(-14deg); }
+        }
+        .batok-hand-anim {
+            transform-box: fill-box;
+            transform-origin: 70% 80%;
+            animation: batokHandStroke 2.2s ease-in-out infinite;
+        }
+        @keyframes receiptUnfold {
+            0% { opacity: 0; transform: translateY(-24px) scaleY(0.15); transform-origin: top center; }
+            65% { opacity: 1; transform: translateY(4px) scaleY(1.02); transform-origin: top center; }
+            100% { opacity: 1; transform: translateY(0px) scaleY(1); transform-origin: top center; }
+        }
+        .receipt-unfold {
+            animation: receiptUnfold 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes confettiDrift {
+            0% { opacity: 0; transform: translateY(-12px) rotate(0deg); }
+            20% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(46px) rotate(140deg); }
+        }
+        .confetti-piece {
+            animation: confettiDrift 2.2s ease-out infinite;
+        }
+        @keyframes animalCinema {
+            0% {
+                opacity: 0;
+                transform: translate(-18vw, 24vh) scale(0.42);
+            }
+            28% {
+                opacity: 1;
+                transform: translate(0vw, 0vh) scale(1.06);
+            }
+            42% {
+                opacity: 1;
+                transform: translate(0vw, -4px) scale(1.08) rotate(-2deg);
+            }
+            68% {
+                opacity: 1;
+                transform: translate(0vw, 0vh) scale(1.06) rotate(1.5deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(22vw, -16vh) scale(0.72);
+            }
+        }
+        .animal-cinema-run {
+            animation: animalCinema 2.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes saluteArmWave {
+            0%, 35%, 75%, 100% { transform: rotate(0deg); }
+            50%, 62% { transform: rotate(-34deg); }
+        }
+        .salute-limb {
+            transform-box: fill-box;
+            transform-origin: left center;
+            animation: saluteArmWave 2.45s ease-in-out forwards;
         }
     </style>
 </head>
-<body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
+<body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden selection:bg-phYellow selection:text-slate-950">
 
-    <!-- Top Pinas Flagship Bar -->
-    <header class="bg-white/95 backdrop-blur border-b-2 border-phBlue px-4 sm:px-6 py-3 sticky top-0 z-30">
-        <div class="absolute top-0 left-0 right-0 h-1 flex">
+    <!-- Wildlife Transition Layer (No Labels, No Species Names, No Salute Text) -->
+    <div id="wildlifeStage" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center overflow-hidden bg-slate-950/35 backdrop-blur-[1.5px]"></div>
+
+    <!-- Top PH FLAGSHIP Bar -->
+    <header class="chrome-panel border-b border-white/15 px-4 sm:px-6 py-3 sticky top-0 z-30">
+        <div class="absolute top-0 left-0 right-0 h-1.5 flex">
             <div class="w-1/2 bg-phBlue"></div>
             <div class="w-1/2 bg-phRed"></div>
         </div>
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="flex items-center shrink-0">
-                    <div class="w-0.5 h-7 bg-slate-800"></div>
-                    <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag">
+                    <div class="w-1 h-8 rounded-full chrome-trim"></div>
+                    <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag ml-0.5 rounded-[2px] shadow">
                         <rect width="42" height="13" fill="#0038A8"/>
                         <rect y="13" width="42" height="13" fill="#CE1126"/>
                         <polygon points="0,0 20,13 0,26" fill="#FFFFFF"/>
@@ -86,47 +188,107 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-xl tracking-tight text-phBlue leading-none">
-                        Byahe ni Alvir <span class="text-phRed">+</span> <span class="text-slate-900">Trip Finder</span>
-                    </h1>
-                    <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Philippine Flagship Travel Concierge</p>
+                    <div class="flex items-center gap-2">
+                        <h1 class="signboard-font text-lg sm:text-2xl tracking-wide text-phYellow drop-shadow leading-none">
+                            PH FLAGSHIP
+                        </h1>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-phRed text-white text-[10px] font-extrabold uppercase tracking-wider">
+                            Jeepney Route
+                        </span>
+                    </div>
+                    <p class="text-[11px] font-semibold text-slate-300 mt-0.5">Premium Cinematic Jeepney Experience</p>
                 </div>
             </div>
 
-            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
-                <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
-                <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
+            <div class="flex items-center gap-2">
+                <button type="button" id="btnSound" onclick="toggleSound()"
+                    class="px-3 py-1.5 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-xs font-extrabold text-phYellow flex items-center gap-1.5 transition"
+                    aria-label="Toggle Sound Effects">
+                    <span id="soundIcon">🔊</span>
+                    <span id="soundLabel">SFX ON</span>
+                </button>
+
+                <div class="flex items-center rounded-xl border border-white/20 bg-slate-900/90 p-0.5 text-xs font-bold">
+                    <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
+                    <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-300 hover:bg-white/10 transition">English</button>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Progress & Stepper -->
+    <!-- Jeepney-Themed Progress Route Bar -->
     <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
-        <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden mb-2.5">
-            <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-300" style="width: 12%"></div>
+        <div class="chrome-panel rounded-2xl p-3 sm:px-4 relative overflow-hidden">
+            <div class="flex items-center justify-between text-[11px] font-bold text-slate-300 mb-2">
+                <span class="route-badge text-phYellow">Jeepney Route Progress</span>
+                <span id="routePercentText" class="font-mono text-xs text-white">11%</span>
+            </div>
+
+            <!-- Route Track + Moving Jeepney -->
+            <div class="relative h-9 flex items-center mb-2">
+                <div class="w-full h-1.5 rounded-full bg-slate-800 border border-white/10 overflow-hidden">
+                    <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 11%"></div>
+                </div>
+
+                <!-- Finish Line Banner -->
+                <div id="finishFlag" class="absolute right-0 top-1/2 -translate-y-1/2 flex flex-col items-center z-10">
+                    <span class="px-1.5 py-0.5 rounded bg-phRed text-phYellow font-mono text-[9px] font-bold border border-phYellow/60">FIN</span>
+                </div>
+
+                <!-- Miniature Philippine Jeepney Indicator -->
+                <div id="jeepneyMover" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 ease-out z-20 jeep-bob" style="left: 11%;">
+                    <svg viewBox="0 0 64 34" class="w-12 h-7 drop-shadow-[0_4px_10px_rgba(252,209,22,0.45)]">
+                        <!-- Canopy / Sunroof -->
+                        <path d="M8,12 L15,5 L46,5 L54,12 Z" fill="#FCD116" stroke="#F8FAFC" stroke-width="1.2"/>
+                        <!-- Jeepney Body -->
+                        <rect x="6" y="12" width="50" height="14" rx="3" fill="#0038A8" stroke="#E2E8F0" stroke-width="1.3"/>
+                        <!-- Red Side Stripe -->
+                        <rect x="6" y="18" width="50" height="4" fill="#CE1126"/>
+                        <!-- Front Grille / Chrome -->
+                        <rect x="54" y="13" width="4" height="12" rx="1" fill="#E2E8F0"/>
+                        <!-- Windshield -->
+                        <polygon points="44,13 52,13 54,18 44,18" fill="#BAE6FD"/>
+                        <!-- Wheels -->
+                        <circle cx="17" cy="27" r="5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
+                        <circle cx="17" cy="27" r="2" fill="#FCD116"/>
+                        <circle cx="46" cy="27" r="5" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.6"/>
+                        <circle cx="46" cy="27" r="2" fill="#FCD116"/>
+                    </svg>
+                </div>
+
+                <!-- Finish Celebratory Sparkles -->
+                <div id="finishCelebration" class="hidden pointer-events-none absolute inset-0 overflow-hidden">
+                    <span class="confetti-piece absolute right-6 top-0 w-2 h-2 rounded-xs bg-phYellow" style="animation-delay:0s"></span>
+                    <span class="confetti-piece absolute right-12 top-1 w-2 h-2 rounded-full bg-phRed" style="animation-delay:0.25s"></span>
+                    <span class="confetti-piece absolute right-4 top-2 w-2 h-2 rounded-xs bg-sky-300" style="animation-delay:0.5s"></span>
+                    <span class="confetti-piece absolute right-16 top-0 w-2 h-2 rounded-full bg-white" style="animation-delay:0.75s"></span>
+                </div>
+            </div>
+
+            <!-- Interactive Station Signboards -->
+            <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-1"></div>
         </div>
-        <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-2"></div>
     </div>
 
     <!-- Split-Screen Flagship Workspace -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-3 pb-8">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 pb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
             <!-- Left Column: Live Destination Showcase & Slideshow -->
-            <section class="lg:col-span-5 bg-white rounded-3xl border-2 border-phBlue/25 shadow-md overflow-hidden flex flex-col justify-between">
+            <section class="lg:col-span-5 chrome-panel rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div>
-                    <div class="p-3.5 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/90">
+                    <div class="p-3.5 border-b border-white/10 flex items-center justify-between gap-2 bg-slate-950/60">
                         <div class="flex items-center gap-1.5">
-                            <button type="button" id="tabLocal" onclick="setShowcaseTab('local')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white transition">
+                            <button type="button" id="tabLocal" onclick="setShowcaseTab('local')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white border border-white/15 transition">
                                 Local (Pinas)
                             </button>
-                            <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition">
+                            <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 border border-white/15 hover:border-phRed transition">
                                 International
                             </button>
                         </div>
                         <div class="flex items-center gap-1">
-                            <button type="button" onclick="prevSlide()" class="w-7 h-7 rounded-lg border border-slate-200 bg-white font-bold text-xs hover:bg-slate-100">‹</button>
-                            <button type="button" onclick="nextSlide()" class="w-7 h-7 rounded-lg border border-slate-200 bg-white font-bold text-xs hover:bg-slate-100">›</button>
+                            <button type="button" onclick="prevSlide()" class="w-7 h-7 rounded-lg border border-white/15 bg-slate-900 text-white font-bold text-xs hover:bg-slate-800">‹</button>
+                            <button type="button" onclick="nextSlide()" class="w-7 h-7 rounded-lg border border-white/15 bg-slate-900 text-white font-bold text-xs hover:bg-slate-800">›</button>
                         </div>
                     </div>
 
@@ -134,10 +296,10 @@
                 </div>
 
                 <div class="px-4 pb-4">
-                    <div class="p-3 rounded-2xl bg-phBlue/5 border border-phBlue/20 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-2xl bg-slate-950/80 border border-white/15 flex items-center justify-between gap-2">
                         <div>
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-phRed">Live Trip Snapshot</div>
-                            <div id="liveTripPill" class="text-xs font-bold text-slate-800 mt-0.5">2 Pax · 1 Rm · 4D3N · ₱5,000 - ₱7,000</div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-phYellow">Live Trip Snapshot</div>
+                            <div id="liveTripPill" class="text-xs font-bold text-slate-100 mt-0.5">2 Pax · 1 Rm · 4D3N · ₱5,000 - ₱7,000</div>
                         </div>
                         <span class="px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold shrink-0">
                             Byahe Ready
@@ -147,31 +309,58 @@
             </section>
 
             <!-- Right Column: Interactive Step Card -->
-            <section id="stepCard" class="lg:col-span-7 bg-white rounded-3xl border-2 border-phBlue/25 shadow-md p-5 sm:p-6 flex flex-col justify-between"></section>
+            <section id="stepCard" class="lg:col-span-7 chrome-panel rounded-3xl p-5 sm:p-6 flex flex-col justify-between"></section>
         </div>
     </main>
 
-    <!-- Receipt Pop-Up Modal -->
-    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-        <div class="w-full max-w-md max-h-[95dvh] flex flex-col rounded-3xl overflow-hidden border-2 border-phBlue bg-white shadow-2xl">
-            <div class="bg-phBlue text-white px-5 py-3.5 flex items-center justify-between">
+    <!-- Receipt Pop-Up Modal with Batok-Inspired Animation & Jeepney Ticket Styling -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+        <div class="receipt-unfold w-full max-w-md max-h-[95dvh] flex flex-col rounded-3xl overflow-hidden border-2 border-phYellow/70 bg-slate-900 text-slate-100 shadow-2xl">
+            <div class="bg-gradient-to-r from-phBlue via-phBlueDark to-phRed text-white px-5 py-3.5 flex items-center justify-between border-b border-white/15">
                 <div>
-                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-phYellow">Official Trip Pass</div>
-                    <div class="font-extrabold text-base">Byahe ni Alvir + Trip Finder</div>
+                    <div class="text-[10px] font-extrabold uppercase tracking-widest text-phYellow">Official Route Ticket</div>
+                    <div class="signboard-font text-lg tracking-wide">PH FLAGSHIP</div>
                 </div>
-                <span class="px-2.5 py-1 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase">VIP Summary</span>
+                <span class="px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[10px] font-extrabold uppercase">VIP Summary</span>
             </div>
 
             <div class="p-4 sm:p-5 flex-1 overflow-y-auto thin-scroll space-y-3">
+                <!-- Batok-Inspired Marking Hand Animation -->
+                <div class="rounded-2xl bg-slate-950/90 border border-phYellow/30 p-3 flex items-center gap-3">
+                    <svg viewBox="0 0 110 74" class="w-24 h-16 shrink-0">
+                        <!-- Geometric Batok-Inspired Pattern Frame -->
+                        <rect x="6" y="6" width="98" height="62" rx="8" fill="none" stroke="#FCD116" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.65"/>
+                        <path d="M18,22 L28,14 L38,22 L28,30 Z" fill="none" stroke="#F8FAFC" stroke-width="1.6"/>
+                        <path d="M44,22 L54,14 L64,22 L54,30 Z" fill="none" stroke="#CE1126" stroke-width="1.6"/>
+                        <path d="M22,46 L34,38 L46,46 L34,54 Z" fill="none" stroke="#FCD116" stroke-width="1.6"/>
+                        <line x1="16" y1="58" x2="72" y2="58" stroke="#94A3B8" stroke-width="1.4" stroke-dasharray="3 2"/>
+
+                        <!-- Animated Hand & Marking Tool -->
+                        <g class="batok-hand-anim">
+                            <!-- Marking Needle / Stick -->
+                            <line x1="48" y1="34" x2="26" y2="52" stroke="#FCD116" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="26" cy="52" r="2" fill="#CE1126"/>
+                            <!-- Hand & Fingers -->
+                            <path d="M46,32 Q58,20 74,24 Q86,28 84,42 Q80,52 66,50 L48,38 Z" fill="#E2B48A" stroke="#0F172A" stroke-width="1.5"/>
+                            <path d="M46,32 L38,38" stroke="#E2B48A" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-phYellow">Batok Stamp Ledger</div>
+                        <p id="batokStampLine" class="text-xs font-bold text-slate-200 mt-0.5 truncate"></p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Geometric marks inscribed per journey choice.</p>
+                    </div>
+                </div>
+
                 <div class="p-2.5 rounded-2xl bg-phYellow text-slate-950 text-center text-xs font-extrabold border border-amber-300">
                     Screenshot this page and send to Alvir.
                 </div>
 
-                <pre id="receiptBody" class="text-[11px] leading-relaxed font-mono whitespace-pre-wrap text-slate-800 bg-slate-50 p-3.5 rounded-2xl border border-slate-200"></pre>
+                <pre id="receiptBody" class="text-[11px] leading-relaxed font-mono whitespace-pre-wrap text-slate-100 bg-slate-950 p-3.5 rounded-2xl border border-white/15"></pre>
             </div>
 
-            <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-                <span id="modalCopyStatus" class="text-xs font-extrabold text-emerald-700"></span>
+            <div class="px-5 py-3 bg-slate-950/90 border-t border-white/15 flex items-center justify-between gap-2">
+                <span id="modalCopyStatus" class="text-xs font-extrabold text-emerald-400"></span>
                 <div class="flex items-center gap-2 ml-auto">
                     <button type="button" onclick="copySummary('modalCopyStatus')" class="px-3.5 py-1.5 rounded-xl bg-phRed text-white font-bold text-xs hover:bg-phRedDark">
                         Copy
@@ -201,15 +390,24 @@
             hotelPref: 'standard',
             agreedTerms: false,
             showcaseTab: 'local',
-            slideIndex: 0
+            slideIndex: 0,
+            soundEnabled: true
         };
 
         let slideTimer = null;
+        let animalHideTimer = null;
+        let audioCtx = null;
+
+        // Initial sequence: 1. Sea turtle, 2. Carabao, 3. Philippine tarsier, 4. Whale shark
+        const INITIAL_ANIMALS = ['turtle', 'carabao', 'tarsier', 'whaleshark'];
+        const ALL_ANIMALS = ['turtle', 'carabao', 'tarsier', 'whaleshark'];
+        let nextClickCounter = 0;
+        let lastRandomAnimal = null;
 
         const LOCAL_SLIDES = [
             { name: 'Coron', tag: 'Kayangan Lake & Twin Lagoon', sky: '#0284C7', water: '#0EA5E9', accent: '#047857', scene: 'coron' },
             { name: 'El Nido', tag: 'Big Lagoon & Limestone Cliffs', sky: '#0369A1', water: '#06B6D4', accent: '#0F766E', scene: 'elnido' },
-            { name: 'Cebu', tag: 'Kawasan Falls & Whaleshark / Sardines', sky: '#0038A8', water: '#38BDF8', accent: '#15803D', scene: 'cebu' },
+            { name: 'Cebu', tag: 'Kawasan Falls & Sardines', sky: '#0038A8', water: '#38BDF8', accent: '#15803D', scene: 'cebu' },
             { name: 'Camiguin', tag: 'White Island & Sunken Cemetery', sky: '#1D4ED8', water: '#22D3EE', accent: '#166534', scene: 'camiguin' },
             { name: 'Boracay', tag: 'White Beach & Sunset Sailing', sky: '#0284C7', water: '#67E8F9', accent: '#FCD116', scene: 'boracay' },
             { name: 'Siargao', tag: 'Cloud 9 & Tri-Island Hopping', sky: '#0369A1', water: '#2DD4BF', accent: '#15803D', scene: 'siargao' },
@@ -224,7 +422,7 @@
             { name: 'Singapore', tag: 'Merlion Park & Marina Bay', sky: '#0038A8', water: '#0EA5E9', accent: '#CE1126', scene: 'merlion' },
             { name: 'Hong Kong', tag: 'Hong Kong Disneyland & Victoria Harbour', sky: '#1E40AF', water: '#38BDF8', accent: '#FCD116', scene: 'hkdisney' },
             { name: 'Macau', tag: 'Ruins of St. Paul\'s & Cotai Strip', sky: '#0369A1', water: '#60A5FA', accent: '#CE1126', scene: 'macau' },
-            { name: 'Bali', tag: 'Jungle Swing & Woman in Flowing Dress', sky: '#0284C7', water: '#2DD4BF', accent: '#FCD116', scene: 'baliswing' }
+            { name: 'Bali', tag: 'Jungle Swing & Flowing Dress', sky: '#0284C7', water: '#2DD4BF', accent: '#FCD116', scene: 'baliswing' }
         ];
 
         const DESTINATIONS = [
@@ -350,14 +548,244 @@
             return I18N[state.lang];
         }
 
+        // Subtle Web Audio API Sound Effects (user-gesture safe)
+        function getAudioCtx() {
+            if (!state.soundEnabled) return null;
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration, type = 'sine', gainVal = 0.04, delay = 0) {
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function sfxJeepStep() {
+            playTone(135, 0.14, 'triangle', 0.035, 0);
+            playTone(587.33, 0.18, 'sine', 0.03, 0.07);
+            playTone(880, 0.14, 'sine', 0.025, 0.14);
+        }
+
+        function sfxSparkle() {
+            playTone(1174.66, 0.12, 'sine', 0.02, 0.75);
+            playTone(1567.98, 0.16, 'sine', 0.02, 0.86);
+        }
+
+        function sfxReceiptPrint() {
+            for (let i = 0; i < 6; i++) {
+                playTone(220 + (i % 2) * 35, 0.05, 'square', 0.015, i * 0.08);
+            }
+        }
+
+        function sfxFinishLine() {
+            playTone(523.25, 0.16, 'triangle', 0.04, 0);
+            playTone(659.25, 0.16, 'triangle', 0.04, 0.12);
+            playTone(783.99, 0.22, 'triangle', 0.045, 0.24);
+            playTone(1046.5, 0.35, 'sine', 0.04, 0.36);
+        }
+
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (icon) icon.textContent = state.soundEnabled ? '🔊' : '🔇';
+            if (label) label.textContent = state.soundEnabled ? 'SFX ON' : 'SFX OFF';
+            if (state.soundEnabled) {
+                playTone(660, 0.1, 'sine', 0.03, 0);
+            }
+        }
+
+        // Animal Sequence & Animation on Every NEXT Click
+        function pickNextAnimalKey() {
+            if (nextClickCounter < INITIAL_ANIMALS.length) {
+                const chosen = INITIAL_ANIMALS[nextClickCounter];
+                nextClickCounter++;
+                return chosen;
+            }
+            nextClickCounter++;
+            const pool = ALL_ANIMALS.filter(k => k !== lastRandomAnimal);
+            const pick = pool[Math.floor(Math.random() * pool.length)];
+            lastRandomAnimal = pick;
+            return pick;
+        }
+
+        function buildAnimalSvg(key) {
+            // Realistic, detailed, non-cartoon visual rendering with wink, eye sparkle, and salute-like gesture
+            if (key === 'turtle') {
+                return `
+                    <svg viewBox="0 0 280 210" class="w-56 sm:w-72 h-44 sm:h-52 drop-shadow-[0_18px_28px_rgba(0,0,0,0.75)]">
+                        <defs>
+                            <radialGradient id="shellGrad" cx="45%" cy="35%" r="60%">
+                                <stop offset="0%" stop-color="#2E6F5E"/>
+                                <stop offset="65%" stop-color="#17443A"/>
+                                <stop offset="100%" stop-color="#0B241E"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Back flippers -->
+                        <ellipse cx="78" cy="146" rx="22" ry="10" transform="rotate(-24 78 146)" fill="#1F594B" stroke="#091C17" stroke-width="2"/>
+                        <ellipse cx="192" cy="146" rx="22" ry="10" transform="rotate(24 192 146)" fill="#1F594B" stroke="#091C17" stroke-width="2"/>
+                        <!-- Left flipper -->
+                        <path d="M88,108 Q44,96 36,124 Q54,136 92,124 Z" fill="#236353" stroke="#091C17" stroke-width="2"/>
+                        <!-- Right flipper (salute-like tilt) -->
+                        <g class="salute-limb">
+                            <path d="M182,108 Q226,76 244,90 Q232,116 178,124 Z" fill="#2A7461" stroke="#091C17" stroke-width="2"/>
+                        </g>
+                        <!-- Carapace -->
+                        <ellipse cx="135" cy="116" rx="54" ry="44" fill="url(#shellGrad)" stroke="#99F6E4" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <polygon points="135,84 156,102 148,132 122,132 114,102" fill="none" stroke="#A7F3D0" stroke-opacity="0.45" stroke-width="1.4"/>
+                        <!-- Head -->
+                        <ellipse cx="135" cy="56" rx="22" ry="25" fill="#236353" stroke="#091C17" stroke-width="2"/>
+                        <!-- Open eye + winking eye + sparkle -->
+                        <circle cx="126" cy="52" r="3.4" fill="#091C17"/>
+                        <circle cx="125" cy="51" r="1.1" fill="#FFFFFF"/>
+                        <path d="M140,52 Q144,49 148,52" stroke="#091C17" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                        <path class="eye-sparkle" d="M153,42 L155,46 L159,48 L155,50 L153,54 L151,50 L147,48 L151,46 Z" fill="#FCD116"/>
+                    </svg>
+                `;
+            }
+
+            if (key === 'carabao') {
+                return `
+                    <svg viewBox="0 0 300 210" class="w-60 sm:w-76 h-44 sm:h-52 drop-shadow-[0_18px_28px_rgba(0,0,0,0.78)]">
+                        <defs>
+                            <linearGradient id="carabaoBody" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#334155"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Sweeping curved horns -->
+                        <path d="M118,52 Q76,22 64,54 Q88,62 114,62" fill="none" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>
+                        <path d="M182,52 Q224,22 236,54 Q212,62 186,62" fill="none" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <ellipse cx="150" cy="126" rx="66" ry="38" fill="url(#carabaoBody)" stroke="#64748B" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <!-- Legs -->
+                        <rect x="98" y="152" width="14" height="36" rx="5" fill="#1E293B"/>
+                        <rect x="124" y="154" width="14" height="36" rx="5" fill="#0F172A"/>
+                        <rect x="164" y="154" width="14" height="36" rx="5" fill="#1E293B"/>
+                        <rect x="188" y="152" width="14" height="36" rx="5" fill="#0F172A"/>
+                        <!-- Head with salute-like tilt -->
+                        <g class="salute-limb">
+                            <rect x="122" y="48" width="56" height="58" rx="22" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+                            <circle cx="137" cy="72" r="3.4" fill="#F8FAFC"/>
+                            <circle cx="137" cy="72" r="1.7" fill="#090D16"/>
+                            <path d="M158,72 Q163,69 168,72" stroke="#F8FAFC" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                            <path class="eye-sparkle" d="M174,60 L176,64 L180,66 L176,68 L174,72 L172,68 L168,66 L172,64 Z" fill="#FCD116"/>
+                            <ellipse cx="150" cy="94" rx="18" ry="10" fill="#334155"/>
+                        </g>
+                    </svg>
+                `;
+            }
+
+            if (key === 'tarsier') {
+                return `
+                    <svg viewBox="0 0 260 210" class="w-52 sm:w-68 h-44 sm:h-52 drop-shadow-[0_18px_28px_rgba(0,0,0,0.78)]">
+                        <defs>
+                            <radialGradient id="tarsierFur" cx="45%" cy="35%" r="65%">
+                                <stop offset="0%" stop-color="#A17A56"/>
+                                <stop offset="70%" stop-color="#6E4E34"/>
+                                <stop offset="100%" stop-color="#3E2A1B"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Slender tail -->
+                        <path d="M152,156 Q204,158 218,120" stroke="#4A3220" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                        <!-- Body -->
+                        <ellipse cx="128" cy="132" rx="30" ry="36" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.3" stroke-width="1.2"/>
+                        <!-- Large head -->
+                        <circle cx="128" cy="78" r="34" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.35" stroke-width="1.2"/>
+                        <!-- Large eyes -->
+                        <circle cx="114" cy="76" r="11" fill="#FDE68A" stroke="#291A10" stroke-width="2"/>
+                        <circle cx="114" cy="76" r="6" fill="#090D16"/>
+                        <circle cx="112" cy="73" r="2.2" fill="#FFFFFF"/>
+                        <circle cx="142" cy="76" r="11" fill="#FDE68A" stroke="#291A10" stroke-width="2"/>
+                        <path d="M133,76 Q142,70 151,76" stroke="#291A10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                        <path class="eye-sparkle" d="M158,56 L160,61 L165,63 L160,65 L158,70 L156,65 L151,63 L156,61 Z" fill="#FCD116"/>
+                        <!-- Salute-like raised slender hand -->
+                        <g class="salute-limb">
+                            <path d="M150,116 Q178,94 184,78" stroke="#8B6444" stroke-width="5" fill="none" stroke-linecap="round"/>
+                            <circle cx="185" cy="76" r="5" fill="#A17A56"/>
+                        </g>
+                    </svg>
+                `;
+            }
+
+            // Whale shark
+            return `
+                <svg viewBox="0 0 320 210" class="w-64 sm:w-80 h-44 sm:h-52 drop-shadow-[0_18px_28px_rgba(0,0,0,0.8)]">
+                    <defs>
+                        <linearGradient id="wsBack" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1E3A5F"/>
+                            <stop offset="68%" stop-color="#2B547E"/>
+                            <stop offset="100%" stop-color="#E2E8F0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Tail fin -->
+                    <path d="M58,112 L22,74 L36,112 L20,152 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="1.8"/>
+                    <!-- Dorsal fin -->
+                    <path d="M148,76 L166,42 L182,78 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="1.8"/>
+                    <!-- Main body -->
+                    <path d="M56,112 Q130,66 238,94 Q276,106 276,116 Q276,132 232,140 Q132,154 56,112 Z" fill="url(#wsBack)" stroke="#0B192C" stroke-width="2"/>
+                    <!-- Pectoral fin with salute-like tilt -->
+                    <g class="salute-limb">
+                        <path d="M186,126 Q226,158 242,148 Q224,126 196,120 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="1.8"/>
+                    </g>
+                    <!-- Pale spots & stripes -->
+                    <g fill="#F8FAFC" opacity="0.72">
+                        <circle cx="110" cy="100" r="2.2"/><circle cx="126" cy="94" r="2.2"/><circle cx="142" cy="90" r="2.2"/><circle cx="158" cy="88" r="2.2"/>
+                        <circle cx="116" cy="114" r="2.2"/><circle cx="134" cy="110" r="2.2"/><circle cx="152" cy="106" r="2.2"/><circle cx="170" cy="102" r="2.2"/>
+                        <circle cx="192" cy="98" r="2.2"/><circle cx="212" cy="100" r="2.2"/>
+                    </g>
+                    <!-- Eye + wink + sparkle -->
+                    <circle cx="246" cy="105" r="3.6" fill="#090D16"/>
+                    <circle cx="245" cy="104" r="1.2" fill="#FFFFFF"/>
+                    <path d="M256,105 Q260,102 264,105" stroke="#090D16" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path class="eye-sparkle" d="M254,90 L256,94 L260,96 L256,98 L254,102 L252,98 L248,96 L252,94 Z" fill="#FCD116"/>
+                </svg>
+            `;
+        }
+
+        function triggerWildlifeTransition() {
+            const stage = document.getElementById('wildlifeStage');
+            if (!stage) return;
+            const key = pickNextAnimalKey();
+            stage.innerHTML = `<div class="animal-cinema-run">${buildAnimalSvg(key)}</div>`;
+            stage.classList.remove('hidden');
+            stage.classList.add('flex');
+            sfxSparkle();
+
+            clearTimeout(animalHideTimer);
+            animalHideTimer = setTimeout(() => {
+                stage.classList.add('hidden');
+                stage.classList.remove('flex');
+                stage.innerHTML = '';
+            }, 2450);
+        }
+
         function setLang(l) {
             state.lang = l;
             document.getElementById('btnTL').className = l === 'tl'
                 ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
-                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+                : 'px-2.5 py-1 rounded-lg text-slate-300 hover:bg-white/10 transition';
             document.getElementById('btnEN').className = l === 'en'
                 ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
-                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+                : 'px-2.5 py-1 rounded-lg text-slate-300 hover:bg-white/10 transition';
             render();
         }
 
@@ -369,11 +797,11 @@
             state.showcaseTab = tab;
             state.slideIndex = 0;
             document.getElementById('tabLocal').className = tab === 'local'
-                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phBlue transition';
+                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white border border-white/15 transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 border border-white/15 hover:border-phBlue transition';
             document.getElementById('tabIntl').className = tab === 'intl'
-                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phRed text-white transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition';
+                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phRed text-white border border-white/15 transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-slate-300 border border-white/15 hover:border-phRed transition';
             renderSlideshow();
             restartSlideTimer();
         }
@@ -410,7 +838,7 @@
         function renderSceneArtwork(slide) {
             if (slide.scene === 'merlion') {
                 return `
-                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
+                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-950">
                         <defs>
                             <linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#0038A8"/>
@@ -437,7 +865,7 @@
 
             if (slide.scene === 'hkdisney') {
                 return `
-                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-blue-100">
+                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-blue-950">
                         <defs>
                             <linearGradient id="hkSky" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#0038A8"/>
@@ -458,7 +886,7 @@
 
             if (slide.scene === 'macau') {
                 return `
-                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
+                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-950">
                         <defs>
                             <linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#0038A8"/>
@@ -481,7 +909,7 @@
 
             if (slide.scene === 'baliswing') {
                 return `
-                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
+                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-950">
                         <defs>
                             <linearGradient id="baliSky" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0%" stop-color="#0284C7"/>
@@ -533,17 +961,17 @@
             const stage = document.getElementById('slideshowStage');
 
             stage.innerHTML = `
-                <div class="slide-enter rounded-2xl overflow-hidden border border-slate-200">
+                <div class="slide-enter rounded-2xl overflow-hidden border border-white/15 bg-slate-950/70">
                     ${renderSceneArtwork(slide)}
-                    <div class="p-3 bg-white flex items-center justify-between gap-2">
+                    <div class="p-3 bg-slate-950/90 flex items-center justify-between gap-2">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${state.showcaseTab === 'local' ? 'bg-phBlue text-white' : 'bg-phRed text-white'}">
                                     ${state.showcaseTab === 'local' ? 'Pinas Spot' : 'Intl Highlight'}
                                 </span>
-                                <h3 class="font-extrabold text-sm sm:text-base text-slate-900">${slide.name}</h3>
+                                <h3 class="signboard-font text-sm sm:text-base text-phYellow">${slide.name}</h3>
                             </div>
-                            <p class="text-xs text-slate-600 mt-0.5">${slide.tag}</p>
+                            <p class="text-xs text-slate-300 mt-0.5">${slide.tag}</p>
                         </div>
                         <button type="button" onclick="selectFromSlide('${slide.name}')" class="px-2.5 py-1.5 rounded-xl bg-phYellow text-slate-950 font-extrabold text-[11px] shrink-0 hover:brightness-95">
                             Pick
@@ -554,7 +982,7 @@
                 <div class="flex items-center justify-center gap-1.5 mt-3">
                     ${list.map((s, idx) => `
                         <button type="button" onclick="goToSlide(${idx})" aria-label="${s.name}"
-                            class="h-2 rounded-full transition-all ${idx === state.slideIndex ? 'w-6 bg-phBlue' : 'w-2 bg-slate-300'}"></button>
+                            class="h-2 rounded-full transition-all ${idx === state.slideIndex ? 'w-6 bg-phYellow' : 'w-2 bg-slate-700'}"></button>
                     `).join('')}
                 </div>
             `;
@@ -673,7 +1101,12 @@
             const steps = getActiveSteps();
             const idx = steps.indexOf(state.step);
             if (idx >= 0 && idx < steps.length - 1) {
+                triggerWildlifeTransition();
+                sfxJeepStep();
                 state.step = steps[idx + 1];
+                if (state.step === steps[steps.length - 1]) {
+                    sfxFinishLine();
+                }
                 if (state.step === 4 && state.roomSetup.every(r => r.adults + r.seniors + r.teens + r.children === 0)) {
                     autoArrangeRooms();
                     return;
@@ -713,8 +1146,19 @@
             state.agreedTerms = Boolean(checked);
             render();
             if (state.agreedTerms) {
+                sfxReceiptPrint();
                 openReceiptModal();
             }
+        }
+
+        function buildBatokStampSummary() {
+            const marks = [];
+            marks.push(`${state.totalPax} Pax`);
+            marks.push(`${state.rooms} Rm`);
+            marks.push(state.duration);
+            marks.push(state.budget);
+            if (state.destination) marks.push(state.destination.split(' - ')[0]);
+            return marks.join(' · ');
         }
 
         function openReceiptModal() {
@@ -722,9 +1166,14 @@
             const modal = document.getElementById('receiptModal');
             const body = document.getElementById('receiptBody');
             const status = document.getElementById('modalCopyStatus');
+            const stampLine = document.getElementById('batokStampLine');
+            if (stampLine) stampLine.textContent = buildBatokStampSummary();
             if (body) body.textContent = buildSummaryText();
             if (status) status.textContent = '';
-            if (modal) modal.classList.remove('hidden');
+            if (modal) {
+                modal.classList.remove('hidden');
+                sfxReceiptPrint();
+            }
         }
 
         function closeReceiptModal() {
@@ -745,7 +1194,7 @@
 
             return [
                 '================================',
-                '  BYAHE NI ALVIR + TRIP FINDER',
+                '       PH FLAGSHIP ROUTE',
                 '================================',
                 `Lang Mode : ${state.lang.toUpperCase()}`,
                 `Total Pax : ${state.totalPax}`,
@@ -778,24 +1227,35 @@
             const tr = t();
             const steps = getActiveSteps();
             const currentIdx = Math.max(0, steps.indexOf(state.step));
+            const isFinal = currentIdx === steps.length - 1;
             const pct = Math.round(((currentIdx + 1) / steps.length) * 100);
+
             const fill = document.getElementById('routeProgressFill');
+            const mover = document.getElementById('jeepneyMover');
+            const pctText = document.getElementById('routePercentText');
+            const celeb = document.getElementById('finishCelebration');
+
             if (fill) fill.style.width = `${pct}%`;
+            if (mover) mover.style.left = `${Math.min(94, Math.max(4, pct))}%`;
+            if (pctText) pctText.textContent = `${pct}%`;
+            if (celeb) {
+                celeb.classList.toggle('hidden', !isFinal);
+            }
 
             const strip = document.getElementById('stepStrip');
             strip.innerHTML = steps.map(s => {
                 const active = s === state.step;
-                const done = steps.indexOf(s) < steps.indexOf(state.step);
+                const done = steps.indexOf(s) < currentIdx;
                 return `
                     <button type="button" onclick="state.step=${s}; render();"
                         class="route-badge shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
                             active
-                                ? 'bg-phBlue text-white border-phBlue shadow-xs'
+                                ? 'bg-phRed text-white border-phYellow shadow-md'
                                 : done
-                                    ? 'bg-phYellow/45 text-slate-900 border-phYellow'
-                                    : 'bg-white text-slate-600 border-slate-200 hover:border-phBlue/40'
+                                    ? 'bg-phBlue/40 text-phYellow border-phBlue/70'
+                                    : 'bg-slate-900/90 text-slate-300 border-white/15 hover:border-phYellow/50'
                         }">
-                        ${tr.steps[s - 1]}
+                        ${done ? '✓ ' : ''}${tr.steps[s - 1]}
                     </button>
                 `;
             }).join('');
@@ -803,12 +1263,12 @@
 
         function counterBox(label, value, onMinus, onPlus, disabledPlus = false) {
             return `
-                <div class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-slate-50/90">
-                    <span class="font-semibold text-xs sm:text-sm text-slate-800">${label}</span>
+                <div class="flex items-center justify-between p-3 rounded-2xl border border-white/15 bg-slate-950/75">
+                    <span class="font-semibold text-xs sm:text-sm text-slate-100">${label}</span>
                     <div class="flex items-center gap-2.5">
-                        <button type="button" onclick="${onMinus}" class="w-8 h-8 rounded-xl bg-white border border-slate-300 font-bold text-slate-800 hover:bg-slate-100">-</button>
-                        <span class="w-7 text-center font-extrabold text-base text-phBlue">${value}</span>
-                        <button type="button" ${disabledPlus ? 'disabled' : ''} onclick="${onPlus}" class="w-8 h-8 rounded-xl ${disabledPlus ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-phBlue text-white hover:bg-phBlueDark'} font-bold">+</button>
+                        <button type="button" onclick="${onMinus}" class="w-8 h-8 rounded-xl bg-slate-900 border border-white/20 font-bold text-white hover:bg-slate-800">-</button>
+                        <span class="w-7 text-center font-extrabold text-base text-phYellow">${value}</span>
+                        <button type="button" ${disabledPlus ? 'disabled' : ''} onclick="${onPlus}" class="w-8 h-8 rounded-xl ${disabledPlus ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-phBlue text-white hover:bg-phBlueDark border border-white/15'} font-bold">+</button>
                     </div>
                 </div>
             `;
@@ -820,14 +1280,14 @@
             if (state.step === 1) {
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s1Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s1Sub}</p>
-                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-slate-50 border-2 border-phBlue/20 text-center">
-                            <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Overall Pax</div>
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s1Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">${tr.s1Sub}</p>
+                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-slate-950/85 border border-white/20 text-center">
+                            <div class="text-xs uppercase font-extrabold tracking-wider text-slate-400">Overall Pax</div>
                             <div class="flex items-center justify-center gap-6 mt-4">
-                                <button type="button" onclick="updateTotalPax(-1)" class="w-12 h-12 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold hover:bg-slate-100">-</button>
-                                <span class="text-4xl font-black text-phBlue">${state.totalPax}</span>
-                                <button type="button" onclick="updateTotalPax(1)" class="w-12 h-12 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
+                                <button type="button" onclick="updateTotalPax(-1)" class="w-12 h-12 rounded-2xl bg-slate-900 border border-white/20 text-xl font-extrabold text-white hover:bg-slate-800">-</button>
+                                <span class="text-4xl font-black text-phYellow">${state.totalPax}</span>
+                                <button type="button" onclick="updateTotalPax(1)" class="w-12 h-12 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark border border-white/15">+</button>
                             </div>
                         </div>
                     </div>
@@ -839,10 +1299,10 @@
                 const matches = currentSum === state.totalPax;
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s2Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s2Sub}${state.totalPax})</p>
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s2Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">${tr.s2Sub}${state.totalPax})</p>
 
-                        <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-extrabold ${matches ? 'bg-emerald-100 text-emerald-900' : 'bg-phRed/10 text-phRed border border-phRed/30'}">
+                        <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-extrabold ${matches ? 'bg-emerald-950/90 text-emerald-300 border border-emerald-500/40' : 'bg-phRed/20 text-red-200 border border-phRed/50'}">
                             <span>Selected: ${currentSum} / ${state.totalPax}</span>
                             <span>${matches ? 'MATCHED' : tr.s2Mismatch}</span>
                         </div>
@@ -860,14 +1320,14 @@
             if (state.step === 3) {
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s3Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s3Sub}</p>
-                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-slate-50 border-2 border-phBlue/20 text-center">
-                            <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Rooms</div>
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s3Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">${tr.s3Sub}</p>
+                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-slate-950/85 border border-white/20 text-center">
+                            <div class="text-xs uppercase font-extrabold tracking-wider text-slate-400">Rooms</div>
                             <div class="flex items-center justify-center gap-6 mt-4">
-                                <button type="button" onclick="changeRooms(-1)" class="w-12 h-12 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold hover:bg-slate-100">-</button>
-                                <span class="text-4xl font-black text-phBlue">${state.rooms}</span>
-                                <button type="button" onclick="changeRooms(1)" class="w-12 h-12 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
+                                <button type="button" onclick="changeRooms(-1)" class="w-12 h-12 rounded-2xl bg-slate-900 border border-white/20 text-xl font-extrabold text-white hover:bg-slate-800">-</button>
+                                <span class="text-4xl font-black text-phYellow">${state.rooms}</span>
+                                <button type="button" onclick="changeRooms(1)" class="w-12 h-12 rounded-2xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark border border-white/15">+</button>
                             </div>
                         </div>
                     </div>
@@ -886,15 +1346,15 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s4Title}</h2>
-                                <p class="text-xs sm:text-sm text-slate-600">${tr.s4Sub}</p>
+                                <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s4Title}</h2>
+                                <p class="text-xs sm:text-sm text-slate-300">${tr.s4Sub}</p>
                             </div>
                             <button type="button" onclick="autoArrangeRooms()" class="px-3.5 py-2 rounded-xl bg-phYellow text-slate-950 font-extrabold text-xs hover:brightness-95">
                                 ${tr.autoArrange}
                             </button>
                         </div>
 
-                        <div class="mt-3 p-2.5 rounded-2xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 flex flex-wrap gap-3">
+                        <div class="mt-3 p-2.5 rounded-2xl bg-slate-950/80 border border-white/15 text-xs font-bold text-slate-200 flex flex-wrap gap-3">
                             <span>${tr.remaining}:</span>
                             <span>Adults: ${remAdults}</span>
                             <span>Seniors: ${remSeniors}</span>
@@ -906,10 +1366,10 @@
                             ${state.roomSetup.map((r, idx) => {
                                 const paxInRoom = r.adults + r.seniors + r.teens + r.children;
                                 return `
-                                    <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
+                                    <div class="p-3.5 rounded-2xl border border-white/15 bg-slate-950/75">
                                         <div class="flex items-center justify-between mb-2">
-                                            <span class="route-badge font-bold text-sm text-phBlue">Room ${idx + 1}</span>
-                                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-phBlue/10 text-phBlue">${paxInRoom} pax</span>
+                                            <span class="route-badge font-bold text-sm text-phYellow">Room ${idx + 1}</span>
+                                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-phBlue/40 text-white border border-white/15">${paxInRoom} pax</span>
                                         </div>
                                         <div class="space-y-2 text-xs">
                                             ${counterBox('Adults', r.adults, `changeRoomGuest(${idx},'adults',-1)`, `changeRoomGuest(${idx},'adults',1)`, assigned.adults >= state.adults)}
@@ -934,18 +1394,18 @@
                 ];
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s5Title}</h2>
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s5Title}</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                             ${options.map(o => {
                                 const sel = state.duration === o.code;
                                 return `
                                     <button type="button" onclick="state.duration='${o.code}'; render();"
-                                        class="text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-phBlue/5' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                        class="text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phYellow bg-phBlue/30' : 'border-white/15 bg-slate-950/75 hover:border-phYellow/50'}">
                                         <div class="flex items-center justify-between gap-2">
-                                            <span class="font-extrabold text-base text-slate-900">${o.label}</span>
+                                            <span class="font-extrabold text-base text-white">${o.label}</span>
                                             ${o.recommended ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-phYellow text-slate-950">${tr.d4Badge}</span>` : ''}
                                         </div>
-                                        ${o.note && !o.recommended ? `<p class="text-xs text-slate-600 mt-1.5">${o.note}</p>` : ''}
+                                        ${o.note && !o.recommended ? `<p class="text-xs text-slate-300 mt-1.5">${o.note}</p>` : ''}
                                     </button>
                                 `;
                             }).join('')}
@@ -957,13 +1417,13 @@
             if (state.step === 6) {
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s6Title}</h2>
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s6Title}</h2>
                         <div class="grid grid-cols-2 gap-2.5 mt-4">
                             ${BUDGETS.map(b => {
                                 const sel = state.budget === b;
                                 return `
                                     <button type="button" onclick="state.budget='${b}'; render();"
-                                        class="p-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm text-center transition ${sel ? 'border-phBlue bg-phBlue text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
+                                        class="p-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm text-center transition ${sel ? 'border-phYellow bg-phBlue text-white' : 'border-white/15 bg-slate-950/75 text-slate-200 hover:border-phYellow/50'}">
                                         ${b}
                                     </button>
                                 `;
@@ -976,14 +1436,14 @@
             if (state.step === 7) {
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s7Title}</h2>
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s7Title}</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[44vh] overflow-y-auto thin-scroll pr-1">
                             ${DESTINATIONS.map(d => {
                                 const sel = state.destination === d;
                                 const safeVal = d.replace(/'/g, "\\'");
                                 return `
                                     <button type="button" onclick="state.destination='${safeVal}'; render();"
-                                        class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition ${sel ? 'border-phBlue bg-phBlue text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
+                                        class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition ${sel ? 'border-phYellow bg-phBlue text-white' : 'border-white/15 bg-slate-950/75 text-slate-200 hover:border-phYellow/50'}">
                                         ${d}
                                     </button>
                                 `;
@@ -1001,8 +1461,8 @@
                 ];
                 return `
                     <div>
-                        <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s8Title}</h2>
-                        <div class="mt-2 px-4 py-2.5 rounded-2xl bg-phBlue/10 text-phBlue text-xs font-extrabold">
+                        <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s8Title}</h2>
+                        <div class="mt-2 px-4 py-2.5 rounded-2xl bg-phBlue/35 border border-white/15 text-phYellow text-xs font-extrabold">
                             ${tr.s8Std}
                         </div>
                         <div class="space-y-2.5 mt-4">
@@ -1010,9 +1470,9 @@
                                 const sel = state.hotelPref === it.id;
                                 return `
                                     <button type="button" onclick="state.hotelPref='${it.id}'; render();"
-                                        class="w-full text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-phBlue/5' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
-                                        <div class="font-extrabold text-sm text-slate-900">${it.title}</div>
-                                        <div class="text-xs text-slate-600 mt-0.5">${it.note}</div>
+                                        class="w-full text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phYellow bg-phBlue/30' : 'border-white/15 bg-slate-950/75 hover:border-phYellow/50'}">
+                                        <div class="font-extrabold text-sm text-white">${it.title}</div>
+                                        <div class="text-xs text-slate-300 mt-0.5">${it.note}</div>
                                     </button>
                                 `;
                             }).join('')}
@@ -1023,23 +1483,40 @@
 
             return `
                 <div>
-                    <h2 class="font-extrabold text-lg sm:text-2xl text-phBlue">${tr.s9Title}</h2>
+                    <h2 class="signboard-font text-xl sm:text-2xl text-phYellow">${tr.s9Title}</h2>
 
-                    <div class="mt-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-800 space-y-2.5">
-                        <p><strong>Price Match:</strong> ${tr.priceMatch}</p>
-                        <p class="text-phRed font-bold">${tr.weatherNote}</p>
+                    <!-- Batok-Inspired Journey Stamp Preview Card -->
+                    <div class="mt-3 p-3.5 rounded-2xl bg-slate-950/85 border border-phYellow/30 flex items-center gap-3">
+                        <svg viewBox="0 0 110 64" class="w-24 h-14 shrink-0">
+                            <path d="M12,18 L22,10 L32,18 L22,26 Z" fill="none" stroke="#FCD116" stroke-width="1.6"/>
+                            <path d="M38,18 L48,10 L58,18 L48,26 Z" fill="none" stroke="#CE1126" stroke-width="1.6"/>
+                            <path d="M64,18 L74,10 L84,18 L74,26 Z" fill="none" stroke="#38BDF8" stroke-width="1.6"/>
+                            <g class="batok-hand-anim">
+                                <line x1="78" y1="26" x2="54" y2="46" stroke="#FCD116" stroke-width="2.4" stroke-linecap="round"/>
+                                <path d="M76,24 Q88,16 98,22 Q102,32 90,38 L78,30 Z" fill="#E2B48A" stroke="#0F172A" stroke-width="1.4"/>
+                            </g>
+                        </svg>
+                        <div class="min-w-0">
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-phYellow">Batok Journey Marks</div>
+                            <div class="text-xs font-bold text-slate-100 truncate mt-0.5">${buildBatokStampSummary()}</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-3 p-4 rounded-2xl bg-slate-950/80 border border-white/15 text-xs text-slate-200 space-y-2.5">
+                        <p><strong class="text-phYellow">Price Match:</strong> ${tr.priceMatch}</p>
+                        <p class="text-red-300 font-bold">${tr.weatherNote}</p>
                         <label class="flex items-center gap-2.5 pt-1 cursor-pointer">
-                            <input type="checkbox" ${state.agreedTerms ? 'checked' : ''} onchange="onToggleAgree(this.checked)" class="w-4 h-4 accent-phBlue">
-                            <span class="font-extrabold text-phBlue">${tr.agreeBtn}</span>
+                            <input type="checkbox" ${state.agreedTerms ? 'checked' : ''} onchange="onToggleAgree(this.checked)" class="w-4 h-4 accent-phYellow">
+                            <span class="font-extrabold text-phYellow">${tr.agreeBtn}</span>
                         </label>
                     </div>
 
                     ${state.agreedTerms ? `
-                        <div class="mt-3 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold text-phBlue">${tr.screenshotTip}</span>
+                        <div class="mt-3 p-4 rounded-2xl bg-emerald-950/75 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-phYellow">${tr.screenshotTip}</span>
                             <div class="flex items-center gap-2">
-                                <span id="copyStatus" class="text-xs font-bold text-emerald-700"></span>
-                                <button type="button" onclick="openReceiptModal()" class="px-3.5 py-2 rounded-xl bg-phBlue text-white font-bold text-xs hover:bg-phBlueDark">
+                                <span id="copyStatus" class="text-xs font-bold text-emerald-300"></span>
+                                <button type="button" onclick="openReceiptModal()" class="px-3.5 py-2 rounded-xl bg-phBlue text-white font-bold text-xs hover:bg-phBlueDark border border-white/15">
                                     ${tr.viewReceiptBtn}
                                 </button>
                                 <button type="button" onclick="copySummary('copyStatus')" class="px-3.5 py-2 rounded-xl bg-phRed text-white font-bold text-xs hover:bg-phRedDark">
@@ -1048,7 +1525,7 @@
                             </div>
                         </div>
                     ` : `
-                        <div class="mt-3 p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600">
+                        <div class="mt-3 p-3.5 rounded-2xl bg-slate-900/90 border border-white/10 text-xs font-semibold text-slate-300">
                             ${tr.needAgree}
                         </div>
                     `}
@@ -1069,21 +1546,21 @@
 
             document.getElementById('stepCard').innerHTML = `
                 ${renderStepBody()}
-                <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between gap-2">
+                <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <button type="button" ${isFirst ? 'disabled' : ''} onclick="prevStep()"
-                            class="px-4 py-2 rounded-xl text-xs font-bold border ${isFirst ? 'border-slate-200 text-slate-300 cursor-not-allowed' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'}">
+                            class="px-4 py-2 rounded-xl text-xs font-bold border ${isFirst ? 'border-white/10 text-slate-600 cursor-not-allowed' : 'border-white/20 bg-slate-900 text-white hover:bg-slate-800'}">
                             ${tr.back}
                         </button>
                         <button type="button" onclick="resetAll()"
-                            class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            class="px-3 py-2 rounded-xl text-xs font-bold border border-white/15 bg-slate-900/80 text-slate-300 hover:bg-slate-800">
                             ${tr.reset}
                         </button>
                     </div>
 
                     ${!isLast ? `
                         <button type="button" ${nextAllowed ? '' : 'disabled'} onclick="nextStep()"
-                            class="px-5 py-2 rounded-xl text-xs font-extrabold ${nextAllowed ? 'bg-phBlue text-white hover:bg-phBlueDark shadow-xs' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                            class="px-5 py-2 rounded-xl text-xs font-extrabold ${nextAllowed ? 'bg-phRed text-white hover:bg-phRedDark border border-phYellow/60 shadow-md' : 'bg-slate-800 text-slate-500 cursor-not-allowed'}">
                             ${tr.next}
                         </button>
                     ` : ''}
