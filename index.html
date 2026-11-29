@@ -7,15 +7,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        signboard: ['"Archivo Black"', '"Noto Sans JP"', 'sans-serif'],
-                        route: ['"Oswald"', '"Noto Sans JP"', 'sans-serif'],
-                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                        signboard: ['"Archivo Black"', 'sans-serif'],
+                        route: ['"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
                     },
                     colors: {
                         phBlue: '#0038A8',
@@ -35,12 +35,12 @@
             color: #18181B;
         }
         .signboard-text {
-            font-family: 'Archivo Black', 'Noto Sans JP', sans-serif;
+            font-family: 'Archivo Black', sans-serif;
             letter-spacing: -0.02em;
             text-transform: uppercase;
         }
         .route-badge {
-            font-family: 'Oswald', 'Noto Sans JP', sans-serif;
+            font-family: 'Oswald', sans-serif;
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
@@ -194,14 +194,10 @@
                 </h1>
             </div>
 
-            <!-- Language Switcher: Tagalog / English / Japanese -->
-            <div class="flex flex-col items-end gap-0.5">
-                <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
-                    <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
-                    <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
-                    <button type="button" id="btnJA" onclick="setLang('ja')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">日本語</button>
-                </div>
-                <span class="text-[10px] font-bold text-phRed">Japanese- exclusive for Gehlee na may insomnia</span>
+            <!-- Language Switcher: Tagalog / English -->
+            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
+                <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
+                <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
             </div>
         </div>
     </header>
@@ -220,7 +216,7 @@
                 <div class="text-center border-b-2 border-dashed border-slate-300 pb-2">
                     <div class="text-[11px] font-extrabold uppercase tracking-widest text-phRed">★ OFFICIAL TRIP RECEIPT ★</div>
                     <div class="signboard-text text-sm sm:text-base text-phBlue mt-0.5">Byahe ni Alvir + Trip Finder</div>
-                    <div id="receiptBannerMsg" class="mt-1.5 inline-block px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold border border-phGold">
+                    <div class="mt-1.5 inline-block px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold border border-phGold">
                         Screenshot this page and send to Alvir.
                     </div>
                 </div>
@@ -377,49 +373,6 @@
                 back: 'Back',
                 next: 'Next',
                 reset: 'Reset'
-            },
-            ja: {
-                steps: ['1. 総人数', '2. 内訳', '3. 部屋数', '4. 部屋割り', '5. 期間', '6. 予算', '7. 行先', '8. ホテル', '9. まとめ'],
-                s1Title: '1. 合計で何名旅行しますか？（ゲリー専用・不眠症モード）',
-                s1Sub: '子ども・ティーン・大人・シニアを含む全体の人数です。',
-                s2Title: '2. 参加者の内訳',
-                s2Sub: 'ステップ1の合計人数と一致させてください（',
-                s2Mismatch: 'ステップ1の人数と一致していません！合計を合わせてください。',
-                adults: '大人 Adults (18–59)',
-                seniors: 'シニア Seniors (60+)',
-                teens: 'ティーン Teens (13–17)',
-                children: '子ども Children (12 & below)',
-                s3Title: '3. 必要な部屋数は何室ですか？',
-                s3Sub: '3名超の場合、最低1室または2室以上を選べます。',
-                s4Title: '4. 部屋割りセットアップ',
-                s4Sub: '各部屋に入る人数を割り当ててください。',
-                autoArrange: '自動割り振り',
-                remaining: '未割り当ての残り',
-                s5Title: '5. どのくらいの期間旅行しますか？',
-                d3Note: '3泊2日も可能ですが、朝発・夜帰りの良いフライト時間がおすすめです。',
-                d4Badge: 'どこでも一番おすすめ',
-                s6Title: '6. 1人あたりの予算帯（₱2,000ごと）',
-                s7Title: '7. 行先を選択してください',
-                s8Title: '8. 希望ホテルの評価',
-                s8Std: '最低基準：個室・専用トイレ・エアコン完備。',
-                hYes: 'はい、こだわりがあります',
-                hYesNote: 'Will select good hotels, but price may vary.',
-                hNo: 'いいえ、こだわりはありません',
-                hNoNote: 'Standard lang \'to.',
-                hAny: 'どこでもOK、お任せします',
-                hAnyNote: 'Pinakamatipid（最安値重視）。',
-                s9Title: '9. プライスマッチ・規約＆スクショ用まとめ',
-                priceMatch: 'プライスマッチに対応しており、FBやパッケージの価格合わせに努めます（送ってください）。ただしピーク期・スーパーピーク期・夏休みシーズンなどの旅行日程によります。',
-                weatherNote: 'ご注意：天候はコントロールできないため、良い天気かご確認ください。',
-                agreeBtn: 'Okay, I agree to proceed（同意して進む）',
-                needAgree: '「Okay, I agree to proceed」を押すとレシート風のまとめがポップアップします。',
-                viewReceiptBtn: 'レシートを表示',
-                screenshotTip: 'Screenshot this page and send to Alvir.',
-                copyBtn: 'まとめをコピー',
-                copied: 'コピーしました！',
-                back: '戻る',
-                next: '次へ',
-                reset: 'リセット'
             }
         };
 
@@ -429,13 +382,12 @@
 
         function setLang(l) {
             state.lang = l;
-            ['tl', 'en', 'ja'].forEach(code => {
-                const btn = document.getElementById('btn' + code.toUpperCase());
-                if (!btn) return;
-                btn.className = code === l
-                    ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
-                    : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
-            });
+            document.getElementById('btnTL').className = l === 'tl'
+                ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
+                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+            document.getElementById('btnEN').className = l === 'en'
+                ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
+                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
             render();
         }
 
