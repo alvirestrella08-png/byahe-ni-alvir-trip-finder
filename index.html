@@ -102,6 +102,16 @@
             transform-origin: 75% 80%;
             animation: batokHandWrite 2.4s ease-in-out infinite;
         }
+        @keyframes whangOdTap {
+            0%, 100% { transform: rotate(0deg) translateY(0px); }
+            45% { transform: rotate(-18deg) translateY(-6px); }
+            65% { transform: rotate(12deg) translateY(5px); }
+        }
+        .whangod-stick {
+            transform-box: fill-box;
+            transform-origin: 85% 80%;
+            animation: whangOdTap 0.9s ease-in-out infinite;
+        }
         @keyframes receiptUnfold {
             0% { opacity: 0; transform: translateY(-20px) scaleY(0.18); transform-origin: top center; }
             70% { opacity: 1; transform: translateY(3px) scaleY(1.01); transform-origin: top center; }
@@ -206,9 +216,68 @@
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
 
-    <!-- 3-Step Onboarding Welcome Banner Overlay -->
+    <!-- 3-Step English Onboarding Welcome Banner Overlay -->
     <div id="onboardingOverlay" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div id="onboardingBox" class="modal-pop w-full max-w-2xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto"></div>
+    </div>
+
+    <!-- 30-Second Idle Pop-Up: Apo Whang-Od Reminder -->
+    <div id="whangOdModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="modal-pop w-full max-w-md rounded-3xl overflow-hidden border-2 border-phYellow bg-white text-slate-900 shadow-2xl">
+            <div class="bg-gradient-to-r from-phBlue to-phBlueDark text-white px-5 py-3.5 flex items-center justify-between">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-phYellow text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
+                        30-Second Check-In
+                    </span>
+                    <h3 class="signboard-title text-lg leading-tight mt-1">Apo Whang-Od</h3>
+                </div>
+                <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-phRed text-white">Kalinga</span>
+            </div>
+
+            <div class="p-5 flex items-center gap-4">
+                <!-- Stylized Apo Whang-Od SVG Avatar with Traditional Batok Stick -->
+                <svg viewBox="0 0 110 115" class="w-24 h-24 shrink-0 rounded-2xl bg-amber-50 border border-amber-200 p-1">
+                    <!-- Hair Bun & Headscarf -->
+                    <circle cx="54" cy="24" r="14" fill="#1E293B"/>
+                    <path d="M32,42 Q54,28 76,42 L74,52 Q54,44 34,52 Z" fill="#CE1126"/>
+                    <path d="M35,45 Q54,36 73,45" stroke="#FCD116" stroke-width="2" fill="none"/>
+                    <!-- Face -->
+                    <ellipse cx="54" cy="58" rx="18" ry="21" fill="#D99B66" stroke="#78350F" stroke-width="1.5"/>
+                    <!-- Smiling Eyes & Gentle Wrinkles -->
+                    <path d="M44,54 Q48,50 51,54" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M57,54 Q61,50 64,54" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <!-- Warm Grin -->
+                    <path d="M46,66 Q54,73 62,66" stroke="#78350F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                    <!-- Traditional Woven Top & Kalinga Beads -->
+                    <path d="M28,104 Q32,80 54,80 Q76,80 80,104 Z" fill="#0F172A"/>
+                    <path d="M40,83 Q54,93 68,83" stroke="#FCD116" stroke-width="3" fill="none"/>
+                    <path d="M42,88 Q54,98 66,88" stroke="#CE1126" stroke-width="2.5" fill="none"/>
+                    <!-- Animated Bamboo Batok Tapping Stick -->
+                    <g class="whangod-stick">
+                        <line x1="74" y1="74" x2="102" y2="52" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>
+                        <line x1="78" y1="71" x2="73" y2="83" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                </svg>
+
+                <div class="space-y-2">
+                    <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 relative">
+                        <p class="signboard-title text-base sm:text-lg text-slate-900 leading-snug">
+                            "Apo! Matagal ka pa ba? Batukan kita gusto mo?"
+                        </p>
+                    </div>
+                    <p class="text-[11px] font-medium text-slate-500">
+                        30 seconds ka nang nakatigil—tuloy na natin ang trip assessment mo!
+                    </p>
+                </div>
+            </div>
+
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+                <button type="button" onclick="dismissWhangOd()"
+                    class="px-5 py-2 rounded-xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs shadow-xs transition">
+                    Haha sige po Apo, tuloy na! →
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- Extra-Large Wildlife Animation Stage -->
@@ -266,13 +335,13 @@
         <div class="premium-card rounded-2xl p-3.5 sm:px-5 relative overflow-hidden">
             <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
                 <span class="signboard-title text-sm text-phBlue">Trip Route Progress</span>
-                <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">11%</span>
+                <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">10%</span>
             </div>
 
             <!-- Road Track + Jeepney + Checkered Finish Line Banner -->
             <div class="relative h-14 flex items-center mb-2">
                 <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden pr-24">
-                    <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 11%"></div>
+                    <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 10%"></div>
                 </div>
 
                 <!-- Black & White Checkered Finish Line Banner -->
@@ -489,6 +558,8 @@
             roomSetup: [],
             duration: '4D3N',
             d3Confirmed: false,
+            occasion: 'family',
+            occasionOther: '',
             budget: '₱5,000 - ₱7,000',
             destTab: 'local',
             destination: '',
@@ -501,6 +572,7 @@
 
         let slideTimer = null;
         let animalHideTimer = null;
+        let idleWhangOdTimer = null;
         let audioCtx = null;
 
         const INITIAL_ANIMALS = ['turtle', 'carabao', 'tarsier', 'whaleshark'];
@@ -524,7 +596,7 @@
             { name: 'Da Nang', tag: 'My Khe Beach, Marble Mtns & Golden Bridge', sky: '#0284C7', water: '#38BDF8', accent: '#CE1126', scene: 'danang' },
             { name: 'Hanoi & Sapa', tag: 'Old Quarter & Fansipan Terraces', sky: '#0369A1', water: '#60A5FA', accent: '#15803D', scene: 'sapa' },
             { name: 'Thailand', tag: 'Bangkok Temples & Phuket Coast', sky: '#1D4ED8', water: '#22D3EE', accent: '#FCD116', scene: 'thailand' },
-            { name: 'Singapore', tag: 'Merlion Park & Marina Bay', sky: '#0038A8', water: '#0EA5E9', accent: '#CE1126', scene: 'merlion' },
+            { name: 'Singapore & KL', tag: 'Merlion Park, Marina Bay & Petronas Towers', sky: '#0038A8', water: '#0EA5E9', accent: '#CE1126', scene: 'merlion' },
             { name: 'Hong Kong', tag: 'Hong Kong Disneyland & Victoria Harbour', sky: '#1E40AF', water: '#38BDF8', accent: '#FCD116', scene: 'hkdisney' },
             { name: 'Macau', tag: 'Ruins of St. Paul\'s & Cotai Strip', sky: '#0369A1', water: '#60A5FA', accent: '#CE1126', scene: 'macau' },
             { name: 'Bali', tag: 'Jungle Swing & Flowing Dress', sky: '#0284C7', water: '#2DD4BF', accent: '#FCD116', scene: 'baliswing' }
@@ -557,6 +629,7 @@
             'Thailand - Bangkok Only',
             'Thailand - Bangkok & Phuket',
             'Singapore',
+            'Singapore to Malaysia (Kuala Lumpur)',
             'Hong Kong (with Disneyland / Ocean Park)',
             'Hong Kong + Macau Twin City',
             'Macau',
@@ -576,7 +649,7 @@
 
         const I18N = {
             tl: {
-                steps: ['1. Ilan Lahat', '2. Klasipikasyon', '3. Kwarto', '4. Room Setup', '5. Tagal', '6. Budget', '7. Destinasyon', '8. Hotel', '9. Buod'],
+                steps: ['1. Ilan Lahat', '2. Klasipikasyon', '3. Kwarto', '4. Room Setup', '5. Tagal', '6. Okasyon', '7. Budget', '8. Destinasyon', '9. Hotel', '10. Buod'],
                 s1Title: '1. Ilan lahat ang babyahe?',
                 s1Sub: 'Overall headcount kasama ang bata, teens, adults, at seniors.',
                 s2Title: '2. Klasipikasyon ng mga babyahe',
@@ -601,20 +674,28 @@
                 d3Yes: 'Oo, okay lang sa akin',
                 d3No: 'Hindi, balik sa options',
                 d4Badge: 'Most Recommended Anywhere',
-                s6Title: '6. Budget range per pax (kada ₱2,000)',
-                s7Title: '7. Local o International ba ang byahe?',
-                s7Sub: 'Pumili muna sa Local (Philippines) o International destinations.',
+                s6OccasionTitle: '6. May sine-celebrate ba kayo sa trip na \'to?',
+                s6OccasionSub: 'Pumili ng okasyon para ma-customize natin ang vibe at itinerary.',
+                occBday: 'Birthday',
+                occAnniv: 'Anniversary',
+                occHoneymoon: 'Honeymoon',
+                occFamily: 'Family Trip',
+                occOthers: 'Others (Please specify)',
+                occPlaceholder: 'I-type dito ang okasyon (hal. Barkada Trip, Graduation, Company Outing)...',
+                s7BudgetTitle: '7. Budget range per pax (kada ₱2,000)',
+                s8DestTitle: '8. Local o International ba ang byahe?',
+                s8DestSub: 'Pumili muna sa Local (Philippines) o International destinations.',
                 destLocalBtn: 'Local (Philippines)',
                 destIntlBtn: 'International',
-                s8Title: '8. Preferred Hotel Assessment',
-                s8Std: 'Minimum standard: Private room, private toilet, at air-conditioned.',
+                s9HotelTitle: '9. Preferred Hotel Assessment',
+                s9Std: 'Minimum standard: Private room, private toilet, at air-conditioned.',
                 hYes: 'Yes, maselan ako',
                 hYesNote: 'Will select good hotels, but price may vary.',
                 hNo: 'No, di ako maselan',
                 hNoNote: 'Standard lang \'to.',
                 hAny: 'Okay ako kahit saan, bahala ka na',
                 hAnyNote: 'Pinakamatipid.',
-                s9Title: '9. Price Match, Terms & Screenshot Summary',
+                s10SummaryTitle: '10. Price Match, Terms & Screenshot Summary',
                 priceMatch: 'Tumatanggap ako ng price match at pipilitin kong mag-price match sa FB at packages—i-send lang sa akin. Depende pa rin ito sa travel dates, lalo na during peak, super peak, at summer season.',
                 weatherNote: 'Paalala: Make sure lang na okay ang weather dahil uncontrollable ito.',
                 agreeBtn: 'Okay, I agree to proceed',
@@ -628,7 +709,7 @@
                 reset: 'Reset'
             },
             en: {
-                steps: ['1. Total Pax', '2. Breakdown', '3. Rooms', '4. Room Setup', '5. Duration', '6. Budget', '7. Destination', '8. Hotel', '9. Summary'],
+                steps: ['1. Total Pax', '2. Breakdown', '3. Rooms', '4. Room Setup', '5. Duration', '6. Occasion', '7. Budget', '8. Destination', '9. Hotel', '10. Summary'],
                 s1Title: '1. How many travelers in total?',
                 s1Sub: 'Overall count including children, teens, adults, and seniors.',
                 s2Title: '2. Traveler classification',
@@ -653,20 +734,28 @@
                 d3Yes: 'Yes, that is okay with me',
                 d3No: 'No, go back to options',
                 d4Badge: 'Most Recommended Anywhere',
-                s6Title: '6. Budget range per pax (every ₱2,000)',
-                s7Title: '7. Is this a Local or International trip?',
-                s7Sub: 'Select Local (Philippines) or International first, then pick your destination.',
+                s6OccasionTitle: '6. Are you celebrating anything on this trip?',
+                s6OccasionSub: 'Pick an occasion so we can tailor the vibe and itinerary for you.',
+                occBday: 'Birthday',
+                occAnniv: 'Anniversary',
+                occHoneymoon: 'Honeymoon',
+                occFamily: 'Family Trip',
+                occOthers: 'Others (Please specify)',
+                occPlaceholder: 'Specify your occasion here (e.g., Barkada Trip, Graduation, Reconnect)...',
+                s7BudgetTitle: '7. Budget range per pax (every ₱2,000)',
+                s8DestTitle: '8. Is this a Local or International trip?',
+                s8DestSub: 'Select Local (Philippines) or International first, then pick your destination.',
                 destLocalBtn: 'Local (Philippines)',
                 destIntlBtn: 'International',
-                s8Title: '8. Preferred Hotel Assessment',
-                s8Std: 'Minimum standard: Private room, private toilet, and air-conditioned.',
+                s9HotelTitle: '9. Preferred Hotel Assessment',
+                s9Std: 'Minimum standard: Private room, private toilet, and air-conditioned.',
                 hYes: 'Yes, I am particular',
                 hYesNote: 'Will select good hotels, but price may vary.',
                 hNo: 'No, I am not particular',
                 hNoNote: 'Standard lang \'to.',
                 hAny: 'Okay with anywhere, up to you',
                 hAnyNote: 'Pinakamatipid (most budget-friendly).',
-                s9Title: '9. Price Match, Terms & Screenshot Summary',
+                s10SummaryTitle: '10. Price Match, Terms & Screenshot Summary',
                 priceMatch: 'I accept price matching and will try to price-match FB deals and packages—just send them to me. This still depends on travel dates, especially during peak, super peak, and summer season.',
                 weatherNote: 'Reminder: Please make sure the weather is okay as it is uncontrollable.',
                 agreeBtn: 'Okay, I agree to proceed',
@@ -684,6 +773,36 @@
         function t() {
             return I18N[state.lang];
         }
+
+        // 30-Second Inactivity Timer for Apo Whang-Od Pop-Up
+        function resetWhangOdIdleTimer() {
+            clearTimeout(idleWhangOdTimer);
+            const modal = document.getElementById('whangOdModal');
+            if (modal && !modal.classList.contains('hidden')) return;
+
+            idleWhangOdTimer = setTimeout(() => {
+                const m = document.getElementById('whangOdModal');
+                if (m) {
+                    m.classList.remove('hidden');
+                    sfxWhangOdTap();
+                }
+            }, 30000);
+        }
+
+        function dismissWhangOd() {
+            const m = document.getElementById('whangOdModal');
+            if (m) m.classList.add('hidden');
+            resetWhangOdIdleTimer();
+        }
+
+        ['click', 'keydown', 'input', 'touchstart'].forEach(evt => {
+            window.addEventListener(evt, () => {
+                const m = document.getElementById('whangOdModal');
+                if (m && m.classList.contains('hidden')) {
+                    resetWhangOdIdleTimer();
+                }
+            }, { passive: true });
+        });
 
         function checkIconSvg(bgClass = 'bg-phBlue', strokeColor = '#FFFFFF') {
             return `
@@ -717,21 +836,18 @@
                         <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
                             Welcome · 1 of 3
                         </span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2.5 leading-snug">
+                        <h2 class="signboard-title text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
                             Welcome to my personalized travel assessment guide!
                         </h2>
-                        <p class="text-xs text-blue-200 font-medium mt-1">
-                            Your Personalized Travel Assessment Guide
+                        <p class="text-xs text-blue-200 font-semibold mt-1">
+                            Custom Philippine & International Travel Concierge
                         </p>
                     </div>
 
                     <div class="p-6 space-y-4">
-                        <div class="p-4 rounded-2xl bg-blue-50/75 border border-blue-200/80 space-y-1.5">
+                        <div class="p-4 rounded-2xl bg-blue-50/75 border border-blue-200/80">
                             <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
-                                Ginawa ko 'to para mas natin malaman kung anong pinaka-swak na trip for you :)
-                            </p>
-                            <p class="text-xs font-medium text-slate-500">
-                                I created this so we can easily find the best-fit trip tailored for you :)
+                                I created this personalized guide so we can find the best-fit trip tailored just for you :)
                             </p>
                         </div>
 
@@ -739,15 +855,15 @@
                             <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
                                 ${checkIconSvg('bg-phBlue', '#FFFFFF')}
                                 <div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Swak sa Budget at Pacing</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">Tailored to your budget & group pace</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Tailored to Your Budget</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Matched to your group size, dates, and comfort level</div>
                                 </div>
                             </div>
                             <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
                                 ${checkIconSvg('bg-phRed', '#FFFFFF')}
                                 <div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Mabilis at Walang Hassle</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">Quick step-by-step assessment</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Fast & Hassle-Free</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Quick step-by-step assessment with instant summary</div>
                                 </div>
                             </div>
                         </div>
@@ -777,11 +893,11 @@
                         <span class="inline-block px-3 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold uppercase tracking-wider">
                             Exclusive Access · 2 of 3
                         </span>
-                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-2.5 leading-snug">
+                        <h2 class="signboard-title text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
                             Exclusive Booking for Friends & Friends of Friends
                         </h2>
-                        <p class="text-xs text-blue-200 font-medium mt-1">
-                            Eksklusibo lang ito para sa mga kaibigan at kakilala ni Alvir
+                        <p class="text-xs text-blue-200 font-semibold mt-1">
+                            Private booking access exclusively for Alvir's circle and referrals
                         </p>
                     </div>
 
@@ -791,8 +907,8 @@
                                 class="text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${isFriend ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
                                 ${checkIconSvg(isFriend ? 'bg-phBlue' : 'bg-slate-200', isFriend ? '#FFFFFF' : '#64748B')}
                                 <div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Direct Friend ni Alvir</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">Personal friend / direct contact</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Direct Friend of Alvir</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Personal friend or direct contact</div>
                                 </div>
                             </button>
 
@@ -801,25 +917,22 @@
                                 ${checkIconSvg(!isFriend ? 'bg-phRed' : 'bg-slate-200', !isFriend ? '#FFFFFF' : '#64748B')}
                                 <div>
                                     <div class="text-xs sm:text-sm font-extrabold text-slate-900">Friend of a Friend / Referred</div>
-                                    <div class="text-[11px] text-slate-500 mt-0.5">Ni-refer ng common friend</div>
+                                    <div class="text-[11px] text-slate-500 mt-0.5">Referred by a mutual friend</div>
                                 </div>
                             </button>
                         </div>
 
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                             <label for="referrerInput" class="block text-xs sm:text-sm font-extrabold text-slate-900">
-                                Sino ang nag-refer o common friend natin?
+                                Who referred you or who is our mutual friend?
                                 <span class="font-medium text-slate-500 text-xs">
-                                    ${isFriend ? '(Optional kung direct friend)' : '(Required)'}
+                                    ${isFriend ? '(Optional if direct friend)' : '(Required)'}
                                 </span>
                             </label>
-                            <p class="text-[11px] text-slate-500">
-                                Type the name of whoever referred you or our common friend
-                            </p>
                             <input id="referrerInput" type="text"
                                 value="${state.referrerName.replace(/"/g, '&quot;')}"
                                 oninput="updateReferrerName(this.value)"
-                                placeholder="Hal. Joyce Santos / pangalan ng nag-refer..."
+                                placeholder="Type the name of your referrer or our common friend..."
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-phBlue" />
                         </div>
                     </div>
@@ -838,7 +951,7 @@
                 return;
             }
 
-            // Banner 3: Meet the Owner (1/3 Left Photo Column, 2/3 Right Content Column)
+            // Banner 3: Meet the Owner (English Only, 1/3 Left Photo Column, 2/3 Right Content Column)
             box.className = 'modal-pop w-full max-w-4xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
             box.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-3">
@@ -851,7 +964,7 @@
                             <span class="inline-block px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[10px] font-extrabold uppercase tracking-wider">
                                 Meet the Owner · 3 of 3
                             </span>
-                            <div class="text-lg font-extrabold tracking-tight mt-1.5 leading-tight">Alvir Estrella</div>
+                            <div class="signboard-title text-xl mt-1.5 leading-tight">Alvir Estrella</div>
                             <div class="text-[11px] text-slate-200 font-medium">Freediver · Travel Coordinator</div>
                         </div>
                     </div>
@@ -860,7 +973,7 @@
                     <div class="md:col-span-2 flex flex-col justify-between">
                         <div>
                             <div class="bg-gradient-to-r from-phBlue to-phBlueDark text-white px-6 py-4 border-b border-blue-900/40">
-                                <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+                                <h2 class="signboard-title text-2xl sm:text-3xl text-white leading-tight">
                                     Meet the Owner, Alvir
                                 </h2>
                                 <p class="text-xs text-blue-200 font-semibold mt-0.5">
@@ -871,13 +984,10 @@
                             <div class="p-5 sm:p-6 space-y-4">
                                 <div class="p-4 rounded-2xl bg-blue-50/75 border border-blue-200/80 space-y-1.5">
                                     <div class="text-[11px] font-extrabold uppercase tracking-wider text-phRed">
-                                        Bakit Bumabalik ang mga Kaibigan at Kliyente · Why Clients Keep Coming Back
+                                        Why Clients Keep Coming Back
                                     </div>
                                     <p class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
-                                        Madaling kausap, transparent, at talagang mahilig mag-travel at mag-freedive—tinuturing ni Alvir ang bawat solo traveler, barkada, at pamilya na parang personal na kaibigan.
-                                    </p>
-                                    <p class="text-[11px] text-slate-500 leading-relaxed">
-                                        Approachable, transparent, and genuinely passionate about travel and freediving—Alvir treats solo travelers, barkadas, and families like personal friends with honest pricing, practical flight-timing advice, and realistic itineraries.
+                                        Approachable, transparent, and genuinely passionate about travel and freediving—Alvir treats solo travelers, barkadas, and families like personal friends. Clients return trip after trip for straightforward pricing, practical flight-timing advice, and realistic itineraries tailored around each group's schedule and energy level.
                                     </p>
                                 </div>
 
@@ -885,22 +995,20 @@
                                     <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
                                         ${checkIconSvg('bg-phBlue', '#FFFFFF')}
                                         <div>
-                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Smart Itinerary & Energy Guide</div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Smart Itinerary & Daily Energy Guide</div>
                                             <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                                Malinaw na gabay sa pagod at pacing para swak sa schedule ng grupo.
+                                                Transparent feedback and clear daily fatigue/energy guidance so your trip matches your group's pace.
                                             </p>
-                                            <p class="text-[10px] text-slate-400 mt-0.5">Clear daily fatigue/energy guidance.</p>
                                         </div>
                                     </div>
 
                                     <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
                                         ${checkIconSvg('bg-phRed', '#FFFFFF')}
                                         <div>
-                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">First-Hand Experience</div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">First-Hand Experience by the Owner</div>
                                             <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                                Bawat tour at ruta ay personal nang napuntahan at subok na kasama ang trusted local operators.
+                                                Every tour and route has been personally explored and experienced, partnered with trusted local operators.
                                             </p>
-                                            <p class="text-[10px] text-slate-400 mt-0.5">Personally explored & partnered with trusted operators.</p>
                                         </div>
                                     </div>
 
@@ -909,9 +1017,8 @@
                                         <div>
                                             <div class="text-xs sm:text-sm font-extrabold text-slate-900">On-Tour Photo & Guide Option</div>
                                             <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                                Pwedeng sumama para mag-guide at mag-picture sa buong tour kapag ni-request.
+                                                Available to join and guide throughout the tour—and take pictures—when requested.
                                             </p>
-                                            <p class="text-[10px] text-slate-400 mt-0.5">Available to join, guide & take photos upon request.</p>
                                         </div>
                                     </div>
 
@@ -920,9 +1027,8 @@
                                         <div>
                                             <div class="text-xs sm:text-sm font-extrabold text-slate-900">Budget to Midrange Options</div>
                                             <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                                                Malinaw na pagpipilian mula Budget B at Budget A hanggang Midrange Hotel.
+                                                Clear accommodation choices from Budget B and Budget A up to Midrange Hotel.
                                             </p>
-                                            <p class="text-[10px] text-slate-400 mt-0.5">Clear choices from Budget B/A up to Midrange.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -936,7 +1042,7 @@
                             </button>
                             <button type="button" onclick="finishOnboarding()"
                                 class="px-6 py-2.5 rounded-2xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs sm:text-sm shadow-sm transition">
-                                Simulan ang Trip Assessment →
+                                Start Trip Assessment →
                             </button>
                         </div>
                     </div>
@@ -981,6 +1087,7 @@
         function finishOnboarding() {
             state.introOpen = false;
             renderOnboarding();
+            resetWhangOdIdleTimer();
         }
 
         function reopenIntro() {
@@ -1016,6 +1123,12 @@
             gain.connect(ctx.destination);
             osc.start(now);
             osc.stop(now + duration + 0.02);
+        }
+
+        function sfxWhangOdTap() {
+            playTone(320, 0.07, 'triangle', 0.045, 0);
+            playTone(440, 0.07, 'triangle', 0.045, 0.14);
+            playTone(320, 0.07, 'triangle', 0.045, 0.28);
         }
 
         function sfxJeepStep() {
@@ -1326,6 +1439,10 @@
                         <rect y="145" width="400" height="65" fill="url(#sgSea)"/>
                         <polygon points="235,145 252,58 270,145" fill="#F8FAFC"/>
                         <polygon points="252,58 270,145 258,145" fill="#CBD5E1"/>
+                        <!-- Petronas Twin Towers Silhouette -->
+                        <rect x="304" y="54" width="12" height="91" fill="#E2E8F0"/>
+                        <rect x="326" y="54" width="12" height="91" fill="#E2E8F0"/>
+                        <rect x="316" y="96" width="10" height="4" fill="#F8FAFC"/>
                         <path d="M108,146 Q134,104 166,120 Q182,130 168,148 L108,148 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
                         <circle cx="165" cy="108" r="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
                         <polygon points="180,106 196,110 180,115" fill="#CE1126"/>
@@ -1467,10 +1584,14 @@
                 state.destination = match || name;
             } else {
                 state.destTab = 'intl';
-                const match = INTL_DESTINATIONS.find(d => d.toLowerCase().includes(name.toLowerCase()));
-                state.destination = match || name;
+                if (name === 'Singapore & KL') {
+                    state.destination = 'Singapore to Malaysia (Kuala Lumpur)';
+                } else {
+                    const match = INTL_DESTINATIONS.find(d => d.toLowerCase().includes(name.toLowerCase()));
+                    state.destination = match || name;
+                }
             }
-            state.step = 7;
+            state.step = 8;
             render();
         }
 
@@ -1486,7 +1607,7 @@
         }
 
         function getActiveSteps() {
-            const all = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            const all = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
             return hasRoomSetupStep() ? all : all.filter(s => s !== 4);
         }
 
@@ -1614,6 +1735,23 @@
             render();
         }
 
+        function setOccasion(val) {
+            state.occasion = val;
+            render();
+        }
+
+        function updateOccasionOther(val) {
+            state.occasionOther = val;
+            const nextBtn = document.getElementById('mainNextBtn');
+            if (nextBtn && state.step === 6) {
+                const ok = canGoNext();
+                nextBtn.disabled = !ok;
+                nextBtn.className = ok
+                    ? 'px-5 py-2 rounded-xl text-xs font-extrabold bg-phBlue text-white hover:bg-phBlueDark shadow-xs'
+                    : 'px-5 py-2 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-400 cursor-not-allowed';
+            }
+        }
+
         function setDestTab(tab) {
             state.destTab = tab;
             render();
@@ -1642,7 +1780,13 @@
                 if (state.duration === '3D2N' && !state.d3Confirmed) return false;
                 return true;
             }
-            if (state.step === 7) {
+            if (state.step === 6) {
+                if (state.occasion === 'others') {
+                    return state.occasionOther.trim().length > 0;
+                }
+                return Boolean(state.occasion);
+            }
+            if (state.step === 8) {
                 return Boolean(state.destination);
             }
             return true;
@@ -1686,6 +1830,8 @@
             state.roomSetup = [];
             state.duration = '4D3N';
             state.d3Confirmed = false;
+            state.occasion = 'family';
+            state.occasionOther = '';
             state.budget = '₱5,000 - ₱7,000';
             state.destTab = 'local';
             state.destination = '';
@@ -1743,6 +1889,14 @@
             return parts.length ? parts.join(', ') : 'Unassigned';
         }
 
+        function getOccasionDisplayLabel() {
+            if (state.occasion === 'birthday') return 'Birthday';
+            if (state.occasion === 'anniversary') return 'Anniversary';
+            if (state.occasion === 'honeymoon') return 'Honeymoon';
+            if (state.occasion === 'family') return 'Family Trip';
+            return state.occasionOther.trim() ? `Others (${state.occasionOther.trim()})` : 'Others';
+        }
+
         function buildSummaryText() {
             const roomLines = hasRoomSetupStep()
                 ? state.roomSetup.map((r, i) => `  Room ${i + 1}: ${formatRoomGuestLabels(r)}`).join('\n')
@@ -1773,6 +1927,7 @@
                 `Rooms     : ${state.rooms}`,
                 ...(hasRoomSetupStep() ? ['Room Setup:', roomLines] : []),
                 `Duration  : ${state.duration}`,
+                `Occasion  : ${getOccasionDisplayLabel()}`,
                 `Budget/Pax: ${state.budget}`,
                 `Trip Type : ${scopeLabel}`,
                 `Destin.   : ${state.destination || 'Not selected'}`,
@@ -1996,10 +2151,54 @@
                 `;
             }
 
+            // Step 6: Occasion / Celebration
             if (state.step === 6) {
+                const occasions = [
+                    { id: 'birthday', label: tr.occBday, icon: '🎂' },
+                    { id: 'anniversary', label: tr.occAnniv, icon: '💍' },
+                    { id: 'honeymoon', label: tr.occHoneymoon, icon: '🥂' },
+                    { id: 'family', label: tr.occFamily, icon: '👨‍👩‍👧‍👦' },
+                    { id: 'others', label: tr.occOthers, icon: '✨' }
+                ];
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s6Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s6OccasionTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s6OccasionSub}</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                            ${occasions.map(o => {
+                                const sel = state.occasion === o.id;
+                                return `
+                                    <button type="button" onclick="setOccasion('${o.id}')"
+                                        class="text-left p-3.5 rounded-2xl border-2 transition flex items-center gap-3 ${sel ? 'border-phBlue bg-blue-50/75 shadow-2xs' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                        <span class="text-xl">${o.icon}</span>
+                                        <span class="font-extrabold text-xs sm:text-sm text-slate-900">${o.label}</span>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${state.occasion === 'others' ? `
+                            <div class="mt-3.5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                                <label for="occasionOtherInput" class="block text-xs font-extrabold text-slate-800 mb-1.5">
+                                    Please specify:
+                                </label>
+                                <input id="occasionOtherInput" type="text"
+                                    value="${state.occasionOther.replace(/"/g, '&quot;')}"
+                                    oninput="updateOccasionOther(this.value)"
+                                    placeholder="${tr.occPlaceholder}"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-phBlue" />
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            // Step 7: Budget
+            if (state.step === 7) {
+                return `
+                    <div>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s7BudgetTitle}</h2>
                         <div class="grid grid-cols-2 gap-2.5 mt-4">
                             ${BUDGETS.map(b => {
                                 const sel = state.budget === b;
@@ -2015,12 +2214,13 @@
                 `;
             }
 
-            if (state.step === 7) {
+            // Step 8: Destination
+            if (state.step === 8) {
                 const activeList = state.destTab === 'intl' ? INTL_DESTINATIONS : LOCAL_DESTINATIONS;
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s7Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s7Sub}</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s8DestTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s8DestSub}</p>
 
                         <div class="mt-3 grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
                             <button type="button" onclick="setDestTab('local')"
@@ -2053,7 +2253,8 @@
                 `;
             }
 
-            if (state.step === 8) {
+            // Step 9: Hotel Assessment
+            if (state.step === 9) {
                 const items = [
                     { id: 'particular', title: tr.hYes, note: tr.hYesNote },
                     { id: 'standard', title: tr.hNo, note: tr.hNoNote },
@@ -2061,9 +2262,9 @@
                 ];
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s8Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s9HotelTitle}</h2>
                         <div class="mt-2 px-4 py-2.5 rounded-2xl bg-blue-50 text-phBlue text-xs font-extrabold border border-blue-200/80">
-                            ${tr.s8Std}
+                            ${tr.s9Std}
                         </div>
                         <div class="space-y-2.5 mt-4">
                             ${items.map(it => {
@@ -2081,9 +2282,10 @@
                 `;
             }
 
+            // Step 10: Summary
             return `
                 <div>
-                    <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s9Title}</h2>
+                    <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s10SummaryTitle}</h2>
 
                     <div class="mt-3 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-center gap-3">
                         <svg viewBox="0 0 110 64" class="w-24 h-14 shrink-0">
@@ -2160,7 +2362,7 @@
                     </div>
 
                     ${!isLast ? `
-                        <button type="button" ${nextAllowed ? '' : 'disabled'} onclick="nextStep()"
+                        <button id="mainNextBtn" type="button" ${nextAllowed ? '' : 'disabled'} onclick="nextStep()"
                             class="px-5 py-2 rounded-xl text-xs font-extrabold ${nextAllowed ? 'bg-phBlue text-white hover:bg-phBlueDark shadow-xs' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
                             ${tr.next}
                         </button>
