@@ -7,15 +7,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        signboard: ['"Archivo Black"', 'sans-serif'],
-                        route: ['"Oswald"', 'sans-serif'],
-                        sans: ['"Inter"', 'sans-serif'],
+                        signboard: ['"Archivo Black"', '"Noto Sans JP"', 'sans-serif'],
+                        route: ['"Oswald"', '"Noto Sans JP"', 'sans-serif'],
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
                     },
                     colors: {
                         phBlue: '#0038A8',
@@ -35,12 +35,12 @@
             color: #18181B;
         }
         .signboard-text {
-            font-family: 'Archivo Black', sans-serif;
+            font-family: 'Archivo Black', 'Noto Sans JP', sans-serif;
             letter-spacing: -0.02em;
             text-transform: uppercase;
         }
         .route-badge {
-            font-family: 'Oswald', sans-serif;
+            font-family: 'Oswald', 'Noto Sans JP', sans-serif;
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
@@ -54,6 +54,30 @@
         .thin-scroll::-webkit-scrollbar-thumb {
             background: #CBD5E1;
             border-radius: 9999px;
+        }
+        .receipt-paper {
+            background: repeating-linear-gradient(
+                180deg,
+                #FFFFFF 0px,
+                #FFFFFF 28px,
+                #F8FAFC 28px,
+                #F8FAFC 29px
+            );
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35);
+        }
+        .receipt-sawtooth-top {
+            background-image: linear-gradient(135deg, #0038A8 50%, transparent 50%), linear-gradient(225deg, #0038A8 50%, transparent 50%);
+            background-position: top left;
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            height: 14px;
+        }
+        .receipt-sawtooth-bottom {
+            background-image: linear-gradient(45deg, #FCD116 50%, transparent 50%), linear-gradient(315deg, #FCD116 50%, transparent 50%);
+            background-position: bottom left;
+            background-size: 14px 14px;
+            background-repeat: repeat-x;
+            height: 14px;
         }
         @keyframes flagWave {
             0%, 100% { transform: skewY(0deg) scaleX(1); }
@@ -90,20 +114,15 @@
         <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-40 sm:h-52 opacity-85">
             <rect x="0" y="210" width="1440" height="70" fill="#BAE6FD" opacity="0.5"/>
             <path d="M0,225 Q360,215 720,225 T1440,225 L1440,280 L0,280 Z" fill="#FDE68A" opacity="0.65"/>
-            <!-- El Nido Cliffs -->
             <path d="M20,225 L45,115 L70,135 L95,95 L125,130 L145,105 L175,225 Z" fill="#64748B" opacity="0.32"/>
-            <!-- Mayon Volcano -->
             <path d="M190,225 Q310,165 360,65 Q372,58 384,65 Q434,165 555,225 Z" fill="#0038A8" opacity="0.18"/>
             <ellipse cx="372" cy="96" rx="34" ry="6" fill="#FFFFFF" opacity="0.8"/>
-            <!-- Banaue Rice Terraces -->
             <path d="M520,225 Q630,150 740,225 Z" fill="#15803D" opacity="0.2"/>
             <path d="M545,212 Q630,162 715,212" fill="none" stroke="#166534" stroke-width="3" opacity="0.28"/>
             <path d="M565,198 Q630,160 695,198" fill="none" stroke="#166534" stroke-width="3" opacity="0.28"/>
-            <!-- Chocolate Hills -->
             <path d="M770,225 Q825,140 880,225 Z" fill="#92400E" opacity="0.22"/>
             <path d="M850,225 Q915,125 980,225 Z" fill="#B45309" opacity="0.26"/>
             <path d="M945,225 Q1005,145 1065,225 Z" fill="#78350F" opacity="0.2"/>
-            <!-- Boracay Palms -->
             <g transform="translate(1320, 120)" opacity="0.42">
                 <path d="M25,105 Q18,55 30,12" stroke="#78350F" stroke-width="5" fill="none"/>
                 <path d="M30,12 Q5,4 -10,22" stroke="#15803D" stroke-width="4" fill="none"/>
@@ -150,7 +169,6 @@
         </div>
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-                <!-- Bandera -->
                 <div class="flex items-center shrink-0">
                     <div class="w-0.5 h-7 bg-amber-900"></div>
                     <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag shadow-xs">
@@ -161,7 +179,6 @@
                     </svg>
                 </div>
 
-                <!-- Jeepney Accent -->
                 <div class="hidden sm:flex items-center animate-jeep shrink-0">
                     <svg viewBox="0 0 54 28" class="w-11 h-6">
                         <rect x="4" y="5" width="42" height="15" rx="3" fill="#FCD116" stroke="#18181B" stroke-width="1.5"/>
@@ -177,22 +194,54 @@
                 </h1>
             </div>
 
-            <!-- Language Switcher -->
-            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
-                <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
-                <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
+            <!-- Language Switcher: Tagalog / English / Japanese -->
+            <div class="flex flex-col items-end gap-0.5">
+                <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
+                    <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
+                    <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
+                    <button type="button" id="btnJA" onclick="setLang('ja')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">日本語</button>
+                </div>
+                <span class="text-[10px] font-bold text-phRed">Japanese- exclusive for Gehlee na may insomnia</span>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 flex flex-col">
-        <!-- Step Progress Strip -->
         <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-2 mb-3"></div>
-
-        <!-- Step Card -->
         <div id="stepCard" class="bg-white/95 backdrop-blur rounded-2xl border-2 border-phBlue/25 shadow-lg p-4 sm:p-6 flex-1 flex flex-col justify-between"></div>
     </main>
+
+    <!-- Receipt Pop-Up Modal -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+        <div class="w-full max-w-md max-h-[96dvh] flex flex-col rounded-2xl overflow-hidden border-2 border-phYellow">
+            <div class="receipt-sawtooth-top shrink-0"></div>
+            <div class="receipt-paper px-4 sm:px-5 py-3 flex-1 overflow-y-auto thin-scroll text-slate-900">
+                <div class="text-center border-b-2 border-dashed border-slate-300 pb-2">
+                    <div class="text-[11px] font-extrabold uppercase tracking-widest text-phRed">★ OFFICIAL TRIP RECEIPT ★</div>
+                    <div class="signboard-text text-sm sm:text-base text-phBlue mt-0.5">Byahe ni Alvir + Trip Finder</div>
+                    <div id="receiptBannerMsg" class="mt-1.5 inline-block px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold border border-phGold">
+                        Screenshot this page and send to Alvir.
+                    </div>
+                </div>
+
+                <pre id="receiptBody" class="mt-2.5 text-[11px] leading-snug font-mono whitespace-pre-wrap text-slate-800 bg-white/70 p-2.5 rounded-xl border border-dashed border-slate-300"></pre>
+
+                <div class="mt-2.5 border-t-2 border-dashed border-slate-300 pt-2 flex items-center justify-between gap-2">
+                    <span id="modalCopyStatus" class="text-[11px] font-extrabold text-emerald-700"></span>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" onclick="copySummary('modalCopyStatus')" class="px-3 py-1.5 rounded-xl bg-phRed text-white font-bold text-xs hover:bg-phRedDark">
+                            Copy
+                        </button>
+                        <button type="button" onclick="closeReceiptModal()" class="px-3 py-1.5 rounded-xl bg-phBlue text-white font-bold text-xs hover:bg-phBlueDark">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="receipt-sawtooth-bottom shrink-0"></div>
+        </div>
+    </div>
 
     <script>
         const state = {
@@ -277,8 +326,9 @@
                 priceMatch: 'Tumatanggap ako ng price match at pipilitin kong mag-price match sa FB at packages—i-send lang sa akin. Depende pa rin ito sa travel dates, lalo na during peak, super peak, at summer season.',
                 weatherNote: 'Paalala: Make sure lang na okay ang weather dahil uncontrollable ito.',
                 agreeBtn: 'Okay, I agree to proceed',
-                agreedMsg: 'Tinanggap na ang terms.',
-                screenshotTip: 'I-screenshot ang page na ito at i-send kay Alvir.',
+                needAgree: 'I-click muna ang "Okay, I agree to proceed" para lumabas ang resibo pop-up.',
+                viewReceiptBtn: 'Buksan ang Resibo Pop-Up',
+                screenshotTip: 'Screenshot this page and send to Alvir.',
                 copyBtn: 'Kopyahin ang Summary',
                 copied: 'Na-copy na ang summary!',
                 back: 'Back',
@@ -319,13 +369,57 @@
                 priceMatch: 'I accept price matching and will try to price-match FB deals and packages—just send them to me. This still depends on travel dates, especially during peak, super peak, and summer season.',
                 weatherNote: 'Reminder: Please make sure the weather is okay as it is uncontrollable.',
                 agreeBtn: 'Okay, I agree to proceed',
-                agreedMsg: 'Terms accepted.',
+                needAgree: 'Click "Okay, I agree to proceed" first to pop up the receipt summary.',
+                viewReceiptBtn: 'Open Receipt Pop-Up',
                 screenshotTip: 'Screenshot this page and send to Alvir.',
                 copyBtn: 'Copy Summary',
                 copied: 'Summary copied!',
                 back: 'Back',
                 next: 'Next',
                 reset: 'Reset'
+            },
+            ja: {
+                steps: ['1. 総人数', '2. 内訳', '3. 部屋数', '4. 部屋割り', '5. 期間', '6. 予算', '7. 行先', '8. ホテル', '9. まとめ'],
+                s1Title: '1. 合計で何名旅行しますか？（ゲリー専用・不眠症モード）',
+                s1Sub: '子ども・ティーン・大人・シニアを含む全体の人数です。',
+                s2Title: '2. 参加者の内訳',
+                s2Sub: 'ステップ1の合計人数と一致させてください（',
+                s2Mismatch: 'ステップ1の人数と一致していません！合計を合わせてください。',
+                adults: '大人 Adults (18–59)',
+                seniors: 'シニア Seniors (60+)',
+                teens: 'ティーン Teens (13–17)',
+                children: '子ども Children (12 & below)',
+                s3Title: '3. 必要な部屋数は何室ですか？',
+                s3Sub: '3名超の場合、最低1室または2室以上を選べます。',
+                s4Title: '4. 部屋割りセットアップ',
+                s4Sub: '各部屋に入る人数を割り当ててください。',
+                autoArrange: '自動割り振り',
+                remaining: '未割り当ての残り',
+                s5Title: '5. どのくらいの期間旅行しますか？',
+                d3Note: '3泊2日も可能ですが、朝発・夜帰りの良いフライト時間がおすすめです。',
+                d4Badge: 'どこでも一番おすすめ',
+                s6Title: '6. 1人あたりの予算帯（₱2,000ごと）',
+                s7Title: '7. 行先を選択してください',
+                s8Title: '8. 希望ホテルの評価',
+                s8Std: '最低基準：個室・専用トイレ・エアコン完備。',
+                hYes: 'はい、こだわりがあります',
+                hYesNote: 'Will select good hotels, but price may vary.',
+                hNo: 'いいえ、こだわりはありません',
+                hNoNote: 'Standard lang \'to.',
+                hAny: 'どこでもOK、お任せします',
+                hAnyNote: 'Pinakamatipid（最安値重視）。',
+                s9Title: '9. プライスマッチ・規約＆スクショ用まとめ',
+                priceMatch: 'プライスマッチに対応しており、FBやパッケージの価格合わせに努めます（送ってください）。ただしピーク期・スーパーピーク期・夏休みシーズンなどの旅行日程によります。',
+                weatherNote: 'ご注意：天候はコントロールできないため、良い天気かご確認ください。',
+                agreeBtn: 'Okay, I agree to proceed（同意して進む）',
+                needAgree: '「Okay, I agree to proceed」を押すとレシート風のまとめがポップアップします。',
+                viewReceiptBtn: 'レシートを表示',
+                screenshotTip: 'Screenshot this page and send to Alvir.',
+                copyBtn: 'まとめをコピー',
+                copied: 'コピーしました！',
+                back: '戻る',
+                next: '次へ',
+                reset: 'リセット'
             }
         };
 
@@ -335,12 +429,13 @@
 
         function setLang(l) {
             state.lang = l;
-            document.getElementById('btnTL').className = l === 'tl'
-                ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
-                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
-            document.getElementById('btnEN').className = l === 'en'
-                ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
-                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+            ['tl', 'en', 'ja'].forEach(code => {
+                const btn = document.getElementById('btn' + code.toUpperCase());
+                if (!btn) return;
+                btn.className = code === l
+                    ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
+                    : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+            });
             render();
         }
 
@@ -368,8 +463,7 @@
             const n = state.roomSetup.length;
             state.roomSetup = Array.from({ length: n }, () => ({ adults: 0, seniors: 0, teens: 0, children: 0 }));
 
-            const buckets = ['adults', 'seniors', 'teens', 'children'];
-            buckets.forEach(k => {
+            ['adults', 'seniors', 'teens', 'children'].forEach(k => {
                 let qty = state[k];
                 let idx = 0;
                 while (qty > 0) {
@@ -395,8 +489,7 @@
         function changeRoomGuest(roomIdx, key, delta) {
             ensureRoomSetupArray();
             const assigned = getAssignedTotals();
-            const currentVal = state.roomSetup[roomIdx][key];
-            const nextVal = currentVal + delta;
+            const nextVal = state.roomSetup[roomIdx][key] + delta;
             if (nextVal < 0) return;
             if (delta > 0 && assigned[key] >= state[key]) return;
             state.roomSetup[roomIdx][key] = nextVal;
@@ -421,9 +514,8 @@
         }
 
         function changeRooms(delta) {
-            const minRooms = state.totalPax > 3 ? 1 : 1;
             const next = state.rooms + delta;
-            if (next < minRooms) return;
+            if (next < 1) return;
             state.rooms = next;
             ensureRoomSetupArray();
             render();
@@ -431,8 +523,7 @@
 
         function canGoNext() {
             if (state.step === 2) {
-                const sum = state.adults + state.seniors + state.teens + state.children;
-                return sum === state.totalPax;
+                return (state.adults + state.seniors + state.teens + state.children) === state.totalPax;
             }
             if (state.step === 7) {
                 return Boolean(state.destination);
@@ -477,39 +568,72 @@
             state.destination = '';
             state.hotelPref = 'standard';
             state.agreedTerms = false;
+            closeReceiptModal();
             render();
+        }
+
+        function onToggleAgree(checked) {
+            state.agreedTerms = Boolean(checked);
+            render();
+            if (state.agreedTerms) {
+                openReceiptModal();
+            }
+        }
+
+        function openReceiptModal() {
+            if (!state.agreedTerms) return;
+            const modal = document.getElementById('receiptModal');
+            const body = document.getElementById('receiptBody');
+            const status = document.getElementById('modalCopyStatus');
+            if (body) body.textContent = buildSummaryText();
+            if (status) status.textContent = '';
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function closeReceiptModal() {
+            const modal = document.getElementById('receiptModal');
+            if (modal) modal.classList.add('hidden');
         }
 
         function buildSummaryText() {
             const roomLines = hasRoomSetupStep()
-                ? state.roomSetup.map((r, i) => `  Room ${i + 1}: ${r.adults} Adults, ${r.seniors} Seniors, ${r.teens} Teens, ${r.children} Children`).join('\n')
+                ? state.roomSetup.map((r, i) => `  Room ${i + 1}: ${r.adults}A, ${r.seniors}S, ${r.teens}T, ${r.children}C`).join('\n')
                 : `  Rooms: ${state.rooms}`;
 
             const hotelLabel = state.hotelPref === 'particular'
-                ? 'Yes, maselan ako (Will select good hotels, but price may vary)'
+                ? 'Yes, maselan ako (Good hotels, price may vary)'
                 : state.hotelPref === 'any'
-                    ? 'Okay ako kahit saan, bahala ka na (Pinakamatipid)'
+                    ? 'Okay kahit saan, bahala ka na (Pinakamatipid)'
                     : 'No, di ako maselan (Standard lang \'to)';
 
             return [
-                'BYAHE NI ALVIR + TRIP FINDER',
+                '================================',
+                '  BYAHE NI ALVIR + TRIP FINDER',
+                '================================',
+                `Lang Mode : ${state.lang.toUpperCase()}`,
+                `Total Pax : ${state.totalPax}`,
+                `Breakdown : ${state.adults} Adults (18-59)`,
+                `            ${state.seniors} Seniors (60+)`,
+                `            ${state.teens} Teens (13-17)`,
+                `            ${state.children} Children (12 & below)`,
+                `Rooms     : ${state.rooms}`,
+                ...(hasRoomSetupStep() ? ['Room Setup:', roomLines] : []),
+                `Duration  : ${state.duration}`,
+                `Budget/Pax: ${state.budget}`,
+                `Destin.   : ${state.destination || 'Not selected'}`,
+                `Hotel     : ${hotelLabel}`,
+                `Terms OK  : ${state.agreedTerms ? 'AGREED' : 'PENDING'}`,
                 '--------------------------------',
-                `Total Pax: ${state.totalPax}`,
-                `Breakdown: ${state.adults} Adults (18-59), ${state.seniors} Seniors (60+), ${state.teens} Teens (13-17), ${state.children} Children (12 & below)`,
-                `Rooms: ${state.rooms}`,
-                hasRoomSetupStep() ? `Room Arrangement:\n${roomLines}` : roomLines,
-                `Duration: ${state.duration}`,
-                `Budget / Pax: ${state.budget}`,
-                `Destination: ${state.destination || 'Not selected'}`,
-                `Hotel: ${hotelLabel}`,
-                `Price Match & Weather Terms Agreed: ${state.agreedTerms ? 'YES' : 'NO'}`
+                'Screenshot this page and send to Alvir.',
+                '================================'
             ].join('\n');
         }
 
-        function copySummary() {
+        function copySummary(targetId = 'copyStatus') {
+            if (!state.agreedTerms) return;
             const text = buildSummaryText();
             navigator.clipboard?.writeText(text).catch(() => {});
-            const el = document.getElementById('copyStatus');
+            const el = document.getElementById(targetId);
             if (el) el.textContent = t().copied;
         }
 
@@ -755,31 +879,38 @@
                 `;
             }
 
-            // Step 9: Price Match, Terms & Screenshot Summary
+            // Step 9: Terms Gate -> Generates Receipt Pop-Up Summary
             return `
                 <div>
                     <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s9Title}</h2>
 
-                    <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-slate-800 space-y-1.5">
+                    <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-slate-800 space-y-2">
                         <p><strong>Price Match:</strong> ${tr.priceMatch}</p>
                         <p class="text-phRed font-semibold">${tr.weatherNote}</p>
                         <label class="flex items-center gap-2 pt-1 cursor-pointer">
-                            <input type="checkbox" ${state.agreedTerms ? 'checked' : ''} onchange="state.agreedTerms = this.checked; render();" class="w-4 h-4 accent-phBlue">
+                            <input type="checkbox" ${state.agreedTerms ? 'checked' : ''} onchange="onToggleAgree(this.checked)" class="w-4 h-4 accent-phBlue">
                             <span class="font-extrabold text-phBlue">${tr.agreeBtn}</span>
                         </label>
                     </div>
 
-                    <div class="mt-3 p-3.5 rounded-2xl bg-slate-900 text-white text-xs font-mono whitespace-pre-line max-h-44 overflow-y-auto thin-scroll">${buildSummaryText()}</div>
-
-                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-phBlue">${tr.screenshotTip}</span>
-                        <div class="flex items-center gap-2">
-                            <span id="copyStatus" class="text-xs font-bold text-emerald-700"></span>
-                            <button type="button" onclick="copySummary()" class="px-3.5 py-2 rounded-xl bg-phRed text-white font-bold text-xs hover:bg-phRedDark">
-                                ${tr.copyBtn}
-                            </button>
+                    ${state.agreedTerms ? `
+                        <div class="mt-3 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-phBlue">${tr.screenshotTip}</span>
+                            <div class="flex items-center gap-2">
+                                <span id="copyStatus" class="text-xs font-bold text-emerald-700"></span>
+                                <button type="button" onclick="openReceiptModal()" class="px-3.5 py-2 rounded-xl bg-phBlue text-white font-bold text-xs hover:bg-phBlueDark">
+                                    ${tr.viewReceiptBtn}
+                                </button>
+                                <button type="button" onclick="copySummary('copyStatus')" class="px-3.5 py-2 rounded-xl bg-phRed text-white font-bold text-xs hover:bg-phRedDark">
+                                    ${tr.copyBtn}
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                    ` : `
+                        <div class="mt-3 p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600">
+                            ${tr.needAgree}
+                        </div>
+                    `}
                 </div>
             `;
         }
