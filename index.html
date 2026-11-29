@@ -7,14 +7,14 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@500;700&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', '"DM Sans"', 'sans-serif'],
-                        display: ['"DM Sans"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        marker: ['"Permanent Marker"', 'cursive'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
@@ -23,7 +23,6 @@
                         phRed: '#CE1126',
                         phRedDark: '#9E0B1B',
                         phYellow: '#FCD116',
-                        klookOrange: '#FF5B00',
                     }
                 }
             }
@@ -31,13 +30,22 @@
     </script>
     <style>
         body {
-            background: linear-gradient(155deg, #F4F7FB 0%, #FFFFFF 48%, #FFFBEB 100%);
+            background:
+                radial-gradient(circle at 12% 8%, rgba(0, 56, 168, 0.06), transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(252, 209, 22, 0.14), transparent 42%),
+                linear-gradient(155deg, #F6F8FC 0%, #FFFFFF 52%, #FFFDF5 100%);
             color: #0F172A;
         }
-        .light-card {
+        .signboard-title {
+            font-family: 'Permanent Marker', cursive;
+            letter-spacing: 0.03em;
+        }
+        .premium-card {
             background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.12);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow:
+                0 1px 2px rgba(15, 23, 42, 0.04),
+                0 16px 36px -14px rgba(15, 23, 42, 0.10);
         }
         .thin-scroll::-webkit-scrollbar {
             width: 6px;
@@ -102,6 +110,13 @@
         .receipt-unfold {
             animation: receiptUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.94) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop {
+            animation: modalPop 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
         @keyframes confettiDrift {
             0% { opacity: 0; transform: translateY(-10px) rotate(0deg); }
             25% { opacity: 1; }
@@ -120,7 +135,6 @@
         .xl-animal-stage {
             animation: xlStagePop 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* Turtle: sudden fast swim burst */
         @keyframes turtleFastSwim {
             0% { transform: translateX(-18vw) rotate(-6deg); }
             30% { transform: translateX(0vw) rotate(0deg); }
@@ -142,7 +156,6 @@
             transform-origin: left center;
             animation: flipperPaddle 0.38s ease-in-out infinite;
         }
-        /* Carabao: head nod & horn salute */
         @keyframes carabaoHeadSalute {
             0%, 100% { transform: rotate(0deg) translateY(0); }
             35% { transform: rotate(-10deg) translateY(-6px); }
@@ -153,7 +166,6 @@
             transform-origin: center bottom;
             animation: carabaoHeadSalute 1.4s ease-in-out infinite;
         }
-        /* Tarsier: leap & cling onto bamboo */
         @keyframes tarsierLeapCling {
             0% { transform: translate(-180px, 140px) rotate(-18deg); }
             32% { transform: translate(0px, -18px) rotate(4deg); }
@@ -163,7 +175,6 @@
         .move-tarsier-cling {
             animation: tarsierLeapCling 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
-        /* Butanding (Whale Shark): opens wide mouth and swallows small fish */
         @keyframes jawOpenWide {
             0%, 25%, 85%, 100% { transform: rotate(0deg); }
             45%, 70% { transform: rotate(28deg); }
@@ -195,20 +206,20 @@
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
 
-    <!-- Extra-Large Wildlife Animation Stage (No Species Names, No Salute Text) -->
+    <!-- Extra-Large Wildlife Animation Stage -->
     <div id="wildlifeStage" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center overflow-hidden bg-slate-900/20 backdrop-blur-[1px]"></div>
 
-    <!-- Top Light Header: Alvir's Trip Planner -->
-    <header class="bg-white/95 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-xs">
-        <div class="absolute top-0 left-0 right-0 h-1 flex">
+    <!-- Top Premium Light Header: Alvir's Trip Planner -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-xs">
+        <div class="absolute top-0 left-0 right-0 h-1.5 flex">
             <div class="w-1/2 bg-phBlue"></div>
             <div class="w-1/2 bg-phRed"></div>
         </div>
         <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <div class="flex items-center shrink-0">
-                    <div class="w-0.5 h-7 bg-slate-800"></div>
-                    <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag">
+                    <div class="w-0.5 h-8 bg-slate-800 rounded-full"></div>
+                    <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag ml-0.5">
                         <rect width="42" height="13" fill="#0038A8"/>
                         <rect y="13" width="42" height="13" fill="#CE1126"/>
                         <polygon points="0,0 20,13 0,26" fill="#FFFFFF"/>
@@ -216,10 +227,10 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="font-display font-extrabold text-lg sm:text-2xl tracking-tight text-slate-900 leading-none">
+                    <h1 class="signboard-title text-xl sm:text-2xl text-slate-900 leading-none">
                         Alvir's <span class="text-phBlue">Trip</span> <span class="text-phRed">Planner</span>
                     </h1>
-                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Custom Philippine & International Travel Concierge</p>
+                    <p class="text-[11px] font-semibold text-slate-500 mt-1">Custom Philippine & International Travel Concierge</p>
                 </div>
             </div>
 
@@ -239,83 +250,72 @@
         </div>
     </header>
 
-    <!-- Progress Track with Custom Colorful Jeepney & Black/White Checkered Finish Line Banner -->
+    <!-- Progress Track with Custom Jeepney & Checkered Finish Line Banner -->
     <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
-        <div class="light-card rounded-2xl p-3.5 sm:px-5 relative overflow-hidden">
+        <div class="premium-card rounded-2xl p-3.5 sm:px-5 relative overflow-hidden">
             <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
-                <span>Trip Progress</span>
+                <span class="signboard-title text-sm text-phBlue">Trip Route Progress</span>
                 <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">11%</span>
             </div>
 
-            <!-- Road Track + Screenshot-Inspired Jeepney + Checkered Finish Line Banner -->
+            <!-- Road Track + Jeepney + Checkered Finish Line Banner -->
             <div class="relative h-14 flex items-center mb-2">
-                <!-- Road Line -->
-                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden pr-20">
+                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden pr-24">
                     <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 11%"></div>
                 </div>
 
                 <!-- Black & White Checkered Finish Line Banner -->
-                <div id="finishFlag" class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2 py-1 shadow-sm z-10">
+                <div id="finishFlag" class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1 shadow-xs z-10">
                     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 rounded-xs border border-slate-900">
                         <rect width="6" height="6" x="0" y="0" fill="#0F172A"/><rect width="6" height="6" x="6" y="0" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="0" fill="#0F172A"/><rect width="6" height="6" x="18" y="0" fill="#FFFFFF"/>
                         <rect width="6" height="6" x="0" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="6" fill="#0F172A"/><rect width="6" height="6" x="12" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="6" fill="#0F172A"/>
                         <rect width="6" height="6" x="0" y="12" fill="#0F172A"/><rect width="6" height="6" x="6" y="12" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="12" fill="#0F172A"/><rect width="6" height="6" x="18" y="12" fill="#FFFFFF"/>
                         <rect width="6" height="6" x="0" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="18" fill="#0F172A"/><rect width="6" height="6" x="12" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="18" fill="#0F172A"/>
                     </svg>
-                    <span class="font-display font-extrabold text-[10px] sm:text-xs tracking-tight text-slate-950 uppercase leading-none">
+                    <span class="signboard-title text-[11px] sm:text-xs text-slate-950 leading-none">
                         Finish Line
                     </span>
                 </div>
 
-                <!-- Moving Jeepney matching uploaded screenshot (Magenta/Pink, Lime Green, Yellow PHILIPPINES sign, Roof Rack, PH Flag) -->
+                <!-- Moving Jeepney -->
                 <div id="jeepneyMover" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 ease-out z-20 jeep-bob" style="left: 10%;">
                     <svg viewBox="0 0 180 112" class="w-20 sm:w-24 h-12 sm:h-14 drop-shadow-md">
-                        <!-- Philippine Flag at Rear Roof -->
                         <line x1="25" y1="12" x2="25" y2="34" stroke="#0F172A" stroke-width="2.2"/>
                         <rect x="7" y="12" width="18" height="6" fill="#0038A8" stroke="#0F172A" stroke-width="1"/>
                         <rect x="7" y="18" width="18" height="6" fill="#CE1126" stroke="#0F172A" stroke-width="1"/>
                         <polygon points="25,12 16,18 25,24" fill="#FFFFFF"/>
                         <circle cx="22" cy="18" r="1.4" fill="#FCD116"/>
 
-                        <!-- Chrome Roof Carrier Rack -->
                         <rect x="34" y="19" width="84" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
                         <line x1="52" y1="19" x2="52" y2="28" stroke="#0F172A" stroke-width="2"/>
                         <line x1="74" y1="19" x2="74" y2="28" stroke="#0F172A" stroke-width="2"/>
                         <line x1="96" y1="19" x2="96" y2="28" stroke="#0F172A" stroke-width="2"/>
 
-                        <!-- Roof Canopy (Lime Green + Yellow + Magenta) -->
                         <path d="M23,36 Q24,28 36,28 L116,28 Q128,28 130,36 Z" fill="#99CC00" stroke="#0F172A" stroke-width="2.2"/>
                         <rect x="23" y="34" width="107" height="3.5" fill="#FCD116"/>
                         <rect x="22" y="37.5" width="109" height="4.5" fill="#F00068" stroke="#0F172A" stroke-width="1.8"/>
 
-                        <!-- Open Passenger Window Frame & Pillars -->
                         <rect x="28" y="42" width="98" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
                         <rect x="28" y="42" width="5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
                         <rect x="57" y="42" width="4.5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
                         <rect x="89" y="42" width="4.5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
                         <rect x="121" y="42" width="6" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
 
-                        <!-- Main Magenta Jeepney Body & Hood -->
                         <path d="M21,64 L127,64 L127,54 L162,58 Q169,60 169,68 L169,86 L21,86 Z" fill="#F00068" stroke="#0F172A" stroke-width="2.3"/>
 
-                        <!-- Yellow PHILIPPINES Side Signboard -->
                         <rect x="25" y="65" width="84" height="10" rx="2" fill="#FCD116" stroke="#0F172A" stroke-width="1.6"/>
                         <text x="67" y="72.5" text-anchor="middle" font-family="serif" font-weight="bold" font-size="7.5" fill="#0F172A">★ PHILIPPINES ★</text>
 
-                        <!-- Lime Green & Blue Decorative Zigzag Stripes -->
                         <rect x="25" y="76" width="84" height="5" fill="#99CC00"/>
                         <rect x="25" y="81" width="142" height="5" fill="#0EA5E9"/>
                         <polygon points="129,58 164,61 164,67 129,65" fill="#0EA5E9" stroke="#0F172A" stroke-width="1.4"/>
 
-                        <!-- Front Headlight & Bumper -->
                         <ellipse cx="166" cy="69" rx="3.5" ry="5.5" fill="#99CC00" stroke="#0F172A" stroke-width="1.8"/>
                         <rect x="18" y="86" width="153" height="6" rx="2" fill="#99CC00" stroke="#0F172A" stroke-width="2"/>
 
-                        <!-- Rear Fender Arch -->
                         <path d="M38,87 Q62,67 86,87 Z" fill="#F00068" stroke="#FCD116" stroke-width="2"/>
                         <path d="M38,87 Q62,67 86,87" fill="none" stroke="#0F172A" stroke-width="2"/>
 
-                        <!-- Wheels -->
                         <circle cx="62" cy="91" r="14" fill="#0F172A"/>
                         <circle cx="62" cy="91" r="6.5" fill="#E2E8F0"/>
                         <circle cx="62" cy="91" r="2" fill="#0F172A"/>
@@ -335,24 +335,24 @@
                 </div>
             </div>
 
-            <!-- Interactive Step Pills -->
+            <!-- Interactive Step Signboards -->
             <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-1"></div>
         </div>
     </div>
 
-    <!-- Split-Screen Light Workspace -->
+    <!-- Split-Screen Premium Workspace -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 pb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
             <!-- Left Column: Live Destination Showcase & Slideshow -->
-            <section class="lg:col-span-5 light-card rounded-3xl overflow-hidden flex flex-col justify-between">
+            <section class="lg:col-span-5 premium-card rounded-3xl overflow-hidden flex flex-col justify-between">
                 <div>
                     <div class="p-3.5 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/90">
                         <div class="flex items-center gap-1.5">
-                            <button type="button" id="tabLocal" onclick="setShowcaseTab('local')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-phBlue text-white transition">
+                            <button type="button" id="tabLocal" onclick="setShowcaseTab('local')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white transition">
                                 Local (Pinas)
                             </button>
-                            <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition">
+                            <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition">
                                 International
                             </button>
                         </div>
@@ -366,12 +366,12 @@
                 </div>
 
                 <div class="px-4 pb-4">
-                    <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200/80 flex items-center justify-between gap-2">
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 via-white to-amber-50 border border-blue-200/80 flex items-center justify-between gap-2">
                         <div>
                             <div class="text-[10px] font-extrabold uppercase tracking-wider text-phRed">Live Trip Snapshot</div>
                             <div id="liveTripPill" class="text-xs font-bold text-slate-800 mt-0.5">2 Pax · 1 Rm · 4D3N · ₱5,000 - ₱7,000</div>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold shrink-0">
+                        <span class="signboard-title px-3 py-1 rounded-full bg-phYellow text-slate-950 text-xs shrink-0 shadow-2xs">
                             Byahe Ready
                         </span>
                     </div>
@@ -379,36 +379,57 @@
             </section>
 
             <!-- Right Column: Interactive Step Card -->
-            <section id="stepCard" class="lg:col-span-7 light-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between"></section>
+            <section id="stepCard" class="lg:col-span-7 premium-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between"></section>
         </div>
     </main>
 
-    <!-- Receipt Pop-Up Modal with Batok-Style Writing Hand Only & Clean Summary -->
+    <!-- 3D2N Flight-Timing Warning Pop-Up Banner Modal -->
+    <div id="d3WarningModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="modal-pop w-full max-w-md rounded-3xl overflow-hidden border-2 border-amber-400 bg-white text-slate-900 shadow-2xl">
+            <div class="bg-phYellow px-5 py-3.5 flex items-center gap-2.5 border-b border-amber-300">
+                <span class="text-2xl" aria-hidden="true">⚠️</span>
+                <div>
+                    <div class="signboard-title text-base sm:text-lg text-slate-950 leading-none">3D2N Flight Timing Warning</div>
+                    <div class="text-[11px] font-bold text-slate-800 mt-0.5">Paalala bago magpatuloy</div>
+                </div>
+            </div>
+            <div class="p-5 space-y-3">
+                <p id="d3WarningBody" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed"></p>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950" id="d3WarningQuestion"></div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+                <button type="button" onclick="decline3D2N()" id="d3NoBtn"
+                    class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-bold text-xs hover:bg-slate-100 transition">
+                    No, ibalik sa options
+                </button>
+                <button type="button" onclick="confirm3D2N()" id="d3YesBtn"
+                    class="px-4 py-2 rounded-xl bg-phBlue text-white font-extrabold text-xs hover:bg-phBlueDark shadow-xs transition">
+                    Yes, okay lang sa akin
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Receipt Pop-Up Modal -->
     <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
         <div class="receipt-unfold w-full max-w-md max-h-[95dvh] flex flex-col rounded-3xl overflow-hidden border border-slate-200 bg-white text-slate-900 shadow-2xl">
             <div class="bg-phBlue text-white px-5 py-3.5 flex items-center justify-between">
                 <div>
                     <div class="text-[10px] font-bold uppercase tracking-widest text-phYellow">Alvir's Trip Planner</div>
-                    <div class="font-display font-extrabold text-base">Trip Summary</div>
+                    <div class="signboard-title text-lg leading-tight">Trip Summary</div>
                 </div>
                 <span class="px-2.5 py-1 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase">Summary</span>
             </div>
 
             <div class="p-4 sm:p-5 flex-1 overflow-y-auto thin-scroll space-y-3">
-                <!-- Batok-Style Hand Writing Animation (Hand Only, No Geometric Labels) -->
                 <div class="rounded-2xl bg-amber-50/80 border border-amber-200/80 p-3 flex items-center gap-3">
                     <svg viewBox="0 0 110 68" class="w-24 h-14 shrink-0">
-                        <!-- Written ink lines appearing -->
                         <line x1="12" y1="22" x2="64" y2="22" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
                         <line x1="12" y1="34" x2="56" y2="34" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
                         <line x1="12" y1="46" x2="48" y2="46" stroke="#CE1126" stroke-width="2" stroke-linecap="round"/>
-
-                        <!-- Animated Batok-Style Hand Holding Bamboo Marking Tool -->
                         <g class="batok-hand-anim">
-                            <!-- Bamboo Tapping Stick & Thorn Needle -->
                             <line x1="42" y1="26" x2="88" y2="12" stroke="#92400E" stroke-width="3.2" stroke-linecap="round"/>
                             <line x1="46" y1="25" x2="42" y2="37" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
-                            <!-- Hand & Fingers -->
                             <path d="M54,24 Q68,16 84,22 Q94,28 88,40 Q80,48 64,44 L52,32 Z" fill="#D99B66" stroke="#78350F" stroke-width="1.5"/>
                             <path d="M52,30 Q46,34 50,39 Q56,41 62,36" fill="#C68652" stroke="#78350F" stroke-width="1.3"/>
                         </g>
@@ -452,7 +473,9 @@
             rooms: 1,
             roomSetup: [],
             duration: '4D3N',
+            d3Confirmed: false,
             budget: '₱5,000 - ₱7,000',
+            destTab: 'local',
             destination: '',
             hotelPref: 'standard',
             agreedTerms: false,
@@ -465,7 +488,6 @@
         let animalHideTimer = null;
         let audioCtx = null;
 
-        // Initial sequence: 1. Sea turtle, 2. Carabao, 3. Philippine tarsier, 4. Whale shark (Butanding)
         const INITIAL_ANIMALS = ['turtle', 'carabao', 'tarsier', 'whaleshark'];
         const ALL_ANIMALS = ['turtle', 'carabao', 'tarsier', 'whaleshark'];
         let nextClickCounter = 0;
@@ -483,6 +505,7 @@
         ];
 
         const INTL_SLIDES = [
+            { name: 'Taiwan', tag: 'Taipei 101, Jiufen & Shifen Lanterns', sky: '#0038A8', water: '#38BDF8', accent: '#CE1126', scene: 'taiwan' },
             { name: 'Da Nang', tag: 'My Khe Beach, Marble Mtns & Golden Bridge', sky: '#0284C7', water: '#38BDF8', accent: '#CE1126', scene: 'danang' },
             { name: 'Hanoi & Sapa', tag: 'Old Quarter & Fansipan Terraces', sky: '#0369A1', water: '#60A5FA', accent: '#15803D', scene: 'sapa' },
             { name: 'Thailand', tag: 'Bangkok Temples & Phuket Coast', sky: '#1D4ED8', water: '#22D3EE', accent: '#FCD116', scene: 'thailand' },
@@ -492,7 +515,7 @@
             { name: 'Bali', tag: 'Jungle Swing & Flowing Dress', sky: '#0284C7', water: '#2DD4BF', accent: '#FCD116', scene: 'baliswing' }
         ];
 
-        const DESTINATIONS = [
+        const LOCAL_DESTINATIONS = [
             'Boracay',
             'Palawan - Coron Only',
             'Palawan - El Nido via Puerto Princesa',
@@ -509,6 +532,20 @@
             'Iloilo with Guimaras',
             'Siquijor',
             'Camiguin via Cagayan de Oro with Bukidnon'
+        ];
+
+        const INTL_DESTINATIONS = [
+            'Taiwan (Taipei, Jiufen, Shifen & Taichung)',
+            'Vietnam - Da Nang & Hoi An (Ba Na Hills & Golden Bridge)',
+            'Vietnam - Hanoi & Sapa',
+            'Vietnam - Hanoi, Sapa & Da Nang',
+            'Thailand - Bangkok Only',
+            'Thailand - Bangkok & Phuket',
+            'Singapore',
+            'Hong Kong (with Disneyland / Ocean Park)',
+            'Hong Kong + Macau Twin City',
+            'Macau',
+            'Indonesia - Bali'
         ];
 
         const BUDGETS = [
@@ -543,10 +580,17 @@
                 autoArrange: 'Auto-Assign',
                 remaining: 'Kailangan pang i-assign',
                 s5Title: '5. Gaano kayo katagal magbyahe?',
-                d3Note: 'Pwede ang 3D2N pero maganda dapat ang timing ng flights—umaga alis at gabi uwi para sulit.',
+                d3Note: 'Recommended lang ito kung maganda ang flight timing—umaga alis at gabi uwi para sulit.',
+                d3WarnBody: 'Recommended ang 3D2N kung maganda ang flight timing—umaga ang alis at gabi ang uwi para sulit ang tour.',
+                d3WarnQ: 'Okay lang ba ito sa\'yo bago tayo magpatuloy?',
+                d3Yes: 'Oo, okay lang sa akin',
+                d3No: 'Hindi, balik sa options',
                 d4Badge: 'Most Recommended Anywhere',
                 s6Title: '6. Budget range per pax (kada ₱2,000)',
-                s7Title: '7. Piliin ang destinasyon',
+                s7Title: '7. Local o International ba ang byahe?',
+                s7Sub: 'Pumili muna sa Local (Philippines) o International destinations.',
+                destLocalBtn: 'Local (Philippines)',
+                destIntlBtn: 'International',
                 s8Title: '8. Preferred Hotel Assessment',
                 s8Std: 'Minimum standard: Private room, private toilet, at air-conditioned.',
                 hYes: 'Yes, maselan ako',
@@ -559,7 +603,7 @@
                 priceMatch: 'Tumatanggap ako ng price match at pipilitin kong mag-price match sa FB at packages—i-send lang sa akin. Depende pa rin ito sa travel dates, lalo na during peak, super peak, at summer season.',
                 weatherNote: 'Paalala: Make sure lang na okay ang weather dahil uncontrollable ito.',
                 agreeBtn: 'Okay, I agree to proceed',
-                needAgree: 'I-click muna ang "Okay, I agree to proceed" para lumabas ang resibo pop-up.',
+                needAgree: 'I-click muna ang "Okay, I agree to proceed" para lumabas ang summary pop-up.',
                 viewReceiptBtn: 'Buksan ang Summary Pop-Up',
                 screenshotTip: 'Screenshot this page and send to Alvir.',
                 copyBtn: 'Kopyahin ang Summary',
@@ -588,10 +632,17 @@
                 autoArrange: 'Auto-Assign',
                 remaining: 'Remaining to assign',
                 s5Title: '5. How long will you travel?',
-                d3Note: '3D2N is possible, ideally with morning departure and evening return flight to maximize time.',
+                d3Note: 'Recommended only if flight timing is ideal—morning departure and evening return flight.',
+                d3WarnBody: '3D2N is recommended only when flight timing is ideal—morning departure and evening return flight to maximize your itinerary.',
+                d3WarnQ: 'Is this okay with you before we proceed?',
+                d3Yes: 'Yes, that is okay with me',
+                d3No: 'No, go back to options',
                 d4Badge: 'Most Recommended Anywhere',
                 s6Title: '6. Budget range per pax (every ₱2,000)',
-                s7Title: '7. Choose your destination',
+                s7Title: '7. Is this a Local or International trip?',
+                s7Sub: 'Select Local (Philippines) or International first, then pick your destination.',
+                destLocalBtn: 'Local (Philippines)',
+                destIntlBtn: 'International',
                 s8Title: '8. Preferred Hotel Assessment',
                 s8Std: 'Minimum standard: Private room, private toilet, and air-conditioned.',
                 hYes: 'Yes, I am particular',
@@ -619,7 +670,6 @@
             return I18N[state.lang];
         }
 
-        // Subtle Web Audio API Sound Effects
         function getAudioCtx() {
             if (!state.soundEnabled) return null;
             if (!audioCtx) {
@@ -684,7 +734,6 @@
             }
         }
 
-        // Extra-Large Wildlife Animations with Signature Moves (No Species Names, No Salute Text)
         function pickNextAnimalKey() {
             if (nextClickCounter < INITIAL_ANIMALS.length) {
                 const chosen = INITIAL_ANIMALS[nextClickCounter];
@@ -699,7 +748,6 @@
         }
 
         function buildAnimalSvg(key) {
-            // 1. Sea Turtle: bursts into fast swimming across screen with rapid flipper paddling + wink + sparkle
             if (key === 'turtle') {
                 return `
                     <div class="move-turtle">
@@ -711,28 +759,20 @@
                                     <stop offset="100%" stop-color="#0B241E"/>
                                 </radialGradient>
                             </defs>
-                            <!-- Fast water speed trails -->
                             <line x1="12" y1="95" x2="68" y2="95" stroke="#0EA5E9" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
                             <line x1="4" y1="124" x2="76" y2="124" stroke="#38BDF8" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
                             <line x1="18" y1="152" x2="72" y2="152" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
-
-                            <!-- Back flippers -->
                             <ellipse cx="94" cy="166" rx="26" ry="12" transform="rotate(-24 94 166)" fill="#1F594B" stroke="#091C17" stroke-width="2.2"/>
                             <ellipse cx="218" cy="166" rx="26" ry="12" transform="rotate(24 218 166)" fill="#1F594B" stroke="#091C17" stroke-width="2.2"/>
-                            <!-- Left flipper -->
                             <g class="flipper-fast">
                                 <path d="M104,124 Q52,108 42,140 Q64,154 108,142 Z" fill="#236353" stroke="#091C17" stroke-width="2.2"/>
                             </g>
-                            <!-- Right flipper (XL salute & fast paddle) -->
                             <g class="salute-limb-xl">
                                 <path d="M206,124 Q258,82 282,100 Q266,132 202,142 Z" fill="#2A7461" stroke="#091C17" stroke-width="2.2"/>
                             </g>
-                            <!-- Carapace -->
                             <ellipse cx="155" cy="132" rx="64" ry="52" fill="url(#shellGrad)" stroke="#99F6E4" stroke-opacity="0.55" stroke-width="2"/>
                             <polygon points="155,94 182,116 172,152 138,152 128,116" fill="none" stroke="#A7F3D0" stroke-opacity="0.6" stroke-width="1.8"/>
-                            <!-- Head -->
                             <ellipse cx="155" cy="62" rx="26" ry="30" fill="#236353" stroke="#091C17" stroke-width="2.2"/>
-                            <!-- Open eye + winking eye + sparkle -->
                             <circle cx="144" cy="57" r="4.2" fill="#091C17"/>
                             <circle cx="143" cy="56" r="1.4" fill="#FFFFFF"/>
                             <path d="M161,57 Q166,53 171,57" stroke="#091C17" stroke-width="2.6" fill="none" stroke-linecap="round"/>
@@ -742,7 +782,6 @@
                 `;
             }
 
-            // 2. Carabao: XL foreground presence with expressive horn nod & wink
             if (key === 'carabao') {
                 return `
                     <div class="xl-animal-stage">
@@ -753,14 +792,11 @@
                                     <stop offset="100%" stop-color="#0F172A"/>
                                 </linearGradient>
                             </defs>
-                            <!-- Body -->
                             <ellipse cx="170" cy="146" rx="76" ry="44" fill="url(#carabaoBody)" stroke="#64748B" stroke-width="2"/>
-                            <!-- Legs -->
                             <rect x="110" y="176" width="16" height="42" rx="6" fill="#1E293B"/>
                             <rect x="140" y="178" width="16" height="42" rx="6" fill="#0F172A"/>
                             <rect x="186" y="178" width="16" height="42" rx="6" fill="#1E293B"/>
                             <rect x="214" y="176" width="16" height="42" rx="6" fill="#0F172A"/>
-                            <!-- Head + Horns Signature Nod -->
                             <g class="move-carabao-head">
                                 <path d="M132,60 Q82,22 68,62 Q96,72 128,72" fill="none" stroke="#CBD5E1" stroke-width="8.5" stroke-linecap="round"/>
                                 <path d="M208,60 Q258,22 272,62 Q244,72 212,72" fill="none" stroke="#CBD5E1" stroke-width="8.5" stroke-linecap="round"/>
@@ -776,7 +812,6 @@
                 `;
             }
 
-            // 3. Philippine Tarsier: leaps in and clings tightly onto a bamboo stalk
             if (key === 'tarsier') {
                 return `
                     <div class="move-tarsier-cling">
@@ -788,24 +823,18 @@
                                     <stop offset="100%" stop-color="#3E2A1B"/>
                                 </radialGradient>
                             </defs>
-                            <!-- Vertical Bamboo Stalk -->
                             <rect x="206" y="10" width="22" height="230" rx="6" fill="#16A34A" stroke="#14532D" stroke-width="2.5"/>
                             <line x1="206" y1="68" x2="228" y2="68" stroke="#14532D" stroke-width="3"/>
                             <line x1="206" y1="138" x2="228" y2="138" stroke="#14532D" stroke-width="3"/>
                             <line x1="206" y1="202" x2="228" y2="202" stroke="#14532D" stroke-width="3"/>
                             <path d="M228,68 Q254,54 268,64 Q252,74 228,72 Z" fill="#22C55E"/>
 
-                            <!-- Slender tail curled around bamboo -->
                             <path d="M164,186 Q216,192 232,164" stroke="#4A3220" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-                            <!-- Body clinging toward bamboo -->
                             <ellipse cx="144" cy="154" rx="34" ry="42" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.4" stroke-width="1.5"/>
-                            <!-- Clinging arms gripping bamboo -->
                             <path d="M170,138 Q196,132 212,136" stroke="#6E4E34" stroke-width="7" fill="none" stroke-linecap="round"/>
                             <path d="M168,164 Q196,158 212,162" stroke="#6E4E34" stroke-width="7" fill="none" stroke-linecap="round"/>
 
-                            <!-- Large head -->
                             <circle cx="142" cy="92" r="40" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <!-- Large eyes -->
                             <circle cx="126" cy="90" r="13" fill="#FDE68A" stroke="#291A10" stroke-width="2.2"/>
                             <circle cx="126" cy="90" r="7" fill="#090D16"/>
                             <circle cx="123" cy="86" r="2.6" fill="#FFFFFF"/>
@@ -813,7 +842,6 @@
                             <path d="M147,90 Q158,82 169,90" stroke="#291A10" stroke-width="3" fill="none" stroke-linecap="round"/>
                             <path class="eye-sparkle" d="M176,66 L179,72 L185,74 L179,76 L176,82 L173,76 L167,74 L173,72 Z" fill="#FCD116"/>
 
-                            <!-- XL Salute-like raised hand -->
                             <g class="salute-limb-xl">
                                 <path d="M112,126 Q82,102 76,82" stroke="#8B6444" stroke-width="6.5" fill="none" stroke-linecap="round"/>
                                 <circle cx="75" cy="79" r="6.5" fill="#A17A56"/>
@@ -823,7 +851,6 @@
                 `;
             }
 
-            // 4. Butanding (Whale Shark): opens wide mouth and swallows small fish
             return `
                 <div class="xl-animal-stage">
                     <svg viewBox="0 0 380 240" class="w-[88vw] max-w-[520px] h-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
@@ -834,33 +861,24 @@
                                 <stop offset="100%" stop-color="#E2E8F0"/>
                             </linearGradient>
                         </defs>
-                        <!-- Tail fin -->
                         <path d="M62,126 L20,82 L36,126 L18,172 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
-                        <!-- Dorsal fin -->
                         <path d="M164,84 L184,44 L204,86 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
-                        <!-- Main upper body & snout -->
                         <path d="M60,126 Q146,72 276,104 Q306,112 308,124 L254,126 Q150,148 60,126 Z" fill="url(#wsBack)" stroke="#0B192C" stroke-width="2.2"/>
-                        <!-- Lower Jaw opening wide to eat small fish -->
                         <g class="butanding-jaw">
                             <path d="M250,126 L304,132 Q294,152 246,152 Q156,162 64,128 Z" fill="#CBD5E1" stroke="#0B192C" stroke-width="2"/>
                         </g>
-                        <!-- Pectoral fin salute -->
                         <g class="salute-limb-xl">
                             <path d="M204,140 Q250,178 268,166 Q248,140 216,134 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
                         </g>
-                        <!-- White spots -->
                         <g fill="#F8FAFC" opacity="0.78">
                             <circle cx="122" cy="112" r="2.8"/><circle cx="140" cy="105" r="2.8"/><circle cx="158" cy="100" r="2.8"/><circle cx="176" cy="98" r="2.8"/>
                             <circle cx="130" cy="126" r="2.8"/><circle cx="150" cy="122" r="2.8"/><circle cx="170" cy="118" r="2.8"/><circle cx="190" cy="114" r="2.8"/>
                             <circle cx="214" cy="110" r="2.8"/><circle cx="236" cy="112" r="2.8"/>
                         </g>
-                        <!-- Eye + wink + sparkle -->
                         <circle cx="276" cy="113" r="4.2" fill="#090D16"/>
                         <circle cx="275" cy="112" r="1.4" fill="#FFFFFF"/>
                         <path d="M288,113 Q293,109 298,113" stroke="#090D16" stroke-width="2.4" fill="none" stroke-linecap="round"/>
                         <path class="eye-sparkle" d="M286,96 L289,101 L294,103 L289,105 L286,110 L283,105 L278,103 L283,101 Z" fill="#FCD116"/>
-
-                        <!-- Small fish swimming into Butanding's open mouth -->
                         <g class="prey-fish">
                             <polygon points="324,126 342,118 338,126 342,134" fill="#F97316"/>
                             <ellipse cx="316" cy="126" rx="10" ry="5.5" fill="#FB923C" stroke="#9A3412" stroke-width="1.2"/>
@@ -907,11 +925,11 @@
             state.showcaseTab = tab;
             state.slideIndex = 0;
             document.getElementById('tabLocal').className = tab === 'local'
-                ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-phBlue text-white transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-phBlue transition';
+                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phBlue transition';
             document.getElementById('tabIntl').className = tab === 'intl'
-                ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-phRed text-white transition'
-                : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition';
+                ? 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phRed text-white transition'
+                : 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition';
             renderSlideshow();
             restartSlideTimer();
         }
@@ -946,6 +964,33 @@
         }
 
         function renderSceneArtwork(slide) {
+            if (slide.scene === 'taiwan') {
+                return `
+                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
+                        <defs>
+                            <linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0038A8"/>
+                                <stop offset="100%" stop-color="#38BDF8"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="162" fill="url(#twSky)"/>
+                        <circle cx="322" cy="40" r="17" fill="#FCD116"/>
+                        <rect y="162" width="400" height="48" fill="#1E293B"/>
+                        <!-- Taipei 101 Inspired Spire -->
+                        <rect x="188" y="24" width="24" height="138" fill="#0EA5E9" stroke="#F8FAFC" stroke-width="1.5"/>
+                        <polygon points="182,58 218,58 212,42 188,42" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
+                        <polygon points="180,82 220,82 214,66 186,66" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
+                        <polygon points="178,106 222,106 216,90 184,90" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
+                        <polygon points="176,130 224,130 218,114 182,114" fill="#0284C7" stroke="#F8FAFC" stroke-width="1.3"/>
+                        <line x1="200" y1="8" x2="200" y2="24" stroke="#FCD116" stroke-width="3"/>
+                        <!-- Jiufen Red Lanterns -->
+                        <ellipse cx="96" cy="72" rx="11" ry="14" fill="#CE1126" stroke="#FCD116" stroke-width="1.5"/>
+                        <ellipse cx="132" cy="54" rx="9" ry="12" fill="#CE1126" stroke="#FCD116" stroke-width="1.5"/>
+                        <ellipse cx="278" cy="66" rx="11" ry="14" fill="#CE1126" stroke="#FCD116" stroke-width="1.5"/>
+                    </svg>
+                `;
+            }
+
             if (slide.scene === 'merlion') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
@@ -1079,11 +1124,11 @@
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${state.showcaseTab === 'local' ? 'bg-phBlue text-white' : 'bg-phRed text-white'}">
                                     ${state.showcaseTab === 'local' ? 'Pinas Spot' : 'Intl Highlight'}
                                 </span>
-                                <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900">${slide.name}</h3>
+                                <h3 class="signboard-title text-base sm:text-lg text-slate-900">${slide.name}</h3>
                             </div>
                             <p class="text-xs text-slate-500 mt-0.5">${slide.tag}</p>
                         </div>
-                        <button type="button" onclick="selectFromSlide('${slide.name}')" class="px-3 py-1.5 rounded-xl bg-phYellow text-slate-950 font-extrabold text-[11px] shrink-0 hover:brightness-95">
+                        <button type="button" onclick="selectFromSlide('${slide.name}')" class="px-3 py-1.5 rounded-xl bg-phYellow text-slate-950 font-extrabold text-[11px] shrink-0 hover:brightness-95 shadow-2xs">
                             Pick
                         </button>
                     </div>
@@ -1100,10 +1145,15 @@
 
         function selectFromSlide(name) {
             if (state.showcaseTab === 'local') {
-                const match = DESTINATIONS.find(d => d.toLowerCase().includes(name.toLowerCase()));
+                state.destTab = 'local';
+                const match = LOCAL_DESTINATIONS.find(d => d.toLowerCase().includes(name.toLowerCase()));
                 state.destination = match || name;
-                state.step = 7;
+            } else {
+                state.destTab = 'intl';
+                const match = INTL_DESTINATIONS.find(d => d.toLowerCase().includes(name.toLowerCase()));
+                state.destination = match || name;
             }
+            state.step = 7;
             render();
         }
 
@@ -1191,7 +1241,6 @@
             const next = state[key] + delta;
             if (next < 0) return;
             state[key] = next;
-            // Clear stale room assignments when classification changes so customer assigns from 0
             state.roomSetup = [];
             render();
         }
@@ -1201,6 +1250,56 @@
             if (next < 1) return;
             state.rooms = next;
             ensureRoomSetupArray();
+            render();
+        }
+
+        // Step 5 Duration Selection with 3D2N Warning Pop-Up Banner
+        function selectDuration(code) {
+            if (code === '3D2N') {
+                state.duration = '3D2N';
+                state.d3Confirmed = false;
+                open3D2NWarning();
+                render();
+                return;
+            }
+            state.duration = code;
+            state.d3Confirmed = false;
+            render();
+        }
+
+        function open3D2NWarning() {
+            const tr = t();
+            const modal = document.getElementById('d3WarningModal');
+            const body = document.getElementById('d3WarningBody');
+            const q = document.getElementById('d3WarningQuestion');
+            const yesBtn = document.getElementById('d3YesBtn');
+            const noBtn = document.getElementById('d3NoBtn');
+            if (body) body.textContent = tr.d3WarnBody;
+            if (q) q.textContent = tr.d3WarnQ;
+            if (yesBtn) yesBtn.textContent = tr.d3Yes;
+            if (noBtn) noBtn.textContent = tr.d3No;
+            if (modal) modal.classList.remove('hidden');
+        }
+
+        function confirm3D2N() {
+            state.duration = '3D2N';
+            state.d3Confirmed = true;
+            const modal = document.getElementById('d3WarningModal');
+            if (modal) modal.classList.add('hidden');
+            render();
+        }
+
+        function decline3D2N() {
+            state.duration = '';
+            state.d3Confirmed = false;
+            state.step = 5;
+            const modal = document.getElementById('d3WarningModal');
+            if (modal) modal.classList.add('hidden');
+            render();
+        }
+
+        function setDestTab(tab) {
+            state.destTab = tab;
             render();
         }
 
@@ -1222,6 +1321,11 @@
             if (state.step === 4) {
                 return isRoomAssignmentComplete();
             }
+            if (state.step === 5) {
+                if (!state.duration) return false;
+                if (state.duration === '3D2N' && !state.d3Confirmed) return false;
+                return true;
+            }
             if (state.step === 7) {
                 return Boolean(state.destination);
             }
@@ -1240,7 +1344,6 @@
                     sfxFinishLine();
                 }
                 if (state.step === 4) {
-                    // Keep default at 0 so customer manually assigns each category
                     ensureRoomSetupArray();
                 }
                 render();
@@ -1266,7 +1369,9 @@
             state.rooms = 1;
             state.roomSetup = [];
             state.duration = '4D3N';
+            state.d3Confirmed = false;
             state.budget = '₱5,000 - ₱7,000';
+            state.destTab = 'local';
             state.destination = '';
             state.hotelPref = 'standard';
             state.agreedTerms = false;
@@ -1287,7 +1392,7 @@
             const marks = [];
             marks.push(`${state.totalPax} Pax`);
             marks.push(`${state.rooms} Rm`);
-            marks.push(state.duration);
+            marks.push(state.duration || '4D3N');
             marks.push(state.budget);
             if (state.destination) marks.push(state.destination.split(' - ')[0]);
             return marks.join(' · ');
@@ -1333,6 +1438,8 @@
                     ? 'Okay kahit saan, bahala ka na (Pinakamatipid)'
                     : 'No, di ako maselan (Standard lang \'to)';
 
+            const scopeLabel = state.destTab === 'intl' ? 'International' : 'Local (Philippines)';
+
             return [
                 '================================',
                 '      ALVIR\'S TRIP PLANNER',
@@ -1347,6 +1454,7 @@
                 ...(hasRoomSetupStep() ? ['Room Setup:', roomLines] : []),
                 `Duration  : ${state.duration}`,
                 `Budget/Pax: ${state.budget}`,
+                `Trip Type : ${scopeLabel}`,
                 `Destin.   : ${state.destination || 'Not selected'}`,
                 `Hotel     : ${hotelLabel}`,
                 `Terms OK  : ${state.agreedTerms ? 'AGREED' : 'PENDING'}`,
@@ -1377,7 +1485,7 @@
             const celeb = document.getElementById('finishCelebration');
 
             if (fill) fill.style.width = `${pct}%`;
-            if (mover) mover.style.left = `${Math.min(82, Math.max(8, pct * 0.82))}%`;
+            if (mover) mover.style.left = `${Math.min(80, Math.max(8, pct * 0.80))}%`;
             if (pctText) pctText.textContent = `${pct}%`;
             if (celeb) {
                 celeb.classList.toggle('hidden', !isFinal);
@@ -1393,7 +1501,7 @@
                             active
                                 ? 'bg-phBlue text-white border-phBlue shadow-xs'
                                 : done
-                                    ? 'bg-phYellow/45 text-slate-900 border-phYellow'
+                                    ? 'bg-phYellow/50 text-slate-950 border-phYellow'
                                     : 'bg-white text-slate-600 border-slate-200 hover:border-phBlue/40'
                         }">
                         ${done ? '✓ ' : ''}${tr.steps[s - 1]}
@@ -1421,9 +1529,9 @@
             if (state.step === 1) {
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s1Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s1Title}</h2>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s1Sub}</p>
-                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
                             <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Overall Pax</div>
                             <div class="flex items-center justify-center gap-6 mt-4">
                                 <button type="button" onclick="updateTotalPax(-1)" class="w-12 h-12 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold text-slate-800 hover:bg-slate-100">-</button>
@@ -1440,7 +1548,7 @@
                 const matches = currentSum === state.totalPax;
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s2Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s2Title}</h2>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s2Sub}${state.totalPax})</p>
 
                         <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-extrabold ${matches ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-phRed border border-red-200'}">
@@ -1461,9 +1569,9 @@
             if (state.step === 3) {
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s3Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s3Title}</h2>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s3Sub}</p>
-                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
                             <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Rooms</div>
                             <div class="flex items-center justify-center gap-6 mt-4">
                                 <button type="button" onclick="changeRooms(-1)" class="w-12 h-12 rounded-2xl bg-white border border-slate-300 text-xl font-extrabold text-slate-800 hover:bg-slate-100">-</button>
@@ -1488,7 +1596,7 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s4Title}</h2>
+                                <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s4Title}</h2>
                                 <p class="text-xs sm:text-sm text-slate-500">${tr.s4Sub}</p>
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -1518,7 +1626,7 @@
                                 return `
                                     <div class="p-3.5 rounded-2xl border border-slate-200 bg-white shadow-2xs">
                                         <div class="flex items-center justify-between mb-2">
-                                            <span class="font-display font-extrabold text-sm text-phBlue">Room ${idx + 1}</span>
+                                            <span class="signboard-title text-base text-phBlue">Room ${idx + 1}</span>
                                             <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-50 text-phBlue">${paxInRoom} pax</span>
                                         </div>
                                         <div class="space-y-2 text-xs">
@@ -1537,23 +1645,27 @@
 
             if (state.step === 5) {
                 const options = [
-                    { code: '3D2N', label: '3 Days 2 Nights', note: tr.d3Note },
+                    { code: '3D2N', label: '3 Days 2 Nights', note: tr.d3Note, warning: true },
                     { code: '4D3N', label: '4 Days 3 Nights', note: tr.d4Badge, recommended: true },
                     { code: '5D4N', label: '5 Days 4 Nights', note: '' },
                     { code: '6D5N+', label: '6 Days 5 Nights+', note: '' }
                 ];
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s5Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s5Title}</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                             ${options.map(o => {
                                 const sel = state.duration === o.code;
                                 return `
-                                    <button type="button" onclick="state.duration='${o.code}'; render();"
-                                        class="text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                    <button type="button" onclick="selectDuration('${o.code}')"
+                                        class="text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-blue-50/70 shadow-2xs' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
                                         <div class="flex items-center justify-between gap-2">
-                                            <span class="font-extrabold text-base text-slate-900">${o.label}</span>
+                                            <span class="font-extrabold text-base text-slate-900 flex items-center gap-1.5">
+                                                ${o.warning ? '<span aria-hidden="true">⚠️</span>' : ''}
+                                                ${o.label}
+                                            </span>
                                             ${o.recommended ? `<span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-phYellow text-slate-950">${tr.d4Badge}</span>` : ''}
+                                            ${o.warning ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Flight Timing</span>` : ''}
                                         </div>
                                         ${o.note && !o.recommended ? `<p class="text-xs text-slate-600 mt-1.5">${o.note}</p>` : ''}
                                     </button>
@@ -1567,13 +1679,13 @@
             if (state.step === 6) {
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s6Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s6Title}</h2>
                         <div class="grid grid-cols-2 gap-2.5 mt-4">
                             ${BUDGETS.map(b => {
                                 const sel = state.budget === b;
                                 return `
                                     <button type="button" onclick="state.budget='${b}'; render();"
-                                        class="p-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm text-center transition ${sel ? 'border-phBlue bg-phBlue text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
+                                        class="p-3 rounded-2xl border-2 font-extrabold text-xs sm:text-sm text-center transition ${sel ? 'border-phBlue bg-phBlue text-white shadow-2xs' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
                                         ${b}
                                     </button>
                                 `;
@@ -1584,16 +1696,35 @@
             }
 
             if (state.step === 7) {
+                const activeList = state.destTab === 'intl' ? INTL_DESTINATIONS : LOCAL_DESTINATIONS;
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s7Title}</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[44vh] overflow-y-auto thin-scroll pr-1">
-                            ${DESTINATIONS.map(d => {
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s7Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s7Sub}</p>
+
+                        <!-- Local vs International Sub-Tabs -->
+                        <div class="mt-3 grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
+                            <button type="button" onclick="setDestTab('local')"
+                                class="py-2 px-3 rounded-xl text-xs font-extrabold transition ${state.destTab === 'local' ? 'bg-phBlue text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
+                                🇵🇭 ${tr.destLocalBtn}
+                            </button>
+                            <button type="button" onclick="setDestTab('intl')"
+                                class="py-2 px-3 rounded-xl text-xs font-extrabold transition ${state.destTab === 'intl' ? 'bg-phRed text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
+                                ✈️ ${tr.destIntlBtn}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[38vh] overflow-y-auto thin-scroll pr-1">
+                            ${activeList.map(d => {
                                 const sel = state.destination === d;
                                 const safeVal = d.replace(/'/g, "\\'");
                                 return `
                                     <button type="button" onclick="state.destination='${safeVal}'; render();"
-                                        class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition ${sel ? 'border-phBlue bg-phBlue text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
+                                        class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition ${
+                                            sel
+                                                ? (state.destTab === 'intl' ? 'border-phRed bg-phRed text-white' : 'border-phBlue bg-phBlue text-white')
+                                                : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'
+                                        }">
                                         ${d}
                                     </button>
                                 `;
@@ -1611,7 +1742,7 @@
                 ];
                 return `
                     <div>
-                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s8Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s8Title}</h2>
                         <div class="mt-2 px-4 py-2.5 rounded-2xl bg-blue-50 text-phBlue text-xs font-extrabold border border-blue-200/80">
                             ${tr.s8Std}
                         </div>
@@ -1633,9 +1764,8 @@
 
             return `
                 <div>
-                    <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${tr.s9Title}</h2>
+                    <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s9Title}</h2>
 
-                    <!-- Batok-Style Writing Hand Animation Preview (Hand Only) -->
                     <div class="mt-3 p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex items-center gap-3">
                         <svg viewBox="0 0 110 64" class="w-24 h-14 shrink-0">
                             <line x1="12" y1="20" x2="60" y2="20" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
