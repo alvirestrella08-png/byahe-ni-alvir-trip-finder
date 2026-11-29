@@ -89,11 +89,17 @@
         }
         @keyframes tarsierHop {
             0%, 100% { transform: translateY(0) rotate(0deg); }
-            30% { transform: translateY(-9px) rotate(-6deg); }
-            60% { transform: translateY(-2px) rotate(4deg); }
+            30% { transform: translateY(-11px) rotate(-7deg); }
+            60% { transform: translateY(-3px) rotate(5deg); }
         }
-        .animate-tarsier {
-            animation: tarsierHop 2.8s ease-in-out infinite;
+        .animate-tarsier-1 {
+            animation: tarsierHop 2.5s ease-in-out infinite;
+        }
+        .animate-tarsier-2 {
+            animation: tarsierHop 2.9s ease-in-out 0.6s infinite;
+        }
+        .animate-tarsier-3 {
+            animation: tarsierHop 2.7s ease-in-out 1.1s infinite;
         }
         @keyframes jeepDrive {
             0%, 100% { transform: translateX(0px) translateY(0px); }
@@ -103,35 +109,116 @@
         .animate-jeep {
             animation: jeepDrive 2.2s ease-in-out infinite;
         }
+        @keyframes eagleGlide {
+            0%, 100% { transform: translate(0px, 0px) rotate(-2deg); }
+            50% { transform: translate(16px, -7px) rotate(3deg); }
+        }
+        .animate-eagle {
+            animation: eagleGlide 5.5s ease-in-out infinite;
+        }
+        @keyframes oceanSwim {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            50% { transform: translateX(14px) translateY(-4px); }
+        }
+        .animate-swim {
+            animation: oceanSwim 4.6s ease-in-out infinite;
+        }
+        @keyframes turtleFloat {
+            0%, 100% { transform: translate(0px, 0px) rotate(-3deg); }
+            50% { transform: translate(-10px, -5px) rotate(4deg); }
+        }
+        .animate-turtle {
+            animation: turtleFloat 4.2s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans relative">
 
-    <!-- Scenic Philippines Destinations Backdrop -->
+    <!-- Scenic Philippines Destinations + Iconic PH Animals Backdrop -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-phYellow/25 blur-3xl"></div>
 
-        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-40 sm:h-52 opacity-85">
-            <rect x="0" y="210" width="1440" height="70" fill="#BAE6FD" opacity="0.5"/>
-            <path d="M0,225 Q360,215 720,225 T1440,225 L1440,280 L0,280 Z" fill="#FDE68A" opacity="0.65"/>
-            <path d="M20,225 L45,115 L70,135 L95,95 L125,130 L145,105 L175,225 Z" fill="#64748B" opacity="0.32"/>
-            <path d="M190,225 Q310,165 360,65 Q372,58 384,65 Q434,165 555,225 Z" fill="#0038A8" opacity="0.18"/>
-            <ellipse cx="372" cy="96" rx="34" ry="6" fill="#FFFFFF" opacity="0.8"/>
-            <path d="M520,225 Q630,150 740,225 Z" fill="#15803D" opacity="0.2"/>
-            <path d="M545,212 Q630,162 715,212" fill="none" stroke="#166534" stroke-width="3" opacity="0.28"/>
-            <path d="M565,198 Q630,160 695,198" fill="none" stroke="#166534" stroke-width="3" opacity="0.28"/>
-            <path d="M770,225 Q825,140 880,225 Z" fill="#92400E" opacity="0.22"/>
-            <path d="M850,225 Q915,125 980,225 Z" fill="#B45309" opacity="0.26"/>
-            <path d="M945,225 Q1005,145 1065,225 Z" fill="#78350F" opacity="0.2"/>
-            <g transform="translate(1320, 120)" opacity="0.42">
+        <!-- Philippine Eagle (Haribon) gliding top-left -->
+        <div class="hidden sm:block absolute top-16 left-4 md:left-10 w-24 h-16 opacity-90 animate-eagle">
+            <svg viewBox="0 0 130 80" class="w-full h-full">
+                <!-- Left & Right Wings -->
+                <path d="M62,38 Q30,10 4,26 Q26,38 56,44 Z" fill="#78350F"/>
+                <path d="M68,38 Q100,10 126,26 Q104,38 74,44 Z" fill="#78350F"/>
+                <path d="M62,38 Q34,20 12,30 Q30,40 56,44 Z" fill="#B45309"/>
+                <path d="M68,38 Q96,20 118,30 Q100,40 74,44 Z" fill="#B45309"/>
+                <!-- Tail -->
+                <polygon points="58,48 72,48 76,66 54,66" fill="#92400E"/>
+                <!-- White Chest & Shaggy Crown -->
+                <ellipse cx="65" cy="43" rx="9" ry="12" fill="#FFFFFF"/>
+                <circle cx="65" cy="30" r="7" fill="#FEF3C7"/>
+                <path d="M58,26 L61,19 L65,24 L69,19 L72,26 Z" fill="#D97706"/>
+                <!-- Hooked Beak -->
+                <path d="M64,31 L69,34 L63,36 Z" fill="#F59E0B"/>
+            </svg>
+        </div>
+
+        <!-- Scenic Horizons: El Nido cliffs, Mayon, Banaue, Chocolate Hills, Beach & Ocean -->
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-44 sm:h-56 opacity-90">
+            <rect x="0" y="205" width="1440" height="75" fill="#7DD3FC" opacity="0.45"/>
+            <path d="M0,224 Q360,212 720,224 T1440,224 L1440,280 L0,280 Z" fill="#FDE68A" opacity="0.72"/>
+            <!-- El Nido Limestone -->
+            <path d="M20,224 L45,112 L70,132 L95,92 L125,128 L145,102 L175,224 Z" fill="#64748B" opacity="0.34"/>
+            <!-- Mayon Volcano -->
+            <path d="M190,224 Q310,164 360,64 Q372,57 384,64 Q434,164 555,224 Z" fill="#0038A8" opacity="0.19"/>
+            <ellipse cx="372" cy="95" rx="34" ry="6" fill="#FFFFFF" opacity="0.85"/>
+            <!-- Banaue Rice Terraces -->
+            <path d="M520,224 Q630,148 740,224 Z" fill="#15803D" opacity="0.22"/>
+            <path d="M545,210 Q630,160 715,210" fill="none" stroke="#166534" stroke-width="3" opacity="0.3"/>
+            <path d="M565,196 Q630,158 695,196" fill="none" stroke="#166534" stroke-width="3" opacity="0.3"/>
+            <!-- Chocolate Hills -->
+            <path d="M770,224 Q825,138 880,224 Z" fill="#92400E" opacity="0.22"/>
+            <path d="M850,224 Q915,124 980,224 Z" fill="#B45309" opacity="0.26"/>
+            <path d="M945,224 Q1005,144 1065,224 Z" fill="#78350F" opacity="0.2"/>
+            <!-- Coconut Palms -->
+            <g transform="translate(1320, 118)" opacity="0.45">
                 <path d="M25,105 Q18,55 30,12" stroke="#78350F" stroke-width="5" fill="none"/>
                 <path d="M30,12 Q5,4 -10,22" stroke="#15803D" stroke-width="4" fill="none"/>
                 <path d="M30,12 Q55,2 70,20" stroke="#15803D" stroke-width="4" fill="none"/>
             </g>
         </svg>
 
-        <!-- Kalabaw -->
-        <div class="hidden md:block absolute bottom-3 right-6 w-24 h-16 opacity-85">
+        <!-- Butanding (Whale Shark) swimming bottom-left -->
+        <div class="hidden sm:block absolute bottom-2 left-20 md:left-36 w-28 h-14 opacity-85 animate-swim">
+            <svg viewBox="0 0 150 70" class="w-full h-full">
+                <path d="M18,36 Q55,14 112,28 L138,14 L130,36 L140,54 L112,42 Q55,54 18,36 Z" fill="#0284C7"/>
+                <path d="M22,38 Q60,50 110,41 Q62,43 22,38 Z" fill="#E0F2FE"/>
+                <path d="M72,22 L84,8 L90,24 Z" fill="#0369A1"/>
+                <path d="M62,41 L74,56 L82,42 Z" fill="#0369A1"/>
+                <!-- White spots -->
+                <circle cx="48" cy="29" r="1.8" fill="#FFFFFF"/>
+                <circle cx="58" cy="26" r="1.8" fill="#FFFFFF"/>
+                <circle cx="68" cy="28" r="1.8" fill="#FFFFFF"/>
+                <circle cx="54" cy="34" r="1.8" fill="#FFFFFF"/>
+                <circle cx="65" cy="34" r="1.8" fill="#FFFFFF"/>
+                <circle cx="78" cy="31" r="1.8" fill="#FFFFFF"/>
+                <circle cx="88" cy="33" r="1.8" fill="#FFFFFF"/>
+                <circle cx="30" cy="33" r="2" fill="#0F172A"/>
+            </svg>
+        </div>
+
+        <!-- Pawikan (Sea Turtle) swimming bottom-center-right -->
+        <div class="hidden md:block absolute bottom-4 right-36 w-16 h-12 opacity-85 animate-turtle">
+            <svg viewBox="0 0 90 65" class="w-full h-full">
+                <!-- Flippers -->
+                <path d="M35,24 Q18,10 12,18 Q22,28 34,30 Z" fill="#15803D"/>
+                <path d="M36,42 Q20,54 14,48 Q24,38 35,38 Z" fill="#15803D"/>
+                <path d="M62,28 Q74,20 78,26 Q70,32 62,33 Z" fill="#166534"/>
+                <!-- Head -->
+                <ellipse cx="18" cy="33" rx="8" ry="6" fill="#22C55E"/>
+                <circle cx="15" cy="31" r="1.5" fill="#0F172A"/>
+                <!-- Shell -->
+                <ellipse cx="45" cy="33" rx="22" ry="15" fill="#166534" stroke="#FCD116" stroke-width="1.5"/>
+                <ellipse cx="45" cy="33" rx="13" ry="8" fill="#15803D" stroke="#86EFAC" stroke-width="1"/>
+            </svg>
+        </div>
+
+        <!-- Kalabaw (Water Buffalo) bottom-right -->
+        <div class="hidden md:block absolute bottom-3 right-5 w-24 h-16 opacity-90">
             <svg viewBox="0 0 140 95" class="w-full h-full">
                 <rect x="34" y="62" width="7" height="24" rx="3" fill="#334155"/>
                 <rect x="47" y="64" width="7" height="22" rx="3" fill="#475569"/>
@@ -142,12 +229,13 @@
                 <ellipse cx="115" cy="49" rx="8" ry="6" fill="#64748B"/>
                 <path d="M98,35 Q84,18 96,10" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
                 <path d="M108,34 Q124,18 114,10" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <!-- Salakot Hat -->
                 <path d="M92,31 L104,20 L116,31 Z" fill="#FCD116" stroke="#B45309" stroke-width="1.2"/>
             </svg>
         </div>
 
-        <!-- Tarsier -->
-        <div class="hidden lg:block absolute bottom-20 left-4 w-12 h-14 animate-tarsier">
+        <!-- Hopping Tarsier #1 (Left Bottom) -->
+        <div class="hidden sm:block absolute bottom-16 left-3 w-12 h-14 animate-tarsier-1">
             <svg viewBox="0 0 80 90" class="w-full h-full">
                 <path d="M35,68 Q12,75 10,55" stroke="#92400E" stroke-width="3" fill="none" stroke-linecap="round"/>
                 <ellipse cx="42" cy="54" rx="14" ry="17" fill="#A16207"/>
@@ -157,6 +245,34 @@
                 <circle cx="49" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
                 <circle cx="37" cy="29" r="3.5" fill="#18181B"/>
                 <circle cx="49" cy="29" r="3.5" fill="#18181B"/>
+            </svg>
+        </div>
+
+        <!-- Hopping Tarsier #2 (Left Mid) -->
+        <div class="hidden lg:block absolute top-1/2 left-4 w-11 h-12 animate-tarsier-2">
+            <svg viewBox="0 0 80 90" class="w-full h-full">
+                <path d="M35,68 Q12,75 10,55" stroke="#92400E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <ellipse cx="42" cy="54" rx="14" ry="17" fill="#854D0E"/>
+                <ellipse cx="44" cy="55" rx="9" ry="12" fill="#FEF3C7"/>
+                <circle cx="43" cy="30" r="16" fill="#854D0E"/>
+                <circle cx="37" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
+                <circle cx="49" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
+                <circle cx="37" cy="29" r="3.5" fill="#18181B"/>
+                <circle cx="49" cy="29" r="3.5" fill="#18181B"/>
+            </svg>
+        </div>
+
+        <!-- Hopping Tarsier #3 (Right Mid) -->
+        <div class="hidden lg:block absolute top-44 right-5 w-12 h-14 animate-tarsier-3">
+            <svg viewBox="0 0 80 90" class="w-full h-full">
+                <path d="M45,68 Q68,75 70,55" stroke="#92400E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <ellipse cx="38" cy="54" rx="14" ry="17" fill="#A16207"/>
+                <ellipse cx="36" cy="55" rx="9" ry="12" fill="#FDE68A"/>
+                <circle cx="37" cy="30" r="16" fill="#A16207"/>
+                <circle cx="31" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
+                <circle cx="43" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
+                <circle cx="31" cy="29" r="3.5" fill="#18181B"/>
+                <circle cx="43" cy="29" r="3.5" fill="#18181B"/>
             </svg>
         </div>
     </div>
@@ -204,6 +320,12 @@
 
     <!-- Main Content -->
     <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 flex flex-col">
+        <!-- Jeepney Route Progress Track -->
+        <div class="mb-2">
+            <div class="w-full h-2 rounded-full bg-white/80 border border-phBlue/20 overflow-hidden">
+                <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-300" style="width: 12%"></div>
+            </div>
+        </div>
         <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-2 mb-3"></div>
         <div id="stepCard" class="bg-white/95 backdrop-blur rounded-2xl border-2 border-phBlue/25 shadow-lg p-4 sm:p-6 flex-1 flex flex-col justify-between"></div>
     </main>
@@ -589,9 +711,30 @@
             if (el) el.textContent = t().copied;
         }
 
+        function stepHeaderWithLuggage(title) {
+            return `
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-phYellow/70 border border-phGold shrink-0">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4 text-phBlue" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="7" width="12" height="14" rx="2"/>
+                            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+                            <line x1="10" y1="11" x2="10" y2="17"/>
+                            <line x1="14" y1="11" x2="14" y2="17"/>
+                        </svg>
+                    </span>
+                    <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${title}</h2>
+                </div>
+            `;
+        }
+
         function renderStepStrip() {
             const tr = t();
             const steps = getActiveSteps();
+            const currentIdx = Math.max(0, steps.indexOf(state.step));
+            const pct = Math.round(((currentIdx + 1) / steps.length) * 100);
+            const fill = document.getElementById('routeProgressFill');
+            if (fill) fill.style.width = `${pct}%`;
+
             const strip = document.getElementById('stepStrip');
             strip.innerHTML = steps.map(s => {
                 const active = s === state.step;
@@ -630,7 +773,7 @@
             if (state.step === 1) {
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s1Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s1Title)}
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s1Sub}</p>
                         <div class="mt-6 max-w-sm mx-auto p-5 rounded-2xl bg-slate-50 border-2 border-phBlue/20 text-center">
                             <div class="text-xs uppercase font-bold tracking-wider text-slate-500">Overall Pax</div>
@@ -649,7 +792,7 @@
                 const matches = currentSum === state.totalPax;
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s2Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s2Title)}
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s2Sub}${state.totalPax})</p>
 
                         <div class="mt-3 flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-bold ${matches ? 'bg-emerald-100 text-emerald-900' : 'bg-phRed/10 text-phRed border border-phRed/30'}">
@@ -670,7 +813,7 @@
             if (state.step === 3) {
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s3Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s3Title)}
                         <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s3Sub}</p>
                         <div class="mt-6 max-w-sm mx-auto p-5 rounded-2xl bg-slate-50 border-2 border-phBlue/20 text-center">
                             <div class="text-xs uppercase font-bold tracking-wider text-slate-500">Rooms</div>
@@ -696,7 +839,7 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s4Title}</h2>
+                                ${stepHeaderWithLuggage(tr.s4Title)}
                                 <p class="text-xs sm:text-sm text-slate-600">${tr.s4Sub}</p>
                             </div>
                             <button type="button" onclick="autoArrangeRooms()" class="px-3 py-1.5 rounded-xl bg-phYellow text-slate-900 font-bold text-xs border border-phGold hover:brightness-95">
@@ -744,7 +887,7 @@
                 ];
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s5Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s5Title)}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                             ${options.map(o => {
                                 const sel = state.duration === o.code;
@@ -767,7 +910,7 @@
             if (state.step === 6) {
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s6Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s6Title)}
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
                             ${BUDGETS.map(b => {
                                 const sel = state.budget === b;
@@ -786,7 +929,7 @@
             if (state.step === 7) {
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s7Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s7Title)}
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[48vh] overflow-y-auto thin-scroll pr-1">
                             ${DESTINATIONS.map(d => {
                                 const sel = state.destination === d;
@@ -811,7 +954,7 @@
                 ];
                 return `
                     <div>
-                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s8Title}</h2>
+                        ${stepHeaderWithLuggage(tr.s8Title)}
                         <div class="mt-2 px-3.5 py-2 rounded-xl bg-phBlue/10 text-phBlue text-xs font-bold">
                             ${tr.s8Std}
                         </div>
@@ -834,7 +977,7 @@
             // Step 9: Terms Gate -> Generates Receipt Pop-Up Summary
             return `
                 <div>
-                    <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s9Title}</h2>
+                    ${stepHeaderWithLuggage(tr.s9Title)}
 
                     <div class="mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-slate-800 space-y-2">
                         <p><strong>Price Match:</strong> ${tr.priceMatch}</p>
