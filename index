@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Byahe ni Alvir + Trip Finder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        signboard: ['"Archivo Black"', 'sans-serif'],
+                        route: ['"Oswald"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        phBlue: '#0038A8',
+                        phBlueDark: '#002776',
+                        phRed: '#CE1126',
+                        phRedDark: '#9E0B1B',
+                        phYellow: '#FCD116',
+                        phGold: '#EAB308',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 48%, #FEF9C3 100%);
+            color: #18181B;
+        }
+        .signboard-text {
+            font-family: 'Archivo Black', sans-serif;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+        .route-badge {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .thin-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .thin-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .thin-scroll::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        @keyframes flagWave {
+            0%, 100% { transform: skewY(0deg) scaleX(1); }
+            50% { transform: skewY(-3deg) scaleX(0.96); }
+        }
+        .animate-flag {
+            transform-origin: left center;
+            animation: flagWave 2.4s ease-in-out infinite;
+        }
+        @keyframes tarsierHop {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            30% { transform: translateY(-9px) rotate(-6deg); }
+            60% { transform: translateY(-2px) rotate(4deg); }
+        }
+        .animate-tarsier {
+            animation: tarsierHop 2.8s ease-in-out infinite;
+        }
+        @keyframes jeepDrive {
+            0%, 100% { transform: translateX(0px) translateY(0px); }
+            25% { transform: translateX(3px) translateY(-1px); }
+            75% { transform: translateX(-3px) translateY(-1px); }
+        }
+        .animate-jeep {
+            animation: jeepDrive 2.2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] w-full flex flex-col font-sans relative">
+
+    <!-- Scenic Philippines Destinations Backdrop -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-phYellow/25 blur-3xl"></div>
+
+        <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-40 sm:h-52 opacity-85">
+            <rect x="0" y="210" width="1440" height="70" fill="#BAE6FD" opacity="0.5"/>
+            <path d="M0,225 Q360,215 720,225 T1440,225 L1440,280 L0,280 Z" fill="#FDE68A" opacity="0.65"/>
+            <!-- El Nido Cliffs -->
+            <path d="M20,225 L45,115 L70,135 L95,95 L125,130 L145,105 L175,225 Z" fill="#64748B" opacity="0.32"/>
+            <!-- Mayon Volcano -->
+            <path d="M190,225 Q310,165 360,65 Q372,58 384,65 Q434,165 555,225 Z" fill="#0038A8" opacity="0.18"/>
+            <ellipse cx="372" cy="96" rx="34" ry="6" fill="#FFFFFF" opacity="0.8"/>
+            <!-- Banaue Rice Terraces -->
+            <path d="M520,225 Q630,150 740,225 Z" fill="#15803D" opacity="0.2"/>
+            <path d="M545,212 Q630,162 715,212" fill="none" stroke="#166534" stroke-width="3" opacity="0.28"/>
+            <path d="M565,198 Q630,160 695,198" fill="none" stroke="#166534" stroke-width="3" opacity="0.28"/>
+            <!-- Chocolate Hills -->
+            <path d="M770,225 Q825,140 880,225 Z" fill="#92400E" opacity="0.22"/>
+            <path d="M850,225 Q915,125 980,225 Z" fill="#B45309" opacity="0.26"/>
+            <path d="M945,225 Q1005,145 1065,225 Z" fill="#78350F" opacity="0.2"/>
+            <!-- Boracay Palms -->
+            <g transform="translate(1320, 120)" opacity="0.42">
+                <path d="M25,105 Q18,55 30,12" stroke="#78350F" stroke-width="5" fill="none"/>
+                <path d="M30,12 Q5,4 -10,22" stroke="#15803D" stroke-width="4" fill="none"/>
+                <path d="M30,12 Q55,2 70,20" stroke="#15803D" stroke-width="4" fill="none"/>
+            </g>
+        </svg>
+
+        <!-- Kalabaw -->
+        <div class="hidden md:block absolute bottom-3 right-6 w-24 h-16 opacity-85">
+            <svg viewBox="0 0 140 95" class="w-full h-full">
+                <rect x="34" y="62" width="7" height="24" rx="3" fill="#334155"/>
+                <rect x="47" y="64" width="7" height="22" rx="3" fill="#475569"/>
+                <rect x="78" y="62" width="7" height="24" rx="3" fill="#334155"/>
+                <rect x="91" y="64" width="7" height="22" rx="3" fill="#475569"/>
+                <ellipse cx="64" cy="48" rx="38" ry="21" fill="#475569"/>
+                <ellipse cx="104" cy="44" rx="15" ry="13" fill="#334155"/>
+                <ellipse cx="115" cy="49" rx="8" ry="6" fill="#64748B"/>
+                <path d="M98,35 Q84,18 96,10" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <path d="M108,34 Q124,18 114,10" stroke="#1E293B" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <path d="M92,31 L104,20 L116,31 Z" fill="#FCD116" stroke="#B45309" stroke-width="1.2"/>
+            </svg>
+        </div>
+
+        <!-- Tarsier -->
+        <div class="hidden lg:block absolute bottom-20 left-4 w-12 h-14 animate-tarsier">
+            <svg viewBox="0 0 80 90" class="w-full h-full">
+                <path d="M35,68 Q12,75 10,55" stroke="#92400E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <ellipse cx="42" cy="54" rx="14" ry="17" fill="#A16207"/>
+                <ellipse cx="44" cy="55" rx="9" ry="12" fill="#FDE68A"/>
+                <circle cx="43" cy="30" r="16" fill="#A16207"/>
+                <circle cx="37" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
+                <circle cx="49" cy="29" r="6" fill="#FEF08A" stroke="#78350F" stroke-width="1"/>
+                <circle cx="37" cy="29" r="3.5" fill="#18181B"/>
+                <circle cx="49" cy="29" r="3.5" fill="#18181B"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="relative z-10 bg-white/95 backdrop-blur border-b-2 border-phBlue px-4 sm:px-6 py-2.5 shadow-sm">
+        <div class="absolute top-0 left-0 right-0 h-1 flex">
+            <div class="w-1/2 bg-phBlue"></div>
+            <div class="w-1/2 bg-phRed"></div>
+        </div>
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <!-- Bandera -->
+                <div class="flex items-center shrink-0">
+                    <div class="w-0.5 h-7 bg-amber-900"></div>
+                    <svg viewBox="0 0 42 26" class="w-8 h-5 animate-flag shadow-xs">
+                        <rect width="42" height="13" fill="#0038A8"/>
+                        <rect y="13" width="42" height="13" fill="#CE1126"/>
+                        <polygon points="0,0 20,13 0,26" fill="#FFFFFF"/>
+                        <circle cx="7" cy="13" r="3.5" fill="#FCD116"/>
+                    </svg>
+                </div>
+
+                <!-- Jeepney Accent -->
+                <div class="hidden sm:flex items-center animate-jeep shrink-0">
+                    <svg viewBox="0 0 54 28" class="w-11 h-6">
+                        <rect x="4" y="5" width="42" height="15" rx="3" fill="#FCD116" stroke="#18181B" stroke-width="1.5"/>
+                        <rect x="8" y="8" width="24" height="5" rx="1" fill="#0038A8"/>
+                        <rect x="35" y="8" width="8" height="7" rx="1" fill="#E0F2FE" stroke="#18181B" stroke-width="1"/>
+                        <circle cx="14" cy="22" r="4" fill="#18181B"/>
+                        <circle cx="38" cy="22" r="4" fill="#18181B"/>
+                    </svg>
+                </div>
+
+                <h1 class="signboard-text text-base sm:text-xl text-phBlue leading-none">
+                    Byahe ni Alvir <span class="text-phRed">+</span> <span class="text-amber-600">Trip Finder</span>
+                </h1>
+            </div>
+
+            <!-- Language Switcher -->
+            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
+                <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
+                <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 flex flex-col">
+        <!-- Step Progress Strip -->
+        <div id="stepStrip" class="flex items-center gap-1.5 overflow-x-auto thin-scroll pb-2 mb-3"></div>
+
+        <!-- Step Card -->
+        <div id="stepCard" class="bg-white/95 backdrop-blur rounded-2xl border-2 border-phBlue/25 shadow-lg p-4 sm:p-6 flex-1 flex flex-col justify-between"></div>
+    </main>
+
+    <script>
+        const state = {
+            lang: 'tl',
+            step: 1,
+            totalPax: 2,
+            adults: 2,
+            seniors: 0,
+            teens: 0,
+            children: 0,
+            rooms: 1,
+            roomSetup: [],
+            duration: '4D3N',
+            budget: '₱5,000 - ₱7,000',
+            destination: '',
+            hotelPref: 'standard',
+            agreedTerms: false
+        };
+
+        const DESTINATIONS = [
+            'Boracay',
+            'Palawan - Coron Only',
+            'Palawan - El Nido via Puerto Princesa',
+            'Palawan - Coron, El Nido, Puerto Princesa',
+            'Palawan - Balabac via Puerto Princesa',
+            'Palawan - Puerto Princesa Only',
+            'Cebu - South Cebu (Canyoneering, Oslob Whaleshark watching, Sardine Run)',
+            'Cebu - North Cebu (Bantayan, Malapascua, Kalanggaman Island Side trip)',
+            'Cebu plus Siquijor via Dumaguete',
+            'Siargao',
+            'Bohol',
+            'Batanes',
+            'Iloilo Only',
+            'Iloilo with Guimaras',
+            'Siquijor',
+            'Camiguin via Cagayan de Oro with Bukidnon'
+        ];
+
+        const BUDGETS = [
+            '₱5,000 - ₱7,000',
+            '₱7,001 - ₱9,000',
+            '₱9,001 - ₱11,000',
+            '₱11,001 - ₱13,000',
+            '₱13,001 - ₱15,000',
+            '₱15,001 - ₱17,000',
+            '₱17,001 - ₱19,000',
+            '₱19,001+'
+        ];
+
+        const I18N = {
+            tl: {
+                steps: ['1. Ilan Lahat', '2. Klasipikasyon', '3. Kwarto', '4. Room Setup', '5. Tagal', '6. Budget', '7. Destinasyon', '8. Hotel', '9. Buod'],
+                s1Title: '1. Ilan lahat ang babyahe?',
+                s1Sub: 'Overall headcount kasama ang bata, teens, adults, at seniors.',
+                s2Title: '2. Klasipikasyon ng mga babyahe',
+                s2Sub: 'Dapat eksaktong mag-match sa sinelect mo sa Step 1 (',
+                s2Mismatch: 'Hindi pa tugma sa Step 1! Kailangang eksakto ang kabuuan.',
+                adults: 'Adults (18–59)',
+                seniors: 'Seniors (60+)',
+                teens: 'Teens (13–17)',
+                children: 'Children (12 & below)',
+                s3Title: '3. Ilan ang kwartong kailangan?',
+                s3Sub: 'Kapag more than 3 pax, minimum of 1 room o pwedeng 2+ rooms.',
+                s4Title: '4. Room Arrangement Setup',
+                s4Sub: 'I-assign kung sino ang magkakasama sa bawat kwarto.',
+                autoArrange: 'Auto-Arrange',
+                remaining: 'Natitirang hindi pa na-assign',
+                s5Title: '5. Gaano kayo katagal magbyahe?',
+                d3Note: 'Pwede ang 3D2N pero maganda dapat ang timing ng flights—umaga alis at gabi uwi para sulit.',
+                d4Badge: 'Most Recommended Anywhere',
+                s6Title: '6. Budget range per pax (kada ₱2,000)',
+                s7Title: '7. Piliin ang destinasyon',
+                s8Title: '8. Preferred Hotel Assessment',
+                s8Std: 'Minimum standard: Private room, private toilet, at air-conditioned.',
+                hYes: 'Yes, maselan ako',
+                hYesNote: 'Will select good hotels, but price may vary.',
+                hNo: 'No, di ako maselan',
+                hNoNote: 'Standard lang \'to.',
+                hAny: 'Okay ako kahit saan, bahala ka na',
+                hAnyNote: 'Pinakamatipid.',
+                s9Title: '9. Price Match, Terms & Screenshot Summary',
+                priceMatch: 'Tumatanggap ako ng price match at pipilitin kong mag-price match sa FB at packages—i-send lang sa akin. Depende pa rin ito sa travel dates, lalo na during peak, super peak, at summer season.',
+                weatherNote: 'Paalala: Make sure lang na okay ang weather dahil uncontrollable ito.',
+                agreeBtn: 'Okay, I agree to proceed',
+                agreedMsg: 'Tinanggap na ang terms.',
+                screenshotTip: 'I-screenshot ang page na ito at i-send kay Alvir.',
+                copyBtn: 'Kopyahin ang Summary',
+                copied: 'Na-copy na ang summary!',
+                back: 'Back',
+                next: 'Next',
+                reset: 'Reset'
+            },
+            en: {
+                steps: ['1. Total Pax', '2. Breakdown', '3. Rooms', '4. Room Setup', '5. Duration', '6. Budget', '7. Destination', '8. Hotel', '9. Summary'],
+                s1Title: '1. How many travelers in total?',
+                s1Sub: 'Overall count including children, teens, adults, and seniors.',
+                s2Title: '2. Traveler classification',
+                s2Sub: 'Must match your total from Step 1 (',
+                s2Mismatch: 'Does not match Step 1 yet! Total must be exact.',
+                adults: 'Adults (18–59)',
+                seniors: 'Seniors (60+)',
+                teens: 'Teens (13–17)',
+                children: 'Children (12 & below)',
+                s3Title: '3. How many rooms do you need?',
+                s3Sub: 'For more than 3 pax, minimum of 1 room or 2+ rooms.',
+                s4Title: '4. Room Arrangement Setup',
+                s4Sub: 'Assign guests per room.',
+                autoArrange: 'Auto-Arrange',
+                remaining: 'Remaining unassigned',
+                s5Title: '5. How long will you travel?',
+                d3Note: '3D2N is possible, ideally with morning departure and evening return flight to maximize time.',
+                d4Badge: 'Most Recommended Anywhere',
+                s6Title: '6. Budget range per pax (every ₱2,000)',
+                s7Title: '7. Choose your destination',
+                s8Title: '8. Preferred Hotel Assessment',
+                s8Std: 'Minimum standard: Private room, private toilet, and air-conditioned.',
+                hYes: 'Yes, I am particular',
+                hYesNote: 'Will select good hotels, but price may vary.',
+                hNo: 'No, I am not particular',
+                hNoNote: 'Standard lang \'to.',
+                hAny: 'Okay with anywhere, up to you',
+                hAnyNote: 'Pinakamatipid (most budget-friendly).',
+                s9Title: '9. Price Match, Terms & Screenshot Summary',
+                priceMatch: 'I accept price matching and will try to price-match FB deals and packages—just send them to me. This still depends on travel dates, especially during peak, super peak, and summer season.',
+                weatherNote: 'Reminder: Please make sure the weather is okay as it is uncontrollable.',
+                agreeBtn: 'Okay, I agree to proceed',
+                agreedMsg: 'Terms accepted.',
+                screenshotTip: 'Screenshot this page and send to Alvir.',
+                copyBtn: 'Copy Summary',
+                copied: 'Summary copied!',
+                back: 'Back',
+                next: 'Next',
+                reset: 'Reset'
+            }
+        };
+
+        function t() {
+            return I18N[state.lang];
+        }
+
+        function setLang(l) {
+            state.lang = l;
+            document.getElementById('btnTL').className = l === 'tl'
+                ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
+                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+            document.getElementById('btnEN').className = l === 'en'
+                ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
+                : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
+            render();
+        }
+
+        function hasRoomSetupStep() {
+            return state.totalPax > 3;
+        }
+
+        function getActiveSteps() {
+            const all = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            return hasRoomSetupStep() ? all : all.filter(s => s !== 4);
+        }
+
+        function ensureRoomSetupArray() {
+            const roomCount = Math.max(1, state.rooms);
+            while (state.roomSetup.length < roomCount) {
+                state.roomSetup.push({ adults: 0, seniors: 0, teens: 0, children: 0 });
+            }
+            if (state.roomSetup.length > roomCount) {
+                state.roomSetup.length = roomCount;
+            }
+        }
+
+        function autoArrangeRooms() {
+            ensureRoomSetupArray();
+            const n = state.roomSetup.length;
+            state.roomSetup = Array.from({ length: n }, () => ({ adults: 0, seniors: 0, teens: 0, children: 0 }));
+
+            const buckets = ['adults', 'seniors', 'teens', 'children'];
+            buckets.forEach(k => {
+                let qty = state[k];
+                let idx = 0;
+                while (qty > 0) {
+                    state.roomSetup[idx % n][k]++;
+                    qty--;
+                    idx++;
+                }
+            });
+            render();
+        }
+
+        function getAssignedTotals() {
+            ensureRoomSetupArray();
+            return state.roomSetup.reduce((acc, r) => {
+                acc.adults += r.adults;
+                acc.seniors += r.seniors;
+                acc.teens += r.teens;
+                acc.children += r.children;
+                return acc;
+            }, { adults: 0, seniors: 0, teens: 0, children: 0 });
+        }
+
+        function changeRoomGuest(roomIdx, key, delta) {
+            ensureRoomSetupArray();
+            const assigned = getAssignedTotals();
+            const currentVal = state.roomSetup[roomIdx][key];
+            const nextVal = currentVal + delta;
+            if (nextVal < 0) return;
+            if (delta > 0 && assigned[key] >= state[key]) return;
+            state.roomSetup[roomIdx][key] = nextVal;
+            render();
+        }
+
+        function updateTotalPax(delta) {
+            const next = state.totalPax + delta;
+            if (next < 1) return;
+            state.totalPax = next;
+            if (state.totalPax > 3 && state.rooms < 1) {
+                state.rooms = 1;
+            }
+            render();
+        }
+
+        function changeClassCount(key, delta) {
+            const next = state[key] + delta;
+            if (next < 0) return;
+            state[key] = next;
+            render();
+        }
+
+        function changeRooms(delta) {
+            const minRooms = state.totalPax > 3 ? 1 : 1;
+            const next = state.rooms + delta;
+            if (next < minRooms) return;
+            state.rooms = next;
+            ensureRoomSetupArray();
+            render();
+        }
+
+        function canGoNext() {
+            if (state.step === 2) {
+                const sum = state.adults + state.seniors + state.teens + state.children;
+                return sum === state.totalPax;
+            }
+            if (state.step === 7) {
+                return Boolean(state.destination);
+            }
+            return true;
+        }
+
+        function nextStep() {
+            if (!canGoNext()) return;
+            const steps = getActiveSteps();
+            const idx = steps.indexOf(state.step);
+            if (idx >= 0 && idx < steps.length - 1) {
+                state.step = steps[idx + 1];
+                if (state.step === 4 && state.roomSetup.every(r => r.adults + r.seniors + r.teens + r.children === 0)) {
+                    autoArrangeRooms();
+                    return;
+                }
+                render();
+            }
+        }
+
+        function prevStep() {
+            const steps = getActiveSteps();
+            const idx = steps.indexOf(state.step);
+            if (idx > 0) {
+                state.step = steps[idx - 1];
+                render();
+            }
+        }
+
+        function resetAll() {
+            state.step = 1;
+            state.totalPax = 2;
+            state.adults = 2;
+            state.seniors = 0;
+            state.teens = 0;
+            state.children = 0;
+            state.rooms = 1;
+            state.roomSetup = [];
+            state.duration = '4D3N';
+            state.budget = '₱5,000 - ₱7,000';
+            state.destination = '';
+            state.hotelPref = 'standard';
+            state.agreedTerms = false;
+            render();
+        }
+
+        function buildSummaryText() {
+            const roomLines = hasRoomSetupStep()
+                ? state.roomSetup.map((r, i) => `  Room ${i + 1}: ${r.adults} Adults, ${r.seniors} Seniors, ${r.teens} Teens, ${r.children} Children`).join('\n')
+                : `  Rooms: ${state.rooms}`;
+
+            const hotelLabel = state.hotelPref === 'particular'
+                ? 'Yes, maselan ako (Will select good hotels, but price may vary)'
+                : state.hotelPref === 'any'
+                    ? 'Okay ako kahit saan, bahala ka na (Pinakamatipid)'
+                    : 'No, di ako maselan (Standard lang \'to)';
+
+            return [
+                'BYAHE NI ALVIR + TRIP FINDER',
+                '--------------------------------',
+                `Total Pax: ${state.totalPax}`,
+                `Breakdown: ${state.adults} Adults (18-59), ${state.seniors} Seniors (60+), ${state.teens} Teens (13-17), ${state.children} Children (12 & below)`,
+                `Rooms: ${state.rooms}`,
+                hasRoomSetupStep() ? `Room Arrangement:\n${roomLines}` : roomLines,
+                `Duration: ${state.duration}`,
+                `Budget / Pax: ${state.budget}`,
+                `Destination: ${state.destination || 'Not selected'}`,
+                `Hotel: ${hotelLabel}`,
+                `Price Match & Weather Terms Agreed: ${state.agreedTerms ? 'YES' : 'NO'}`
+            ].join('\n');
+        }
+
+        function copySummary() {
+            const text = buildSummaryText();
+            navigator.clipboard?.writeText(text).catch(() => {});
+            const el = document.getElementById('copyStatus');
+            if (el) el.textContent = t().copied;
+        }
+
+        function renderStepStrip() {
+            const tr = t();
+            const steps = getActiveSteps();
+            const strip = document.getElementById('stepStrip');
+            strip.innerHTML = steps.map(s => {
+                const active = s === state.step;
+                const done = steps.indexOf(s) < steps.indexOf(state.step);
+                return `
+                    <button type="button" onclick="state.step=${s}; render();"
+                        class="route-badge shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                            active
+                                ? 'bg-phBlue text-white border-phBlue shadow-sm'
+                                : done
+                                    ? 'bg-phYellow/40 text-slate-900 border-phGold'
+                                    : 'bg-white/80 text-slate-600 border-slate-200 hover:bg-white'
+                        }">
+                        ${tr.steps[s - 1]}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function counterBox(label, value, onMinus, onPlus, disabledPlus = false) {
+            return `
+                <div class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50/90">
+                    <span class="font-semibold text-sm text-slate-800">${label}</span>
+                    <div class="flex items-center gap-2.5">
+                        <button type="button" onclick="${onMinus}" class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-bold text-slate-800 hover:bg-slate-100 active:scale-95">-</button>
+                        <span class="w-7 text-center font-extrabold text-base text-phBlue">${value}</span>
+                        <button type="button" ${disabledPlus ? 'disabled' : ''} onclick="${onPlus}" class="w-8 h-8 rounded-lg ${disabledPlus ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-phBlue text-white hover:bg-phBlueDark active:scale-95'} font-bold">+</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderStepBody() {
+            const tr = t();
+
+            if (state.step === 1) {
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s1Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s1Sub}</p>
+                        <div class="mt-6 max-w-sm mx-auto p-5 rounded-2xl bg-slate-50 border-2 border-phBlue/20 text-center">
+                            <div class="text-xs uppercase font-bold tracking-wider text-slate-500">Overall Pax</div>
+                            <div class="flex items-center justify-center gap-5 mt-3">
+                                <button type="button" onclick="updateTotalPax(-1)" class="w-11 h-11 rounded-xl bg-white border border-slate-300 text-xl font-extrabold hover:bg-slate-100">-</button>
+                                <span class="text-4xl font-black text-phBlue">${state.totalPax}</span>
+                                <button type="button" onclick="updateTotalPax(1)" class="w-11 h-11 rounded-xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 2) {
+                const currentSum = state.adults + state.seniors + state.teens + state.children;
+                const matches = currentSum === state.totalPax;
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s2Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s2Sub}${state.totalPax})</p>
+
+                        <div class="mt-3 flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-bold ${matches ? 'bg-emerald-100 text-emerald-900' : 'bg-phRed/10 text-phRed border border-phRed/30'}">
+                            <span>Selected: ${currentSum} / ${state.totalPax}</span>
+                            <span>${matches ? 'MATCHED' : tr.s2Mismatch}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            ${counterBox(tr.adults, state.adults, "changeClassCount('adults', -1)", "changeClassCount('adults', 1)")}
+                            ${counterBox(tr.seniors, state.seniors, "changeClassCount('seniors', -1)", "changeClassCount('seniors', 1)")}
+                            ${counterBox(tr.teens, state.teens, "changeClassCount('teens', -1)", "changeClassCount('teens', 1)")}
+                            ${counterBox(tr.children, state.children, "changeClassCount('children', -1)", "changeClassCount('children', 1)")}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 3) {
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s3Title}</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">${tr.s3Sub}</p>
+                        <div class="mt-6 max-w-sm mx-auto p-5 rounded-2xl bg-slate-50 border-2 border-phBlue/20 text-center">
+                            <div class="text-xs uppercase font-bold tracking-wider text-slate-500">Rooms</div>
+                            <div class="flex items-center justify-center gap-5 mt-3">
+                                <button type="button" onclick="changeRooms(-1)" class="w-11 h-11 rounded-xl bg-white border border-slate-300 text-xl font-extrabold hover:bg-slate-100">-</button>
+                                <span class="text-4xl font-black text-phBlue">${state.rooms}</span>
+                                <button type="button" onclick="changeRooms(1)" class="w-11 h-11 rounded-xl bg-phBlue text-white text-xl font-extrabold hover:bg-phBlueDark">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 4) {
+                ensureRoomSetupArray();
+                const assigned = getAssignedTotals();
+                const remAdults = Math.max(0, state.adults - assigned.adults);
+                const remSeniors = Math.max(0, state.seniors - assigned.seniors);
+                const remTeens = Math.max(0, state.teens - assigned.teens);
+                const remChildren = Math.max(0, state.children - assigned.children);
+
+                return `
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s4Title}</h2>
+                                <p class="text-xs sm:text-sm text-slate-600">${tr.s4Sub}</p>
+                            </div>
+                            <button type="button" onclick="autoArrangeRooms()" class="px-3 py-1.5 rounded-xl bg-phYellow text-slate-900 font-bold text-xs border border-phGold hover:brightness-95">
+                                ${tr.autoArrange}
+                            </button>
+                        </div>
+
+                        <div class="mt-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-950 flex flex-wrap gap-3">
+                            <span><strong>${tr.remaining}:</strong></span>
+                            <span>Adults: ${remAdults}</span>
+                            <span>Seniors: ${remSeniors}</span>
+                            <span>Teens: ${remTeens}</span>
+                            <span>Children: ${remChildren}</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 max-h-[46vh] overflow-y-auto thin-scroll pr-1">
+                            ${state.roomSetup.map((r, idx) => {
+                                const paxInRoom = r.adults + r.seniors + r.teens + r.children;
+                                return `
+                                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                        <div class="flex items-center justify-between mb-2">
+                                            <span class="route-badge font-bold text-sm text-phBlue">Room ${idx + 1}</span>
+                                            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-phBlue/10 text-phBlue">${paxInRoom} pax</span>
+                                        </div>
+                                        <div class="space-y-2 text-xs">
+                                            ${counterBox('Adults', r.adults, `changeRoomGuest(${idx},'adults',-1)`, `changeRoomGuest(${idx},'adults',1)`, assigned.adults >= state.adults)}
+                                            ${counterBox('Seniors', r.seniors, `changeRoomGuest(${idx},'seniors',-1)`, `changeRoomGuest(${idx},'seniors',1)`, assigned.seniors >= state.seniors)}
+                                            ${counterBox('Teens', r.teens, `changeRoomGuest(${idx},'teens',-1)`, `changeRoomGuest(${idx},'teens',1)`, assigned.teens >= state.teens)}
+                                            ${counterBox('Children', r.children, `changeRoomGuest(${idx},'children',-1)`, `changeRoomGuest(${idx},'children',1)`, assigned.children >= state.children)}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 5) {
+                const options = [
+                    { code: '3D2N', label: '3 Days 2 Nights', note: tr.d3Note },
+                    { code: '4D3N', label: '4 Days 3 Nights', note: tr.d4Badge, recommended: true },
+                    { code: '5D4N', label: '5 Days 4 Nights', note: '' },
+                    { code: '6D5N+', label: '6 Days 5 Nights+', note: '' }
+                ];
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s5Title}</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                            ${options.map(o => {
+                                const sel = state.duration === o.code;
+                                return `
+                                    <button type="button" onclick="state.duration='${o.code}'; render();"
+                                        class="text-left p-4 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-phBlue/5' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-extrabold text-base text-slate-900">${o.label}</span>
+                                            ${o.recommended ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-phYellow text-slate-900 border border-phGold">${tr.d4Badge}</span>` : ''}
+                                        </div>
+                                        ${o.note && !o.recommended ? `<p class="text-xs text-slate-600 mt-1.5">${o.note}</p>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 6) {
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s6Title}</h2>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+                            ${BUDGETS.map(b => {
+                                const sel = state.budget === b;
+                                return `
+                                    <button type="button" onclick="state.budget='${b}'; render();"
+                                        class="p-3 rounded-xl border-2 font-bold text-xs sm:text-sm text-center transition ${sel ? 'border-phBlue bg-phBlue text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
+                                        ${b}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 7) {
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s7Title}</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[48vh] overflow-y-auto thin-scroll pr-1">
+                            ${DESTINATIONS.map(d => {
+                                const sel = state.destination === d;
+                                const safeVal = d.replace(/'/g, "\\'");
+                                return `
+                                    <button type="button" onclick="state.destination='${safeVal}'; render();"
+                                        class="text-left px-3.5 py-2.5 rounded-xl border-2 text-xs sm:text-sm font-semibold transition ${sel ? 'border-phBlue bg-phBlue text-white' : 'border-slate-200 bg-white text-slate-800 hover:border-phBlue/40'}">
+                                        ${d}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (state.step === 8) {
+                const items = [
+                    { id: 'particular', title: tr.hYes, note: tr.hYesNote },
+                    { id: 'standard', title: tr.hNo, note: tr.hNoNote },
+                    { id: 'any', title: tr.hAny, note: tr.hAnyNote }
+                ];
+                return `
+                    <div>
+                        <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s8Title}</h2>
+                        <div class="mt-2 px-3.5 py-2 rounded-xl bg-phBlue/10 text-phBlue text-xs font-bold">
+                            ${tr.s8Std}
+                        </div>
+                        <div class="space-y-2.5 mt-4">
+                            ${items.map(it => {
+                                const sel = state.hotelPref === it.id;
+                                return `
+                                    <button type="button" onclick="state.hotelPref='${it.id}'; render();"
+                                        class="w-full text-left p-3.5 rounded-2xl border-2 transition ${sel ? 'border-phBlue bg-phBlue/5' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
+                                        <div class="font-extrabold text-sm text-slate-900">${it.title}</div>
+                                        <div class="text-xs text-slate-600 mt-0.5">${it.note}</div>
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Step 9: Price Match, Terms & Screenshot Summary
+            return `
+                <div>
+                    <h2 class="signboard-text text-lg sm:text-xl text-phBlue">${tr.s9Title}</h2>
+
+                    <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs text-slate-800 space-y-1.5">
+                        <p><strong>Price Match:</strong> ${tr.priceMatch}</p>
+                        <p class="text-phRed font-semibold">${tr.weatherNote}</p>
+                        <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                            <input type="checkbox" ${state.agreedTerms ? 'checked' : ''} onchange="state.agreedTerms = this.checked; render();" class="w-4 h-4 accent-phBlue">
+                            <span class="font-extrabold text-phBlue">${tr.agreeBtn}</span>
+                        </label>
+                    </div>
+
+                    <div class="mt-3 p-3.5 rounded-2xl bg-slate-900 text-white text-xs font-mono whitespace-pre-line max-h-44 overflow-y-auto thin-scroll">${buildSummaryText()}</div>
+
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-phBlue">${tr.screenshotTip}</span>
+                        <div class="flex items-center gap-2">
+                            <span id="copyStatus" class="text-xs font-bold text-emerald-700"></span>
+                            <button type="button" onclick="copySummary()" class="px-3.5 py-2 rounded-xl bg-phRed text-white font-bold text-xs hover:bg-phRedDark">
+                                ${tr.copyBtn}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function render() {
+            renderStepStrip();
+            const tr = t();
+            const steps = getActiveSteps();
+            const isFirst = steps.indexOf(state.step) === 0;
+            const isLast = steps.indexOf(state.step) === steps.length - 1;
+            const nextAllowed = canGoNext();
+
+            document.getElementById('stepCard').innerHTML = `
+                ${renderStepBody()}
+                <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <button type="button" ${isFirst ? 'disabled' : ''} onclick="prevStep()"
+                            class="px-4 py-2 rounded-xl text-xs font-bold border ${isFirst ? 'border-slate-200 text-slate-300 cursor-not-allowed' : 'border-slate-300 bg-white text-slate-800 hover:bg-slate-100'}">
+                            ${tr.back}
+                        </button>
+                        <button type="button" onclick="resetAll()"
+                            class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200">
+                            ${tr.reset}
+                        </button>
+                    </div>
+
+                    ${!isLast ? `
+                        <button type="button" ${nextAllowed ? '' : 'disabled'} onclick="nextStep()"
+                            class="px-5 py-2 rounded-xl text-xs font-extrabold ${nextAllowed ? 'bg-phBlue text-white hover:bg-phBlueDark shadow-sm' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                            ${tr.next}
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        render();
+    </script>
+</body>
+</html>

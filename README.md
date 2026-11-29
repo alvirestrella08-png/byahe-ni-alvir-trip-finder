@@ -1,1 +1,0 @@
-# byahe-ni-alvir-trip-finder
