@@ -30,7 +30,7 @@
     </script>
     <style>
         body {
-            background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 48%, #FEF9C3 100%);
+            background: linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 50%, #FEF9C3 100%);
             color: #0F172A;
         }
         .route-badge {
@@ -57,12 +57,19 @@
             transform-origin: left center;
             animation: flagWave 2.6s ease-in-out infinite;
         }
+        @keyframes slideFade {
+            from { opacity: 0.45; transform: scale(1.015); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .slide-enter {
+            animation: slideFade 0.35s ease-out forwards;
+        }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
 
     <!-- Top Pinas Flagship Bar -->
-    <header class="bg-white/95 backdrop-blur border-b-2 border-phBlue px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-xs">
+    <header class="bg-white/95 backdrop-blur border-b-2 border-phBlue px-4 sm:px-6 py-3 sticky top-0 z-30">
         <div class="absolute top-0 left-0 right-0 h-1 flex">
             <div class="w-1/2 bg-phBlue"></div>
             <div class="w-1/2 bg-phRed"></div>
@@ -86,11 +93,9 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
-                    <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
-                    <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
-                </div>
+            <div class="flex items-center rounded-xl border border-slate-300 bg-slate-100 p-0.5 text-xs font-bold">
+                <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
+                <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
             </div>
         </div>
     </header>
@@ -107,15 +112,15 @@
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-3 pb-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
 
-            <!-- Left Column: Local & International Slideshow Showcase -->
-            <section class="lg:col-span-5 bg-white rounded-3xl border-2 border-phBlue/20 shadow-md overflow-hidden flex flex-col justify-between">
+            <!-- Left Column: Live Destination Showcase & Slideshow -->
+            <section class="lg:col-span-5 bg-white rounded-3xl border-2 border-phBlue/25 shadow-md overflow-hidden flex flex-col justify-between">
                 <div>
-                    <div class="p-3.5 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/80">
+                    <div class="p-3.5 border-b border-slate-100 flex items-center justify-between gap-2 bg-slate-50/90">
                         <div class="flex items-center gap-1.5">
                             <button type="button" id="tabLocal" onclick="setShowcaseTab('local')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-phBlue text-white transition">
                                 Local (Pinas)
                             </button>
-                            <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phBlue transition">
+                            <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition">
                                 International
                             </button>
                         </div>
@@ -129,10 +134,10 @@
                 </div>
 
                 <div class="px-4 pb-4">
-                    <div class="p-3 rounded-2xl bg-phBlue/5 border border-phBlue/15 flex items-center justify-between gap-2">
+                    <div class="p-3 rounded-2xl bg-phBlue/5 border border-phBlue/20 flex items-center justify-between gap-2">
                         <div>
                             <div class="text-[10px] font-extrabold uppercase tracking-wider text-phRed">Live Trip Snapshot</div>
-                            <div id="liveTripPill" class="text-xs font-bold text-slate-800 mt-0.5">2 Pax · 4D3N · ₱5,000 - ₱7,000</div>
+                            <div id="liveTripPill" class="text-xs font-bold text-slate-800 mt-0.5">2 Pax · 1 Rm · 4D3N · ₱5,000 - ₱7,000</div>
                         </div>
                         <span class="px-2.5 py-1 rounded-full bg-phYellow text-slate-950 text-[11px] font-extrabold shrink-0">
                             Byahe Ready
@@ -142,7 +147,7 @@
             </section>
 
             <!-- Right Column: Interactive Step Card -->
-            <section id="stepCard" class="lg:col-span-7 bg-white rounded-3xl border-2 border-phBlue/20 shadow-md p-5 sm:p-6 flex flex-col justify-between"></section>
+            <section id="stepCard" class="lg:col-span-7 bg-white rounded-3xl border-2 border-phBlue/25 shadow-md p-5 sm:p-6 flex flex-col justify-between"></section>
         </div>
     </main>
 
@@ -158,7 +163,7 @@
             </div>
 
             <div class="p-4 sm:p-5 flex-1 overflow-y-auto thin-scroll space-y-3">
-                <div class="p-2.5 rounded-2xl bg-phYellow text-slate-950 text-center text-xs font-extrabold border border-amber-400">
+                <div class="p-2.5 rounded-2xl bg-phYellow text-slate-950 text-center text-xs font-extrabold border border-amber-300">
                     Screenshot this page and send to Alvir.
                 </div>
 
@@ -202,19 +207,19 @@
         let slideTimer = null;
 
         const LOCAL_SLIDES = [
-            { name: 'Coron', tag: 'Kayangan Lake & Twin Lagoon', sky: '#0284C7', water: '#0EA5E9', accent: '#10B981', scene: 'coron' },
-            { name: 'El Nido', tag: 'Big Lagoon & Limestone Cliffs', sky: '#0369A1', water: '#06B6D4', accent: '#059669', scene: 'elnido' },
-            { name: 'Cebu', tag: 'Kawasan Falls & Whaleshark / Sardines', sky: '#0038A8', water: '#38BDF8', accent: '#16A34A', scene: 'cebu' },
-            { name: 'Camiguin', tag: 'White Island & Sunken Cemetery', sky: '#1D4ED8', water: '#22D3EE', accent: '#15803D', scene: 'camiguin' },
+            { name: 'Coron', tag: 'Kayangan Lake & Twin Lagoon', sky: '#0284C7', water: '#0EA5E9', accent: '#047857', scene: 'coron' },
+            { name: 'El Nido', tag: 'Big Lagoon & Limestone Cliffs', sky: '#0369A1', water: '#06B6D4', accent: '#0F766E', scene: 'elnido' },
+            { name: 'Cebu', tag: 'Kawasan Falls & Whaleshark / Sardines', sky: '#0038A8', water: '#38BDF8', accent: '#15803D', scene: 'cebu' },
+            { name: 'Camiguin', tag: 'White Island & Sunken Cemetery', sky: '#1D4ED8', water: '#22D3EE', accent: '#166534', scene: 'camiguin' },
             { name: 'Boracay', tag: 'White Beach & Sunset Sailing', sky: '#0284C7', water: '#67E8F9', accent: '#FCD116', scene: 'boracay' },
-            { name: 'Siargao', tag: 'Cloud 9 & Tri-Island Hopping', sky: '#0369A1', water: '#2DD4BF', accent: '#16A34A', scene: 'siargao' },
-            { name: 'Bohol', tag: 'Chocolate Hills & Panglao Coast', sky: '#0038A8', water: '#38BDF8', accent: '#65A30D', scene: 'bohol' },
-            { name: 'Batanes', tag: 'Rolling Hills & Rakuh a Payaman', sky: '#1E40AF', water: '#0EA5E9', accent: '#22C55E', scene: 'batanes' }
+            { name: 'Siargao', tag: 'Cloud 9 & Tri-Island Hopping', sky: '#0369A1', water: '#2DD4BF', accent: '#15803D', scene: 'siargao' },
+            { name: 'Bohol', tag: 'Chocolate Hills & Panglao Coast', sky: '#0038A8', water: '#38BDF8', accent: '#4D7C0F', scene: 'bohol' },
+            { name: 'Batanes', tag: 'Rolling Hills & Rakuh a Payaman', sky: '#1E40AF', water: '#0EA5E9', accent: '#16A34A', scene: 'batanes' }
         ];
 
         const INTL_SLIDES = [
             { name: 'Da Nang', tag: 'My Khe Beach, Marble Mtns & Golden Bridge', sky: '#0284C7', water: '#38BDF8', accent: '#CE1126', scene: 'danang' },
-            { name: 'Hanoi & Sapa', tag: 'Old Quarter & Fansipan Terraces', sky: '#0369A1', water: '#60A5FA', accent: '#16A34A', scene: 'sapa' },
+            { name: 'Hanoi & Sapa', tag: 'Old Quarter & Fansipan Terraces', sky: '#0369A1', water: '#60A5FA', accent: '#15803D', scene: 'sapa' },
             { name: 'Thailand', tag: 'Bangkok Temples & Phuket Coast', sky: '#1D4ED8', water: '#22D3EE', accent: '#FCD116', scene: 'thailand' },
             { name: 'Singapore', tag: 'Merlion Park & Marina Bay', sky: '#0038A8', water: '#0EA5E9', accent: '#CE1126', scene: 'merlion' },
             { name: 'Hong Kong', tag: 'Hong Kong Disneyland & Victoria Harbour', sky: '#1E40AF', water: '#38BDF8', accent: '#FCD116', scene: 'hkdisney' },
@@ -406,15 +411,26 @@
             if (slide.scene === 'merlion') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
-                        <rect width="400" height="145" fill="#0284C7"/>
-                        <rect y="145" width="400" height="65" fill="#0369A1"/>
-                        <path d="M235,145 L252,65 L270,145 Z" fill="#E2E8F0" opacity="0.9"/>
-                        <!-- Merlion -->
-                        <path d="M120,145 Q138,108 164,122 Q178,132 166,148 L120,148 Z" fill="#FFFFFF"/>
-                        <circle cx="164" cy="112" r="15" fill="#FFFFFF"/>
-                        <polygon points="178,110 192,113 178,117" fill="#CE1126"/>
-                        <path d="M174,116 Q198,122 212,134" stroke="#E0F2FE" stroke-width="5" fill="none" stroke-linecap="round"/>
-                        <circle cx="168" cy="109" r="2.5" fill="#0F172A"/>
+                        <defs>
+                            <linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0038A8"/>
+                                <stop offset="100%" stop-color="#0284C7"/>
+                            </linearGradient>
+                            <linearGradient id="sgSea" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0EA5E9"/>
+                                <stop offset="100%" stop-color="#0369A1"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="145" fill="url(#sgSky)"/>
+                        <circle cx="320" cy="42" r="20" fill="#FCD116" opacity="0.92"/>
+                        <rect y="145" width="400" height="65" fill="url(#sgSea)"/>
+                        <polygon points="235,145 252,58 270,145" fill="#F8FAFC"/>
+                        <polygon points="252,58 270,145 258,145" fill="#CBD5E1"/>
+                        <path d="M108,146 Q134,104 166,120 Q182,130 168,148 L108,148 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                        <circle cx="165" cy="108" r="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+                        <polygon points="180,106 196,110 180,115" fill="#CE1126"/>
+                        <path d="M176,114 Q204,120 220,136" stroke="#FFFFFF" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        <circle cx="170" cy="105" r="2.6" fill="#0F172A"/>
                     </svg>
                 `;
             }
@@ -422,15 +438,20 @@
             if (slide.scene === 'hkdisney') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-blue-100">
-                        <rect width="400" height="150" fill="#1D4ED8"/>
-                        <rect y="150" width="400" height="60" fill="#0284C7"/>
-                        <!-- Castle Silhouette -->
-                        <rect x="145" y="95" width="110" height="55" fill="#FFFFFF"/>
-                        <polygon points="155,95 168,52 181,95" fill="#FCD116"/>
-                        <polygon points="185,95 200,36 215,95" fill="#CE1126"/>
-                        <polygon points="219,95 232,54 245,95" fill="#FCD116"/>
-                        <circle cx="80" cy="48" r="14" fill="#FCD116"/>
-                        <circle cx="325" cy="62" r="9" fill="#FFFFFF" opacity="0.85"/>
+                        <defs>
+                            <linearGradient id="hkSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0038A8"/>
+                                <stop offset="100%" stop-color="#2563EB"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="152" fill="url(#hkSky)"/>
+                        <rect y="152" width="400" height="58" fill="#0284C7"/>
+                        <circle cx="72" cy="44" r="16" fill="#FCD116"/>
+                        <rect x="142" y="96" width="116" height="56" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.5"/>
+                        <polygon points="154,96 168,48 182,96" fill="#FCD116" stroke="#1E293B" stroke-width="1.2"/>
+                        <polygon points="184,96 200,32 216,96" fill="#CE1126" stroke="#1E293B" stroke-width="1.2"/>
+                        <polygon points="218,96 232,50 246,96" fill="#FCD116" stroke="#1E293B" stroke-width="1.2"/>
+                        <path d="M192,152 L192,124 Q200,114 208,124 L208,152 Z" fill="#0038A8"/>
                     </svg>
                 `;
             }
@@ -438,43 +459,70 @@
             if (slide.scene === 'macau') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
-                        <rect width="400" height="155" fill="#0369A1"/>
-                        <rect y="155" width="400" height="55" fill="#CBD5E1"/>
-                        <!-- Ruins of St. Paul's Facade -->
-                        <rect x="145" y="65" width="110" height="90" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
-                        <polygon points="145,65 200,32 255,65" fill="#F1F5F9" stroke="#64748B" stroke-width="2"/>
-                        <rect x="160" y="82" width="14" height="32" fill="#0F172A" opacity="0.25"/>
-                        <rect x="193" y="82" width="14" height="32" fill="#0F172A" opacity="0.25"/>
-                        <rect x="226" y="82" width="14" height="32" fill="#0F172A" opacity="0.25"/>
-                        <rect x="135" y="152" width="130" height="8" fill="#94A3B8"/>
+                        <defs>
+                            <linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0038A8"/>
+                                <stop offset="100%" stop-color="#38BDF8"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="156" fill="url(#mcSky)"/>
+                        <rect y="156" width="400" height="54" fill="#E2E8F0"/>
+                        <rect x="145" y="64" width="110" height="92" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
+                        <polygon points="145,64 200,28 255,64" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>
+                        <line x1="200" y1="14" x2="200" y2="28" stroke="#FCD116" stroke-width="3"/>
+                        <line x1="194" y1="20" x2="206" y2="20" stroke="#FCD116" stroke-width="3"/>
+                        <rect x="158" y="80" width="14" height="34" fill="#0F172A" opacity="0.22"/>
+                        <rect x="193" y="80" width="14" height="34" fill="#0F172A" opacity="0.22"/>
+                        <rect x="228" y="80" width="14" height="34" fill="#0F172A" opacity="0.22"/>
+                        <rect x="132" y="152" width="136" height="6" fill="#94A3B8"/>
                     </svg>
                 `;
             }
 
             if (slide.scene === 'baliswing') {
                 return `
-                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-emerald-100">
-                        <rect width="400" height="145" fill="#0EA5E9"/>
-                        <path d="M0,130 Q120,105 230,145 L400,145 L400,210 L0,210 Z" fill="#15803D"/>
-                        <!-- Swing Ropes -->
-                        <line x1="150" y1="0" x2="195" y2="128" stroke="#FFFFFF" stroke-width="2.5"/>
-                        <line x1="230" y1="0" x2="215" y2="128" stroke="#FFFFFF" stroke-width="2.5"/>
-                        <!-- Woman in Flowing Dress on Swing -->
-                        <circle cx="204" cy="104" r="7" fill="#FDE68A"/>
-                        <path d="M196,101 Q204,94 212,102" fill="#0F172A"/>
-                        <path d="M202,111 L198,126 L238,144 L208,128 Z" fill="#CE1126"/>
-                        <path d="M202,113 L192,124" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+                    <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
+                        <defs>
+                            <linearGradient id="baliSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#0284C7"/>
+                                <stop offset="100%" stop-color="#7DD3FC"/>
+                            </linearGradient>
+                            <linearGradient id="baliCliff" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#16A34A"/>
+                                <stop offset="100%" stop-color="#14532D"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="400" height="148" fill="url(#baliSky)"/>
+                        <circle cx="332" cy="40" r="18" fill="#FCD116"/>
+                        <path d="M0,132 Q125,102 238,148 L400,148 L400,210 L0,210 Z" fill="url(#baliCliff)"/>
+                        <line x1="152" y1="0" x2="196" y2="126" stroke="#FFFFFF" stroke-width="2.5"/>
+                        <line x1="232" y1="0" x2="216" y2="126" stroke="#FFFFFF" stroke-width="2.5"/>
+                        <circle cx="205" cy="102" r="7.5" fill="#FDE68A" stroke="#0F172A" stroke-width="1.5"/>
+                        <path d="M196,99 Q205,90 214,100" fill="#0F172A"/>
+                        <path d="M203,110 L198,125 L246,146 L209,128 Z" fill="#CE1126" stroke="#0F172A" stroke-width="1.2"/>
+                        <path d="M203,112 L191,123" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
                     </svg>
                 `;
             }
 
             return `
                 <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl">
-                    <rect width="400" height="135" fill="${slide.sky}"/>
-                    <circle cx="320" cy="46" r="22" fill="#FCD116"/>
-                    <path d="M0,135 Q75,78 150,135 T300,135 T400,115 L400,145 L0,145 Z" fill="${slide.accent}"/>
-                    <rect y="135" width="400" height="75" fill="${slide.water}"/>
-                    <path d="M40,165 Q90,158 140,165 T240,165 T350,165" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.65"/>
+                    <defs>
+                        <linearGradient id="scSky_${slide.scene}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="${slide.sky}"/>
+                            <stop offset="100%" stop-color="#BAE6FD"/>
+                        </linearGradient>
+                        <linearGradient id="scSea_${slide.scene}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="${slide.water}"/>
+                            <stop offset="100%" stop-color="#0369A1"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="136" fill="url(#scSky_${slide.scene})"/>
+                    <circle cx="324" cy="42" r="20" fill="#FCD116"/>
+                    <path d="M0,136 Q68,72 142,136 T292,136 T400,112 L400,145 L0,145 Z" fill="${slide.accent}"/>
+                    <rect y="136" width="400" height="74" fill="url(#scSea_${slide.scene})"/>
+                    <path d="M36,164 Q86,156 136,164 T236,164 T348,164" stroke="#FFFFFF" stroke-width="2.5" fill="none" opacity="0.7"/>
+                    <path d="M72,184 Q122,178 172,184 T272,184" stroke="#E0F2FE" stroke-width="2" fill="none" opacity="0.6"/>
                 </svg>
             `;
         }
@@ -485,7 +533,7 @@
             const stage = document.getElementById('slideshowStage');
 
             stage.innerHTML = `
-                <div class="relative rounded-2xl overflow-hidden border border-slate-200">
+                <div class="slide-enter rounded-2xl overflow-hidden border border-slate-200">
                     ${renderSceneArtwork(slide)}
                     <div class="p-3 bg-white flex items-center justify-between gap-2">
                         <div>
