@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -47,68 +47,48 @@
                 0 1px 2px rgba(15, 23, 42, 0.04),
                 0 16px 36px -14px rgba(15, 23, 42, 0.10);
         }
-        .thin-scroll::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        .thin-scroll::-webkit-scrollbar-track {
-            background: #F1F5F9;
-        }
-        .thin-scroll::-webkit-scrollbar-thumb {
-            background: #CBD5E1;
-            border-radius: 9999px;
-        }
+        .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .thin-scroll::-webkit-scrollbar-track { background: #F1F5F9; }
+        .thin-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+
         @keyframes flagWave {
             0%, 100% { transform: skewY(0deg) scaleX(1); }
             50% { transform: skewY(-2.5deg) scaleX(0.97); }
         }
-        .animate-flag {
-            transform-origin: left center;
-            animation: flagWave 2.6s ease-in-out infinite;
-        }
+        .animate-flag { transform-origin: left center; animation: flagWave 2.6s ease-in-out infinite; }
+
         @keyframes slideFade {
             from { opacity: 0.4; transform: scale(1.015); }
             to { opacity: 1; transform: scale(1); }
         }
-        .slide-enter {
-            animation: slideFade 0.35s ease-out forwards;
-        }
+        .slide-enter { animation: slideFade 0.35s ease-out forwards; }
+
         @keyframes jeepBounce {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-2.5px) rotate(-0.7deg); }
         }
-        .jeep-bob {
-            animation: jeepBounce 0.95s ease-in-out infinite;
-        }
+        .jeep-bob { animation: jeepBounce 0.95s ease-in-out infinite; }
+
         @keyframes sparklePulse {
             0%, 100% { opacity: 0.15; transform: scale(0.5) rotate(0deg); }
             50% { opacity: 1; transform: scale(1.25) rotate(45deg); }
         }
-        .eye-sparkle {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: sparklePulse 0.7s ease-in-out infinite;
-        }
+        .eye-sparkle { transform-box: fill-box; transform-origin: center; animation: sparklePulse 0.7s ease-in-out infinite; }
+
         @keyframes heartBeat {
             0%, 100% { transform: scale(1); }
             18% { transform: scale(1.26); }
             36% { transform: scale(0.96); }
             54% { transform: scale(1.20); }
         }
-        .heart-beat {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: heartBeat 1.2s ease-in-out infinite;
-        }
+        .heart-beat { transform-box: fill-box; transform-origin: center; animation: heartBeat 1.2s ease-in-out infinite; }
+
         @keyframes blushGlow {
             0%, 100% { opacity: 0.5; transform: scale(0.95); }
             50% { opacity: 0.95; transform: scale(1.1); }
         }
-        .blush-cheek {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: blushGlow 1.6s ease-in-out infinite;
-        }
+        .blush-cheek { transform-box: fill-box; transform-origin: center; animation: blushGlow 1.6s ease-in-out infinite; }
+
         @keyframes batokHandWrite {
             0% { transform: translate(0px, 0px) rotate(-8deg); }
             20% { transform: translate(18px, 6px) rotate(-15deg); }
@@ -117,86 +97,132 @@
             80% { transform: translate(8px, 28px) rotate(-8deg); }
             100% { transform: translate(0px, 0px) rotate(-8deg); }
         }
-        .batok-hand-anim {
-            transform-box: fill-box;
-            transform-origin: 75% 80%;
-            animation: batokHandWrite 2.4s ease-in-out infinite;
-        }
+        .batok-hand-anim { transform-box: fill-box; transform-origin: 75% 80%; animation: batokHandWrite 2.4s ease-in-out infinite; }
+
         @keyframes whangOdTap {
             0%, 100% { transform: rotate(0deg) translateY(0px); }
             45% { transform: rotate(-18deg) translateY(-6px); }
             65% { transform: rotate(12deg) translateY(5px); }
         }
-        .whangod-stick {
-            transform-box: fill-box;
-            transform-origin: 85% 80%;
-            animation: whangOdTap 0.9s ease-in-out infinite;
-        }
+        .whangod-stick { transform-box: fill-box; transform-origin: 85% 80%; animation: whangOdTap 0.9s ease-in-out infinite; }
+
         @keyframes receiptUnfold {
             0% { opacity: 0; transform: translateY(-20px) scaleY(0.18); transform-origin: top center; }
             70% { opacity: 1; transform: translateY(3px) scaleY(1.01); transform-origin: top center; }
             100% { opacity: 1; transform: translateY(0px) scaleY(1); transform-origin: top center; }
         }
-        .receipt-unfold {
-            animation: receiptUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .receipt-unfold { animation: receiptUnfold 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
         @keyframes modalPop {
             from { opacity: 0; transform: scale(0.95) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
-        .modal-pop {
-            animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .modal-pop { animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
         @keyframes confettiDrift {
             0% { opacity: 0; transform: translateY(-10px) rotate(0deg); }
             25% { opacity: 1; }
             100% { opacity: 0; transform: translateY(42px) rotate(140deg); }
         }
-        .confetti-piece {
-            animation: confettiDrift 2s ease-out infinite;
-        }
+        .confetti-piece { animation: confettiDrift 2s ease-out infinite; }
 
-        /* Extra-Large Wildlife Stage + "Sir, Yes, Sir!" Signature Moves */
+        /* Pure Extra-Large Wildlife Stage (3.6s: Salute -> Brazilian Samba -> Watch Me Whip & Nae Nae, Zero Text) */
         @keyframes xlStagePop {
             0% { opacity: 0; transform: translateY(24vh) scale(0.5); }
-            18% { opacity: 1; transform: translateY(0vh) scale(1); }
-            78% { opacity: 1; transform: translateY(0vh) scale(1.03); }
+            12% { opacity: 1; transform: translateY(0vh) scale(1); }
+            88% { opacity: 1; transform: translateY(0vh) scale(1.03); }
             100% { opacity: 0; transform: translateY(-16vh) scale(0.8); }
         }
-        .xl-animal-stage {
-            animation: xlStagePop 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .xl-animal-stage { animation: xlStagePop 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes saluteAndDanceRight {
+            0%, 8% { transform: rotate(18deg) translateY(8px); }
+            16% { transform: rotate(-44deg) translateY(-8px); }
+            22% { transform: rotate(-36deg) translateY(-5px); }
+            28% { transform: rotate(-42deg) translateY(-7px); }
+            34% { transform: rotate(0deg) translateY(0); }
+            40% { transform: rotate(-26deg) translateY(-10px); }
+            46% { transform: rotate(18deg) translateY(4px); }
+            52% { transform: rotate(-28deg) translateY(-12px); }
+            58% { transform: rotate(18deg) translateY(4px); }
+            64% { transform: rotate(-24deg) translateY(-8px); }
+            72% { transform: rotate(34deg) translateX(14px) translateY(6px); }
+            80% { transform: rotate(-56deg) translateY(-18px); }
+            87% { transform: rotate(-32deg) translateY(-22px); }
+            94% { transform: rotate(-58deg) translateY(-18px); }
+            100% { transform: rotate(-38deg) translateY(-16px); }
         }
-        @keyframes sirYesSirSalute {
-            0%, 14% { transform: rotate(18deg) translateY(10px); }
-            28% { transform: rotate(-42deg) translateY(-8px); }
-            36% { transform: rotate(-34deg) translateY(-4px); }
-            46%, 76% { transform: rotate(-38deg) translateY(-6px); }
-            100% { transform: rotate(10deg) translateY(6px); }
-        }
-        .sir-salute-arm {
+        .salute-and-dance-right {
             transform-box: fill-box;
             transform-origin: 18% 82%;
-            animation: sirYesSirSalute 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: saluteAndDanceRight 3.6s ease-in-out forwards;
         }
-        @keyframes badgePop {
-            0%, 20% { opacity: 0; transform: scale(0.6) translateY(10px); }
-            32%, 82% { opacity: 1; transform: scale(1) translateY(0); }
-            100% { opacity: 0; transform: scale(0.8) translateY(-10px); }
+
+        @keyframes danceLeftLimb {
+            0%, 34% { transform: rotate(0deg); }
+            40% { transform: rotate(24deg) translateY(-8px); }
+            46% { transform: rotate(-16deg) translateY(4px); }
+            52% { transform: rotate(26deg) translateY(-10px); }
+            58% { transform: rotate(-16deg) translateY(4px); }
+            64% { transform: rotate(22deg) translateY(-6px); }
+            72% { transform: rotate(-22deg) translateX(-10px); }
+            80% { transform: rotate(48deg) translateY(-14px); }
+            87% { transform: rotate(26deg) translateY(-18px); }
+            94% { transform: rotate(50deg) translateY(-14px); }
+            100% { transform: rotate(32deg) translateY(-12px); }
         }
-        .sir-badge-pop {
-            animation: badgePop 2.8s ease-out forwards;
+        .dance-left-limb {
+            transform-box: fill-box;
+            transform-origin: 82% 82%;
+            animation: danceLeftLimb 3.6s ease-in-out forwards;
         }
+
+        @keyframes bodyDanceGroove {
+            0%, 33% { transform: translateX(0) rotate(0deg) scaleY(1); }
+            38% { transform: translateX(-14px) rotate(-6deg) scaleY(0.95); }
+            43% { transform: translateX(14px) rotate(6deg) scaleY(1.04); }
+            48% { transform: translateX(-16px) rotate(-7deg) scaleY(0.94); }
+            53% { transform: translateX(16px) rotate(7deg) scaleY(1.04); }
+            58% { transform: translateX(-14px) rotate(-6deg) scaleY(0.95); }
+            63% { transform: translateX(14px) rotate(6deg) scaleY(1.03); }
+            71% { transform: translateX(18px) rotate(10deg) scaleY(0.93); }
+            79% { transform: translateX(-12px) rotate(-9deg) scaleY(1.05); }
+            87% { transform: translateX(10px) rotate(7deg) scaleY(0.97); }
+            94% { transform: translateX(-12px) rotate(-9deg) scaleY(1.05); }
+            100% { transform: translateX(0) rotate(0deg) scaleY(1); }
+        }
+        .body-dance-groove {
+            transform-box: fill-box;
+            transform-origin: center bottom;
+            animation: bodyDanceGroove 3.6s ease-in-out forwards;
+        }
+
+        @keyframes thresherTailWhip {
+            0%, 33% { transform: rotate(0deg); }
+            42% { transform: rotate(-18deg); }
+            50% { transform: rotate(18deg); }
+            58% { transform: rotate(-18deg); }
+            71% { transform: rotate(34deg); }
+            82% { transform: rotate(-24deg); }
+            92% { transform: rotate(22deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .thresher-tail-anim { transform-box: fill-box; transform-origin: left center; animation: thresherTailWhip 3.6s ease-in-out forwards; }
+
+        @keyframes tongueFlick {
+            0%, 35%, 68%, 100% { transform: scaleX(0.3); opacity: 0.4; }
+            45%, 55%, 78%, 88% { transform: scaleX(1.25); opacity: 1; }
+        }
+        .bayawak-tongue { transform-box: fill-box; transform-origin: left center; animation: tongueFlick 1.2s ease-in-out infinite; }
+
         @keyframes bubbleRingExpand {
             0%, 32% { opacity: 0; transform: scale(0.2) translateY(0); }
             45% { opacity: 0.95; transform: scale(0.85) translateY(-16px); }
             85% { opacity: 0.8; transform: scale(1.55) translateY(-54px); }
             100% { opacity: 0; transform: scale(1.85) translateY(-72px); }
         }
-        .bubble-ring-anim {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: bubbleRingExpand 2.8s ease-out forwards;
-        }
+        .bubble-ring-anim { transform-box: fill-box; transform-origin: center; animation: bubbleRingExpand 3.6s ease-out forwards; }
+
         @keyframes snortSmokeLeft {
             0%, 28% { opacity: 0; transform: translate(0, 0) scale(0.3); }
             42% { opacity: 0.95; transform: translate(-26px, 14px) scale(1); }
@@ -209,89 +235,38 @@
             72% { opacity: 0.7; transform: translate(54px, 28px) scale(1.5); }
             100% { opacity: 0; transform: translate(74px, 38px) scale(1.9); }
         }
-        .snort-left {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: snortSmokeLeft 2.8s ease-out forwards;
-        }
-        .snort-right {
-            transform-box: fill-box;
-            transform-origin: center;
-            animation: snortSmokeRight 2.8s ease-out forwards;
-        }
+        .snort-left { transform-box: fill-box; transform-origin: center; animation: snortSmokeLeft 3.6s ease-out forwards; }
+        .snort-right { transform-box: fill-box; transform-origin: center; animation: snortSmokeRight 3.6s ease-out forwards; }
+
         @keyframes eagleWingFlap {
             0%, 100% { transform: rotate(0deg) scaleY(1); }
             25% { transform: rotate(-28deg) scaleY(1.12); }
             50% { transform: rotate(22deg) scaleY(0.88); }
             75% { transform: rotate(-24deg) scaleY(1.08); }
         }
-        .eagle-wing-left {
-            transform-box: fill-box;
-            transform-origin: right center;
-            animation: eagleWingFlap 0.45s ease-in-out infinite;
-        }
-        .eagle-wing-right {
-            transform-box: fill-box;
-            transform-origin: left center;
-            animation: eagleWingFlap 0.45s ease-in-out infinite;
-        }
-        @keyframes tamarawStomp {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            30% { transform: translateY(-10px) rotate(-3deg); }
-            50% { transform: translateY(4px) rotate(2deg); }
-            70% { transform: translateY(-6px) rotate(-2deg); }
-        }
-        .tamaraw-stomp-anim {
-            animation: tamarawStomp 0.85s ease-in-out infinite;
-        }
-        @keyframes flipperPaddle {
-            0%, 100% { transform: rotate(0deg); }
-            25% { transform: rotate(-28deg); }
-            50% { transform: rotate(18deg); }
-            75% { transform: rotate(-32deg); }
-        }
-        .flipper-fast {
-            transform-box: fill-box;
-            transform-origin: left center;
-            animation: flipperPaddle 0.38s ease-in-out infinite;
-        }
-        @keyframes carabaoHeadSalute {
-            0%, 100% { transform: rotate(0deg) translateY(0); }
-            35% { transform: rotate(-8deg) translateY(-5px); }
-            60% { transform: rotate(5deg) translateY(3px); }
-        }
-        .move-carabao-head {
-            transform-box: fill-box;
-            transform-origin: center bottom;
-            animation: carabaoHeadSalute 1.2s ease-in-out infinite;
-        }
+        .eagle-wing-left { transform-box: fill-box; transform-origin: right center; animation: eagleWingFlap 0.45s ease-in-out infinite; }
+
         @keyframes tarsierLeapCling {
             0% { transform: translate(-180px, 140px) rotate(-18deg); }
-            32% { transform: translate(0px, -18px) rotate(4deg); }
-            45%, 80% { transform: translate(0px, 0px) rotate(0deg); }
+            24% { transform: translate(0px, -18px) rotate(4deg); }
+            36%, 84% { transform: translate(0px, 0px) rotate(0deg); }
             100% { transform: translate(160px, -110px) rotate(14deg); }
         }
-        .move-tarsier-cling {
-            animation: tarsierLeapCling 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
+        .move-tarsier-cling { animation: tarsierLeapCling 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
         @keyframes jawOpenWide {
             0%, 25%, 85%, 100% { transform: rotate(0deg); }
             45%, 70% { transform: rotate(28deg); }
         }
-        .butanding-jaw {
-            transform-box: fill-box;
-            transform-origin: left top;
-            animation: jawOpenWide 2.8s ease-in-out forwards;
-        }
+        .butanding-jaw { transform-box: fill-box; transform-origin: left top; animation: jawOpenWide 3.6s ease-in-out forwards; }
+
         @keyframes fishSwallow {
             0% { opacity: 1; transform: translateX(90px) scale(1); }
             48% { opacity: 1; transform: translateX(12px) scale(0.95); }
             65% { opacity: 0; transform: translateX(-28px) scale(0.3); }
             100% { opacity: 0; transform: translateX(-28px) scale(0.3); }
         }
-        .prey-fish {
-            animation: fishSwallow 2.8s ease-in forwards;
-        }
+        .prey-fish { animation: fishSwallow 3.6s ease-in forwards; }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
@@ -344,7 +319,7 @@
                         </p>
                     </div>
                     <p class="text-[11px] font-medium text-slate-500">
-                        90 seconds ka nang nakatigil—tuloy na natin ang trip assessment mo!
+                        You've been idle for 90 seconds—let's continue your trip assessment!
                     </p>
                 </div>
             </div>
@@ -352,14 +327,14 @@
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
                 <button type="button" onclick="dismissWhangOd()"
                     class="px-5 py-2 rounded-xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs shadow-xs transition">
-                    Haha sige po Apo, tuloy na! →
+                    Haha yes Apo, let's continue! →
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Extra-Large Wildlife Animation Stage ("Sir, Yes, Sir!" Salutes) -->
-    <div id="wildlifeStage" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center overflow-hidden bg-slate-900/20 backdrop-blur-[1px]"></div>
+    <!-- Pure Extra-Large Wildlife Animation Stage (Salute -> Brazilian Samba -> Watch Me Nae Nae, Zero Text) -->
+    <div id="wildlifeStage" class="pointer-events-none fixed inset-0 z-40 hidden items-center justify-center overflow-hidden bg-slate-900/20 backdrop-blur-[1px]" aria-hidden="true"></div>
 
     <!-- Top Premium Light Header: Alvir's Trip Planner -->
     <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-xs">
@@ -382,7 +357,7 @@
                     <h1 class="signboard-title text-xl sm:text-2xl text-slate-900 leading-none">
                         Alvir's <span class="text-phBlue">Trip</span> <span class="text-phRed">Planner</span>
                     </h1>
-                    <p class="text-[11px] font-semibold text-slate-500 mt-1">Custom Philippine & International Travel Concierge</p>
+                    <p class="text-[11px] font-semibold text-slate-500 mt-1">Custom Philippine &amp; International Travel Concierge</p>
                 </div>
             </div>
 
@@ -408,8 +383,8 @@
                 </button>
 
                 <div class="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
-                    <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">Tagalog</button>
-                    <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">English</button>
+                    <button type="button" id="btnEN" onclick="setLang('en')" class="px-2.5 py-1 rounded-lg bg-phBlue text-white transition">English</button>
+                    <button type="button" id="btnTL" onclick="setLang('tl')" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition">Tagalog</button>
                 </div>
             </div>
         </div>
@@ -423,7 +398,6 @@
                 <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">9%</span>
             </div>
 
-            <!-- Road Track + Jeepney + Checkered Finish Line Banner -->
             <div class="relative h-14 flex items-center mb-2">
                 <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden pr-24">
                     <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 9%"></div>
@@ -555,7 +529,7 @@
                 <span class="text-2xl" aria-hidden="true">⚠️</span>
                 <div>
                     <div class="signboard-title text-base sm:text-lg text-slate-950 leading-none">3D2N Flight Timing Warning</div>
-                    <div class="text-[11px] font-bold text-slate-800 mt-0.5">Paalala bago magpatuloy</div>
+                    <div class="text-[11px] font-bold text-slate-800 mt-0.5">Important note before proceeding</div>
                 </div>
             </div>
             <div class="p-5 space-y-3">
@@ -566,11 +540,11 @@
             <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
                 <button type="button" onclick="decline3D2N()" id="d3NoBtn"
                     class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-800 font-bold text-xs hover:bg-slate-100 transition">
-                    No, ibalik sa options
+                    No, go back to options
                 </button>
                 <button type="button" onclick="confirm3D2N()" id="d3YesBtn"
                     class="px-4 py-2 rounded-xl bg-phBlue text-white font-extrabold text-xs hover:bg-phBlueDark shadow-xs transition">
-                    Yes, okay lang sa akin
+                    Yes, that is okay with me
                 </button>
             </div>
         </div>
@@ -582,7 +556,7 @@
             <div class="bg-phBlue text-white px-5 py-3.5 flex items-center justify-between">
                 <div>
                     <div class="text-[10px] font-bold uppercase tracking-widest text-phYellow">Alvir's Trip Planner</div>
-                    <div class="signboard-title text-lg leading-tight">Trip Summary & Appreciation</div>
+                    <div class="signboard-title text-lg leading-tight">Trip Summary &amp; Appreciation</div>
                 </div>
                 <span class="px-2.5 py-1 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase">Summary</span>
             </div>
@@ -603,7 +577,7 @@
                             </g>
                         </svg>
                         <div class="min-w-0">
-                            <div class="text-xs font-extrabold text-slate-900">Isinusulat ang iyong Summary...</div>
+                            <div class="text-xs font-extrabold text-slate-900">Writing your Trip Summary...</div>
                             <p id="batokStampLine" class="text-[11px] font-medium text-slate-600 mt-0.5 truncate"></p>
                         </div>
                     </div>
@@ -633,7 +607,7 @@
                         <div class="p-3 rounded-2xl bg-white/90 border border-blue-100 space-y-1.5 text-[11px] text-slate-700 font-semibold">
                             <div class="font-extrabold text-phBlue">What Happens Next:</div>
                             <div>1. Send this screenshot to Alvir.</div>
-                            <div>2. Receive your itemized flight, stay, meal & pocket budget breakdown.</div>
+                            <div>2. Receive your itemized flight, stay, meal &amp; pocket budget breakdown.</div>
                             <div>3. Lock in your dates with full real-time assistance!</div>
                         </div>
                     </div>
@@ -667,7 +641,7 @@
             introOpen: true,
             accessType: 'friend',
             referrerName: '',
-            lang: 'tl',
+            lang: 'en', // English as default language
             step: 1,
             totalPax: 2,
             adults: 2,
@@ -707,7 +681,6 @@
         // YouTube IFrame Background Music Player (Piliin Mo Ang Pilipinas Beat - 8zfwIjFB6fc)
         let ytPlayer = null;
         let ytReady = false;
-        let ytStarted = false;
 
         (function loadYouTubeIframeApi() {
             const tag = document.createElement('script');
@@ -740,14 +713,9 @@
                     onReady: function (event) {
                         ytReady = true;
                         event.target.setVolume(42);
-                        if (state.bgmEnabled) {
-                            event.target.playVideo();
-                        }
+                        if (state.bgmEnabled) event.target.playVideo();
                     },
                     onStateChange: function (event) {
-                        if (event.data === YT.PlayerState.PLAYING) {
-                            ytStarted = true;
-                        }
                         if (event.data === YT.PlayerState.ENDED && state.bgmEnabled) {
                             event.target.playVideo();
                         }
@@ -795,9 +763,9 @@
             }
         }
 
-        // 6 Philippine Wildlife Animals with "Sir, Yes, Sir!" Salutes & Signature Actions
-        const INITIAL_ANIMALS = ['turtle', 'carabao', 'eagle', 'tarsier', 'tamaraw', 'whaleshark'];
-        const ALL_ANIMALS = ['turtle', 'carabao', 'eagle', 'tarsier', 'tamaraw', 'whaleshark'];
+        // 9 Philippine Wildlife Animals (Includes Dugong, Thresher Shark & Bayawak + Salute -> Samba -> Watch Me Nae Nae, Zero Text)
+        const INITIAL_ANIMALS = ['dugong', 'thresher', 'bayawak', 'turtle', 'carabao', 'eagle', 'tarsier', 'tamaraw', 'whaleshark'];
+        const ALL_ANIMALS = ['dugong', 'thresher', 'bayawak', 'turtle', 'carabao', 'eagle', 'tarsier', 'tamaraw', 'whaleshark'];
         let nextClickCounter = 0;
         let lastRandomAnimal = null;
 
@@ -819,7 +787,7 @@
             { name: 'Thailand', tag: 'Bangkok Temples & Phuket Coast', sky: '#1D4ED8', water: '#22D3EE', accent: '#FCD116', scene: 'thailand' },
             { name: 'Singapore & KL', tag: 'Merlion Park, Marina Bay & Petronas Towers', sky: '#0038A8', water: '#0EA5E9', accent: '#CE1126', scene: 'merlion' },
             { name: 'Hong Kong', tag: 'Hong Kong Disneyland & Victoria Harbour', sky: '#1E40AF', water: '#38BDF8', accent: '#FCD116', scene: 'hkdisney' },
-            { name: 'Macau', tag: 'Ruins of St. Paul\'s & Cotai Strip', sky: '#0369A1', water: '#60A5FA', accent: '#CE1126', scene: 'macau' },
+            { name: 'Macau', tag: "Ruins of St. Paul's & Cotai Strip", sky: '#0369A1', water: '#60A5FA', accent: '#CE1126', scene: 'macau' },
             { name: 'Bali', tag: 'Jungle Swing & Flowing Dress', sky: '#0284C7', water: '#2DD4BF', accent: '#FCD116', scene: 'baliswing' }
         ];
 
@@ -857,7 +825,6 @@
             { name: 'Indonesia - Bali', flag: 'id' }
         ];
 
-        // Budget range per pax (every ₱1,000)
         const BUDGETS = [
             '₱5,000 - ₱6,000',
             '₱6,001 - ₱7,000',
@@ -938,11 +905,11 @@
                 d3Note: 'Recommended lang ito kung maganda ang flight timing—umaga alis at gabi uwi para sulit.',
                 d3WarnBody: '3D2N is recommended only when flight timing is ideal—morning departure and evening return flight to maximize your itinerary.',
                 d3PriceWarn: 'Paalala sa Presyo: Malaki ang chances na mahal at expect high prices kapag morning ang alis at gabi ang uwi, lalo na papuntang Boracay.',
-                d3WarnQ: 'Okay lang ba ito sa\'yo bago tayo magpatuloy?',
+                d3WarnQ: "Okay lang ba ito sa'yo bago tayo magpatuloy?",
                 d3Yes: 'Oo, okay lang sa akin',
                 d3No: 'Hindi, balik sa options',
                 d4Badge: 'Most Recommended Anywhere',
-                s6OccasionTitle: '6. May sine-celebrate ba kayo sa trip na \'to?',
+                s6OccasionTitle: "6. May sine-celebrate ba kayo sa trip na 'to?",
                 s6OccasionSub: 'Pumili ng okasyon para ma-customize natin ang vibe at itinerary.',
                 occBday: 'Birthday',
                 occAnniv: 'Anniversary',
@@ -1083,7 +1050,6 @@
             }
             overlay.classList.remove('hidden');
 
-            // PART 1 — WELCOME
             if (state.introStep === 1) {
                 box.className = 'modal-pop w-full max-w-xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
                 box.innerHTML = `
@@ -1121,7 +1087,7 @@
                             <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 flex items-start gap-3">
                                 ${checkIconSvg('bg-phRed', '#FFFFFF')}
                                 <div>
-                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Fast & Hassle-Free</div>
+                                    <div class="text-xs sm:text-sm font-extrabold text-slate-900">Fast &amp; Hassle-Free</div>
                                     <div class="text-[11px] text-slate-500 mt-0.5">Quick step-by-step assessment with instant summary</div>
                                 </div>
                             </div>
@@ -1139,7 +1105,6 @@
                 return;
             }
 
-            // PART 2 — REFERRAL (with Beating Heart, Blushing Character & Sparkles)
             if (state.introStep === 2) {
                 const isFriend = state.accessType === 'friend';
                 const canProceed = isFriend || state.referrerName.trim().length > 0;
@@ -1154,7 +1119,7 @@
                             EXCLUSIVE ACCESS · 2 OF 3
                         </span>
                         <h2 class="signboard-title text-2xl sm:text-3xl text-white mt-2.5 leading-snug">
-                            Private Booking for Friends & Referrals
+                            Private Booking for Friends &amp; Referrals
                         </h2>
                         <p class="text-xs text-blue-200 font-semibold mt-1">
                             Exclusive booking access for my friends, personal circle, and referrals.
@@ -1196,27 +1161,18 @@
                                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:outline-none focus:border-phBlue" />
                         </div>
 
-                        <!-- Animated Gift Message Banner: Beating Heart + Blushing Character + Sparkles -->
                         <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50/70 to-blue-50 border border-amber-200 flex items-center gap-3.5">
                             <svg viewBox="0 0 96 76" class="w-20 h-16 shrink-0">
-                                <!-- Subtle Sparkles -->
                                 <path class="eye-sparkle" d="M16,16 L18,21 L23,23 L18,25 L16,30 L14,25 L9,23 L14,21 Z" fill="#FCD116"/>
                                 <path class="eye-sparkle" style="animation-delay:0.35s" d="M80,14 L82,18 L86,20 L82,22 L80,26 L78,22 L74,20 L78,18 Z" fill="#FCD116"/>
                                 <circle class="eye-sparkle" style="animation-delay:0.2s" cx="24" cy="54" r="2.2" fill="#0038A8"/>
-
-                                <!-- Cute Blushing Character -->
                                 <circle cx="44" cy="42" r="22" fill="#FDE68A" stroke="#0F172A" stroke-width="2"/>
                                 <path d="M23,36 Q32,18 44,20 Q56,18 65,36 Q54,28 44,30 Q34,28 23,36 Z" fill="#1E293B"/>
-                                <!-- Happy Curved Eyes -->
                                 <path d="M33,40 Q37,35 41,40" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
                                 <path d="M47,40 Q51,35 55,40" stroke="#0F172A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-                                <!-- Rosy Blushing Cheeks -->
                                 <ellipse class="blush-cheek" cx="31" cy="46" rx="4.5" ry="2.6" fill="#FB7185"/>
                                 <ellipse class="blush-cheek" cx="57" cy="46" rx="4.5" ry="2.6" fill="#FB7185"/>
-                                <!-- Sweet Smile -->
                                 <path d="M39,49 Q44,54 49,49" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-
-                                <!-- Animated Beating Heart -->
                                 <g class="heart-beat">
                                     <path d="M74,44 C74,38 66,35 63,41 C60,35 52,38 52,44 C52,51 63,58 63,58 C63,58 74,51 74,44 Z"
                                         fill="#CE1126" stroke="#FFFFFF" stroke-width="1.5"/>
@@ -1242,11 +1198,9 @@
                 return;
             }
 
-            // PART 3 — MEET THE OWNER (Referring to "the owner", Traveler, Explorer, Certified Freediver first)
             box.className = 'modal-pop w-full max-w-4xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto';
             box.innerHTML = `
                 <div class="grid grid-cols-1 md:grid-cols-3">
-                    <!-- Left 1/3 Column: Full Vertical Photo -->
                     <div class="md:col-span-1 relative min-h-[260px] md:min-h-full bg-phBlueDark overflow-hidden">
                         <img src="1000034697.jpg" alt="The Owner - Traveler, Explorer and Certified Freediver"
                             class="w-full h-full object-cover object-center absolute inset-0" />
@@ -1260,7 +1214,6 @@
                         </div>
                     </div>
 
-                    <!-- Right 2/3 Column: Details & Checkmark Highlights -->
                     <div class="md:col-span-2 flex flex-col justify-between">
                         <div>
                             <div class="bg-gradient-to-r from-phBlue to-phBlueDark text-white px-6 py-4 border-b border-blue-900/40">
@@ -1316,7 +1269,7 @@
                                     <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex items-start gap-3">
                                         ${checkIconSvg('bg-phRed', '#FFFFFF')}
                                         <div>
-                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Smart Pacing & On-Tour Guide</div>
+                                            <div class="text-xs sm:text-sm font-extrabold text-slate-900">Smart Pacing &amp; On-Tour Guide</div>
                                             <p class="text-[11px] text-slate-600 mt-0.5 leading-snug">
                                                 Realistic energy-level pacing plus optional on-tour guiding and photo assistance when requested.
                                             </p>
@@ -1472,24 +1425,138 @@
             return pick;
         }
 
-        function saluteSpeechBubble(animalTitle, actionDesc) {
-            return `
-                <div class="sir-badge-pop mb-3 mx-auto w-fit px-4 py-1.5 rounded-2xl bg-phBlue text-white border-2 border-phYellow shadow-lg flex items-center gap-2">
-                    <span class="text-sm">🫡</span>
-                    <div class="text-left">
-                        <div class="signboard-title text-sm sm:text-base text-phYellow leading-none">"Sir, Yes, Sir!"</div>
-                        <div class="text-[10px] font-bold text-blue-100">${animalTitle} · ${actionDesc}</div>
-                    </div>
-                </div>
-            `;
-        }
-
+        // PURE ANIMAL SVG BUILDER (ZERO DESCRIPTION TEXT — Salute -> Brazilian Samba -> Watch Me Whip & Nae Nae)
         function buildAnimalSvg(key) {
-            // 1. PAWIKAN (Sea Turtle): Crisp "Sir, Yes, Sir!" Flipper Salute + Freediver Bubble Ring
+            // 1. DUGONG (Sea Cow)
+            if (key === 'dugong') {
+                return `
+                    <div class="xl-animal-stage text-center">
+                        <svg viewBox="0 0 360 280" class="w-[82vw] max-w-[460px] h-auto mx-auto drop-shadow-[0_24px_34px_rgba(15,23,42,0.35)]">
+                            <defs>
+                                <radialGradient id="dugongGrad" cx="45%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#CBD5E1"/>
+                                    <stop offset="65%" stop-color="#94A3B8"/>
+                                    <stop offset="100%" stop-color="#64748B"/>
+                                </radialGradient>
+                            </defs>
+                            <g class="body-dance-groove">
+                                <path d="M148,208 L112,248 Q148,236 180,248 Q212,236 248,248 L212,208 Z"
+                                    fill="#64748B" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                                <ellipse cx="180" cy="158" rx="64" ry="68" fill="url(#dugongGrad)" stroke="#1E293B" stroke-width="2.5"/>
+                                <ellipse cx="180" cy="166" rx="44" ry="48" fill="#E2E8F0" opacity="0.65"/>
+                                <g class="dance-left-limb">
+                                    <path d="M122,148 Q74,128 66,152 Q82,174 126,168 Z"
+                                        fill="#94A3B8" stroke="#1E293B" stroke-width="2.5"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M234,146 Q276,104 236,74 Q216,90 228,136 Z"
+                                        fill="#94A3B8" stroke="#1E293B" stroke-width="2.6"/>
+                                </g>
+                                <circle cx="180" cy="86" r="44" fill="url(#dugongGrad)" stroke="#1E293B" stroke-width="2.5"/>
+                                <ellipse cx="180" cy="102" rx="26" ry="18" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                                <path d="M168,106 Q180,114 192,106" stroke="#1E293B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                <circle cx="168" cy="98" r="1.8" fill="#334155"/><circle cx="174" cy="95" r="1.8" fill="#334155"/>
+                                <circle cx="186" cy="95" r="1.8" fill="#334155"/><circle cx="192" cy="98" r="1.8" fill="#334155"/>
+                                <circle cx="162" cy="78" r="5" fill="#0F172A"/>
+                                <circle cx="160" cy="76" r="1.8" fill="#FFFFFF"/>
+                                <circle cx="198" cy="78" r="5" fill="#0F172A"/>
+                                <circle cx="196" cy="76" r="1.8" fill="#FFFFFF"/>
+                                <path class="eye-sparkle" d="M214,60 L217,65 L222,67 L217,69 L214,74 L211,69 L206,67 L211,65 Z" fill="#FCD116"/>
+                            </g>
+                        </svg>
+                    </div>
+                `;
+            }
+
+            // 2. THRESHER SHARK (Malapascua Cebu Icon)
+            if (key === 'thresher') {
+                return `
+                    <div class="xl-animal-stage text-center">
+                        <svg viewBox="0 0 380 280" class="w-[84vw] max-w-[490px] h-auto mx-auto drop-shadow-[0_24px_34px_rgba(15,23,42,0.35)]">
+                            <defs>
+                                <linearGradient id="sharkGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#1D4ED8"/>
+                                    <stop offset="60%" stop-color="#3B82F6"/>
+                                    <stop offset="100%" stop-color="#E2E8F0"/>
+                                </linearGradient>
+                            </defs>
+                            <g class="body-dance-groove">
+                                <g class="thresher-tail-anim">
+                                    <path d="M142,202 Q66,184 22,126 Q52,188 128,216 L96,246 L148,220 Z"
+                                        fill="#1E40AF" stroke="#0F172A" stroke-width="2.4" stroke-linejoin="round"/>
+                                </g>
+                                <path d="M164,56 L186,18 L206,58 Z" fill="#1E40AF" stroke="#0F172A" stroke-width="2.4"/>
+                                <ellipse cx="186" cy="144" rx="58" ry="78" fill="url(#sharkGrad)" stroke="#0F172A" stroke-width="2.5"/>
+                                <ellipse cx="186" cy="154" rx="36" ry="58" fill="#F8FAFC"/>
+                                <path d="M138,124 Q144,132 138,140 M144,126 Q150,134 144,142" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                <path d="M234,124 Q228,132 234,140 M228,126 Q222,134 228,142" stroke="#0F172A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                <g class="dance-left-limb">
+                                    <path d="M134,144 Q74,132 64,162 Q92,174 138,166 Z"
+                                        fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M236,142 Q284,96 242,64 Q220,82 230,132 Z"
+                                        fill="#2563EB" stroke="#0F172A" stroke-width="2.6"/>
+                                </g>
+                                <circle cx="164" cy="92" r="9" fill="#0F172A"/>
+                                <circle cx="161" cy="89" r="3" fill="#FFFFFF"/>
+                                <circle cx="208" cy="92" r="9" fill="#0F172A"/>
+                                <circle cx="205" cy="89" r="3" fill="#FFFFFF"/>
+                                <path d="M166,114 Q186,126 206,114" stroke="#0F172A" stroke-width="2.6" fill="#0F172A"/>
+                                <polygon points="172,115 176,121 180,116 186,122 192,116 196,121 200,115" fill="#FFFFFF"/>
+                                <path class="eye-sparkle" d="M222,68 L225,73 L230,75 L225,77 L222,82 L219,77 L214,75 L219,73 Z" fill="#FCD116"/>
+                            </g>
+                        </svg>
+                    </div>
+                `;
+            }
+
+            // 3. BAYAWAK (Philippine Monitor Lizard)
+            if (key === 'bayawak') {
+                return `
+                    <div class="xl-animal-stage text-center">
+                        <svg viewBox="0 0 360 280" class="w-[82vw] max-w-[460px] h-auto mx-auto drop-shadow-[0_24px_34px_rgba(15,23,42,0.35)]">
+                            <defs>
+                                <linearGradient id="bayawakGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#65A30D"/>
+                                    <stop offset="65%" stop-color="#3F6212"/>
+                                    <stop offset="100%" stop-color="#1A2E05"/>
+                                </linearGradient>
+                            </defs>
+                            <g class="body-dance-groove">
+                                <path d="M148,204 Q84,238 48,194 Q72,218 144,188 Z" fill="#365314" stroke="#142304" stroke-width="2.4"/>
+                                <path d="M152,202 L136,244 L156,244 L166,204 Z" fill="#3F6212" stroke="#142304" stroke-width="2.2"/>
+                                <path d="M208,202 L224,244 L204,244 L194,204 Z" fill="#3F6212" stroke="#142304" stroke-width="2.2"/>
+                                <ellipse cx="180" cy="156" rx="46" ry="60" fill="url(#bayawakGrad)" stroke="#142304" stroke-width="2.5"/>
+                                <ellipse cx="180" cy="162" rx="28" ry="44" fill="#BEF264" opacity="0.5"/>
+                                <circle cx="164" cy="140" r="3" fill="#FCD116"/><circle cx="196" cy="140" r="3" fill="#FCD116"/>
+                                <circle cx="158" cy="162" r="3" fill="#FCD116"/><circle cx="202" cy="162" r="3" fill="#FCD116"/>
+                                <g class="dance-left-limb">
+                                    <path d="M136,144 Q92,126 84,152 Q98,168 138,160 Z" fill="#4D7C0F" stroke="#142304" stroke-width="2.4"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M222,142 Q264,98 226,68 Q208,86 218,132 Z" fill="#4D7C0F" stroke="#142304" stroke-width="2.5"/>
+                                </g>
+                                <ellipse cx="180" cy="84" rx="34" ry="28" fill="url(#bayawakGrad)" stroke="#142304" stroke-width="2.5"/>
+                                <g class="bayawak-tongue">
+                                    <path d="M204,96 L232,96 L240,91 M232,96 L240,101" stroke="#F43F5E" stroke-width="3" fill="none" stroke-linecap="round"/>
+                                </g>
+                                <circle cx="164" cy="76" r="6" fill="#FCD116" stroke="#142304" stroke-width="1.8"/>
+                                <ellipse cx="164" cy="76" rx="2.2" ry="4.5" fill="#0F172A"/>
+                                <circle cx="196" cy="76" r="6" fill="#FCD116" stroke="#142304" stroke-width="1.8"/>
+                                <ellipse cx="196" cy="76" rx="2.2" ry="4.5" fill="#0F172A"/>
+                                <path d="M164,94 Q180,104 198,94" stroke="#142304" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                                <path class="eye-sparkle" d="M214,58 L217,63 L222,65 L217,67 L214,72 L211,67 L206,65 L211,63 Z" fill="#FCD116"/>
+                            </g>
+                        </svg>
+                    </div>
+                `;
+            }
+
+            // 4. PAWIKAN (Sea Turtle)
             if (key === 'turtle') {
                 return `
                     <div class="xl-animal-stage text-center">
-                        ${saluteSpeechBubble('Pawikan (PH Sea Turtle)', 'Flipper Salute + Bubble Ring')}
                         <svg viewBox="0 0 340 250" class="w-[82vw] max-w-[460px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
                             <defs>
                                 <radialGradient id="shellGrad" cx="45%" cy="35%" r="60%">
@@ -1498,42 +1565,40 @@
                                     <stop offset="100%" stop-color="#0B241E"/>
                                 </radialGradient>
                             </defs>
-                            <!-- Rising Freediver Bubble Ring -->
-                            <g class="bubble-ring-anim">
-                                <ellipse cx="165" cy="36" rx="34" ry="12" fill="none" stroke="#E0F2FE" stroke-width="5"/>
-                                <ellipse cx="165" cy="36" rx="34" ry="12" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 4"/>
-                                <circle cx="126" cy="42" r="3.5" fill="#BAE6FD"/>
-                                <circle cx="204" cy="30" r="4" fill="#E0F2FE"/>
+                            <g class="body-dance-groove">
+                                <g class="bubble-ring-anim">
+                                    <ellipse cx="165" cy="36" rx="34" ry="12" fill="none" stroke="#E0F2FE" stroke-width="5"/>
+                                    <ellipse cx="165" cy="36" rx="34" ry="12" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="8 4"/>
+                                    <circle cx="126" cy="42" r="3.5" fill="#BAE6FD"/>
+                                    <circle cx="204" cy="30" r="4" fill="#E0F2FE"/>
+                                </g>
+                                <ellipse cx="104" cy="178" rx="26" ry="12" transform="rotate(-24 104 178)" fill="#1F594B" stroke="#091C17" stroke-width="2.2"/>
+                                <ellipse cx="228" cy="178" rx="26" ry="12" transform="rotate(24 228 178)" fill="#1F594B" stroke="#091C17" stroke-width="2.2"/>
+                                <g class="dance-left-limb">
+                                    <path d="M114,136 Q62,120 52,152 Q74,166 118,154 Z" fill="#236353" stroke="#091C17" stroke-width="2.2"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M210,130 Q242,92 198,64 Q182,76 202,118 Z" fill="#2A7461" stroke="#091C17" stroke-width="2.4"/>
+                                </g>
+                                <ellipse cx="165" cy="144" rx="64" ry="52" fill="url(#shellGrad)" stroke="#99F6E4" stroke-opacity="0.55" stroke-width="2"/>
+                                <polygon points="165,106 192,128 182,164 148,164 138,128" fill="none" stroke="#A7F3D0" stroke-opacity="0.6" stroke-width="1.8"/>
+                                <ellipse cx="165" cy="74" rx="26" ry="30" fill="#236353" stroke="#091C17" stroke-width="2.2"/>
+                                <circle cx="154" cy="69" r="4.2" fill="#091C17"/>
+                                <circle cx="153" cy="68" r="1.4" fill="#FFFFFF"/>
+                                <circle cx="174" cy="69" r="4.2" fill="#091C17"/>
+                                <circle cx="173" cy="68" r="1.4" fill="#FFFFFF"/>
+                                <circle cx="165" cy="84" r="5" fill="#091C17" stroke="#99F6E4" stroke-width="1.5"/>
+                                <path class="eye-sparkle" d="M188,56 L191,61 L196,63 L191,65 L188,70 L185,65 L180,63 L185,61 Z" fill="#FCD116"/>
                             </g>
-                            <ellipse cx="104" cy="178" rx="26" ry="12" transform="rotate(-24 104 178)" fill="#1F594B" stroke="#091C17" stroke-width="2.2"/>
-                            <ellipse cx="228" cy="178" rx="26" ry="12" transform="rotate(24 228 178)" fill="#1F594B" stroke="#091C17" stroke-width="2.2"/>
-                            <g class="flipper-fast">
-                                <path d="M114,136 Q62,120 52,152 Q74,166 118,154 Z" fill="#236353" stroke="#091C17" stroke-width="2.2"/>
-                            </g>
-                            <!-- Crisp Military Salute Flipper to Brow -->
-                            <g class="sir-salute-arm">
-                                <path d="M210,130 Q242,92 198,64 Q182,76 202,118 Z" fill="#2A7461" stroke="#091C17" stroke-width="2.4"/>
-                            </g>
-                            <ellipse cx="165" cy="144" rx="64" ry="52" fill="url(#shellGrad)" stroke="#99F6E4" stroke-opacity="0.55" stroke-width="2"/>
-                            <polygon points="165,106 192,128 182,164 148,164 138,128" fill="none" stroke="#A7F3D0" stroke-opacity="0.6" stroke-width="1.8"/>
-                            <ellipse cx="165" cy="74" rx="26" ry="30" fill="#236353" stroke="#091C17" stroke-width="2.2"/>
-                            <circle cx="154" cy="69" r="4.2" fill="#091C17"/>
-                            <circle cx="153" cy="68" r="1.4" fill="#FFFFFF"/>
-                            <circle cx="174" cy="69" r="4.2" fill="#091C17"/>
-                            <circle cx="173" cy="68" r="1.4" fill="#FFFFFF"/>
-                            <!-- Blowing O-mouth for Bubble Ring -->
-                            <circle cx="165" cy="84" r="5" fill="#091C17" stroke="#99F6E4" stroke-width="1.5"/>
-                            <path class="eye-sparkle" d="M188,56 L191,61 L196,63 L191,65 L188,70 L185,65 L180,63 L185,61 Z" fill="#FCD116"/>
                         </svg>
                     </div>
                 `;
             }
 
-            // 2. KALABAW (Philippine Carabao): "Sir, Yes, Sir!" Hoof Salute + Loud Snort with Steam/Smoke Puffs
+            // 5. KALABAW (Philippine Carabao)
             if (key === 'carabao') {
                 return `
                     <div class="xl-animal-stage text-center">
-                        ${saluteSpeechBubble('Kalabaw (PH Carabao)', 'Hoof Salute + Loud Snort Smoke')}
                         <svg viewBox="0 0 360 250" class="w-[84vw] max-w-[480px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
                             <defs>
                                 <linearGradient id="carabaoBody" x1="0" y1="0" x2="0" y2="1">
@@ -1541,16 +1606,18 @@
                                     <stop offset="100%" stop-color="#0F172A"/>
                                 </linearGradient>
                             </defs>
-                            <ellipse cx="180" cy="154" rx="76" ry="44" fill="url(#carabaoBody)" stroke="#64748B" stroke-width="2"/>
-                            <rect x="120" y="184" width="16" height="42" rx="6" fill="#1E293B"/>
-                            <rect x="150" y="186" width="16" height="42" rx="6" fill="#0F172A"/>
-                            <rect x="196" y="186" width="16" height="42" rx="6" fill="#1E293B"/>
-                            <!-- Front Right Hoof Snapping Up in "Sir, Yes, Sir!" Salute -->
-                            <g class="sir-salute-arm">
-                                <path d="M222,154 Q264,122 232,82 L218,90 Q242,118 208,144 Z" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
-                                <rect x="214" y="76" width="16" height="12" rx="3" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
-                            </g>
-                            <g class="move-carabao-head">
+                            <g class="body-dance-groove">
+                                <ellipse cx="180" cy="154" rx="76" ry="44" fill="url(#carabaoBody)" stroke="#64748B" stroke-width="2"/>
+                                <rect x="120" y="184" width="16" height="42" rx="6" fill="#1E293B"/>
+                                <rect x="150" y="186" width="16" height="42" rx="6" fill="#0F172A"/>
+                                <rect x="196" y="186" width="16" height="42" rx="6" fill="#1E293B"/>
+                                <g class="dance-left-limb">
+                                    <path d="M138,154 Q96,122 128,82 L142,90 Q118,118 152,144 Z" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M222,154 Q264,122 232,82 L218,90 Q242,118 208,144 Z" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                                    <rect x="214" y="76" width="16" height="12" rx="3" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
+                                </g>
                                 <path d="M142,68 Q92,30 78,70 Q106,80 138,80" fill="none" stroke="#CBD5E1" stroke-width="8.5" stroke-linecap="round"/>
                                 <path d="M218,68 Q268,30 282,70 Q254,80 222,80" fill="none" stroke="#CBD5E1" stroke-width="8.5" stroke-linecap="round"/>
                                 <rect x="146" y="62" width="68" height="70" rx="26" fill="#1E293B" stroke="#475569" stroke-width="2"/>
@@ -1559,10 +1626,8 @@
                                 <circle cx="196" cy="90" r="4.5" fill="#F8FAFC"/>
                                 <circle cx="196" cy="90" r="2.2" fill="#090D16"/>
                                 <ellipse cx="180" cy="116" rx="24" ry="13" fill="#334155" stroke="#64748B" stroke-width="1.5"/>
-                                <!-- Flared Nostrils -->
                                 <circle cx="170" cy="116" r="4.2" fill="#090D16"/>
                                 <circle cx="190" cy="116" r="4.2" fill="#090D16"/>
-                                <!-- Powerful Nostril Smoke / Steam Clouds -->
                                 <g class="snort-left">
                                     <circle cx="160" cy="122" r="10" fill="#F8FAFC" opacity="0.9"/>
                                     <circle cx="148" cy="128" r="14" fill="#E2E8F0" opacity="0.85"/>
@@ -1579,51 +1644,42 @@
                 `;
             }
 
-            // 3. PHILIPPINE EAGLE (Haribon): "Sir, Yes, Sir!" Wing Salute + Mighty Wing Flap
+            // 6. PHILIPPINE EAGLE (Haribon)
             if (key === 'eagle') {
                 return `
                     <div class="xl-animal-stage text-center">
-                        ${saluteSpeechBubble('Philippine Eagle (Haribon)', 'Wing Salute + Mighty Wing Flap')}
                         <svg viewBox="0 0 380 250" class="w-[86vw] max-w-[500px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
-                            <!-- Left Wing Flapping Hard -->
-                            <g class="eagle-wing-left">
-                                <path d="M158,118 Q82,66 24,104 Q56,134 94,132 Q68,148 44,154 Q102,164 156,144 Z"
-                                    fill="#5C3A21" stroke="#29170B" stroke-width="2.2"/>
-                                <path d="M36,108 L78,120 M48,136 L92,136" stroke="#D6B490" stroke-width="2" stroke-linecap="round"/>
+                            <g class="body-dance-groove">
+                                <g class="eagle-wing-left">
+                                    <path d="M158,118 Q82,66 24,104 Q56,134 94,132 Q68,148 44,154 Q102,164 156,144 Z"
+                                        fill="#5C3A21" stroke="#29170B" stroke-width="2.2"/>
+                                    <path d="M36,108 L78,120 M48,136 L92,136" stroke="#D6B490" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M214,122 Q278,86 242,46 Q216,60 206,108 Z"
+                                        fill="#5C3A21" stroke="#29170B" stroke-width="2.4"/>
+                                </g>
+                                <polygon points="168,176 212,176 222,218 158,218" fill="#452814" stroke="#29170B" stroke-width="2"/>
+                                <ellipse cx="190" cy="144" rx="34" ry="44" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+                                <path d="M164,68 L152,42 L174,56 L180,32 L190,54 L200,32 L206,56 L226,42 L214,68 Z"
+                                    fill="#D97706" stroke="#451A03" stroke-width="2"/>
+                                <circle cx="190" cy="78" r="26" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
+                                <circle cx="179" cy="74" r="4.5" fill="#0284C7"/>
+                                <circle cx="179" cy="74" r="2" fill="#090D16"/>
+                                <circle cx="201" cy="74" r="4.5" fill="#0284C7"/>
+                                <circle cx="201" cy="74" r="2" fill="#090D16"/>
+                                <path d="M183,82 Q190,78 197,82 L192,98 Q190,102 188,98 Z" fill="#FACC15" stroke="#713F12" stroke-width="1.8"/>
+                                <path d="M174,186 L168,202 M178,186 L178,204 M202,186 L202,204 M206,186 L212,202" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
                             </g>
-                            <!-- Right Wing Snapping Into Salute -->
-                            <g class="sir-salute-arm">
-                                <path d="M214,122 Q278,86 242,46 Q216,60 206,108 Z"
-                                    fill="#5C3A21" stroke="#29170B" stroke-width="2.4"/>
-                            </g>
-                            <!-- Tail Feathers -->
-                            <polygon points="168,176 212,176 222,218 158,218" fill="#452814" stroke="#29170B" stroke-width="2"/>
-                            <!-- Chest & Body -->
-                            <ellipse cx="190" cy="144" rx="34" ry="44" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
-                            <!-- Iconic Shaggy Crown Crest Feathers -->
-                            <path d="M164,68 L152,42 L174,56 L180,32 L190,54 L200,32 L206,56 L226,42 L214,68 Z"
-                                fill="#D97706" stroke="#451A03" stroke-width="2"/>
-                            <!-- Head -->
-                            <circle cx="190" cy="78" r="26" fill="#FEF3C7" stroke="#92400E" stroke-width="2"/>
-                            <!-- Piercing Blue-Grey Eyes -->
-                            <circle cx="179" cy="74" r="4.5" fill="#0284C7"/>
-                            <circle cx="179" cy="74" r="2" fill="#090D16"/>
-                            <circle cx="201" cy="74" r="4.5" fill="#0284C7"/>
-                            <circle cx="201" cy="74" r="2" fill="#090D16"/>
-                            <!-- Hooked Eagle Beak -->
-                            <path d="M183,82 Q190,78 197,82 L192,98 Q190,102 188,98 Z" fill="#FACC15" stroke="#713F12" stroke-width="1.8"/>
-                            <!-- Talons -->
-                            <path d="M174,186 L168,202 M178,186 L178,204 M202,186 L202,204 M206,186 L212,202" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
                         </svg>
                     </div>
                 `;
             }
 
-            // 4. TARSIER (Bohol Tarsier): Leap, Bamboo Cling + "Sir, Yes, Sir!" Salute
+            // 7. TARSIER (Bohol Tarsier)
             if (key === 'tarsier') {
                 return `
                     <div class="move-tarsier-cling text-center">
-                        ${saluteSpeechBubble('Bohol Tarsier', 'Bamboo Cling + Crisp Salute')}
                         <svg viewBox="0 0 320 250" class="w-[82vw] max-w-[460px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
                             <defs>
                                 <radialGradient id="tarsierFur" cx="45%" cy="35%" r="65%">
@@ -1638,61 +1694,65 @@
                             <line x1="206" y1="202" x2="228" y2="202" stroke="#14532D" stroke-width="3"/>
                             <path d="M228,68 Q254,54 268,64 Q252,74 228,72 Z" fill="#22C55E"/>
 
-                            <path d="M164,186 Q216,192 232,164" stroke="#4A3220" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-                            <ellipse cx="144" cy="154" rx="34" ry="42" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.4" stroke-width="1.5"/>
-                            <path d="M170,138 Q196,132 212,136" stroke="#6E4E34" stroke-width="7" fill="none" stroke-linecap="round"/>
-                            <path d="M168,164 Q196,158 212,162" stroke="#6E4E34" stroke-width="7" fill="none" stroke-linecap="round"/>
+                            <g class="body-dance-groove">
+                                <path d="M164,186 Q216,192 232,164" stroke="#4A3220" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                                <ellipse cx="144" cy="154" rx="34" ry="42" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.4" stroke-width="1.5"/>
+                                <path d="M170,138 Q196,132 212,136" stroke="#6E4E34" stroke-width="7" fill="none" stroke-linecap="round"/>
+                                <path d="M168,164 Q196,158 212,162" stroke="#6E4E34" stroke-width="7" fill="none" stroke-linecap="round"/>
 
-                            <circle cx="142" cy="92" r="40" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.45" stroke-width="1.5"/>
-                            <circle cx="126" cy="90" r="13" fill="#FDE68A" stroke="#291A10" stroke-width="2.2"/>
-                            <circle cx="126" cy="90" r="7" fill="#090D16"/>
-                            <circle cx="123" cy="86" r="2.6" fill="#FFFFFF"/>
-                            <circle cx="158" cy="90" r="13" fill="#FDE68A" stroke="#291A10" stroke-width="2.2"/>
-                            <circle cx="158" cy="90" r="7" fill="#090D16"/>
-                            <circle cx="155" cy="86" r="2.6" fill="#FFFFFF"/>
-                            <path class="eye-sparkle" d="M176,66 L179,72 L185,74 L179,76 L176,82 L173,76 L167,74 L173,72 Z" fill="#FCD116"/>
+                                <circle cx="142" cy="92" r="40" fill="url(#tarsierFur)" stroke="#D6B490" stroke-opacity="0.45" stroke-width="1.5"/>
+                                <circle cx="126" cy="90" r="13" fill="#FDE68A" stroke="#291A10" stroke-width="2.2"/>
+                                <circle cx="126" cy="90" r="7" fill="#090D16"/>
+                                <circle cx="123" cy="86" r="2.6" fill="#FFFFFF"/>
+                                <circle cx="158" cy="90" r="13" fill="#FDE68A" stroke="#291A10" stroke-width="2.2"/>
+                                <circle cx="158" cy="90" r="7" fill="#090D16"/>
+                                <circle cx="155" cy="86" r="2.6" fill="#FFFFFF"/>
+                                <path class="eye-sparkle" d="M176,66 L179,72 L185,74 L179,76 L176,82 L173,76 L167,74 L173,72 Z" fill="#FCD116"/>
 
-                            <g class="sir-salute-arm">
-                                <path d="M114,128 Q84,96 106,68" stroke="#8B6444" stroke-width="7" fill="none" stroke-linecap="round"/>
-                                <circle cx="108" cy="66" r="6.5" fill="#A17A56" stroke="#291A10" stroke-width="1.5"/>
+                                <g class="salute-and-dance-right">
+                                    <path d="M114,128 Q84,96 106,68" stroke="#8B6444" stroke-width="7" fill="none" stroke-linecap="round"/>
+                                    <circle cx="108" cy="66" r="6.5" fill="#A17A56" stroke="#291A10" stroke-width="1.5"/>
+                                </g>
                             </g>
                         </svg>
                     </div>
                 `;
             }
 
-            // 5. TAMARAW (Mindoro Dwarf Buffalo): V-Horns Charge Stomp + "Sir, Yes, Sir!" Salute
+            // 8. TAMARAW (Mindoro Dwarf Buffalo)
             if (key === 'tamaraw') {
                 return `
                     <div class="xl-animal-stage text-center">
-                        ${saluteSpeechBubble('Mindoro Tamaraw', 'V-Horn Stomp + Hoof Salute')}
-                        <svg viewBox="0 0 340 245" class="w-[82vw] max-w-[460px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)] tamaraw-stomp-anim">
-                            <ellipse cx="170" cy="148" rx="68" ry="42" fill="#1E1B18" stroke="#57534E" stroke-width="2"/>
-                            <rect x="116" y="178" width="15" height="38" rx="5" fill="#1C1917"/>
-                            <rect x="146" y="180" width="15" height="38" rx="5" fill="#0C0A09"/>
-                            <rect x="192" y="180" width="15" height="38" rx="5" fill="#1C1917"/>
-                            <g class="sir-salute-arm">
-                                <path d="M214,148 Q250,114 220,76 L206,84 Q228,112 200,138 Z" fill="#292524" stroke="#78716C" stroke-width="2"/>
+                        <svg viewBox="0 0 340 245" class="w-[82vw] max-w-[460px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
+                            <g class="body-dance-groove">
+                                <ellipse cx="170" cy="148" rx="68" ry="42" fill="#1E1B18" stroke="#57534E" stroke-width="2"/>
+                                <rect x="116" y="178" width="15" height="38" rx="5" fill="#1C1917"/>
+                                <rect x="146" y="180" width="15" height="38" rx="5" fill="#0C0A09"/>
+                                <rect x="192" y="180" width="15" height="38" rx="5" fill="#1C1917"/>
+                                <g class="dance-left-limb">
+                                    <path d="M126,148 Q90,114 120,76 L134,84 Q112,112 140,138 Z" fill="#292524" stroke="#78716C" stroke-width="2"/>
+                                </g>
+                                <g class="salute-and-dance-right">
+                                    <path d="M214,148 Q250,114 220,76 L206,84 Q228,112 200,138 Z" fill="#292524" stroke="#78716C" stroke-width="2"/>
+                                </g>
+                                <path d="M148,66 L124,24 L144,58" fill="#E7E5E4" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
+                                <path d="M192,66 L216,24 L196,58" fill="#E7E5E4" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
+                                <rect x="138" y="58" width="64" height="66" rx="24" fill="#292524" stroke="#57534E" stroke-width="2"/>
+                                <circle cx="155" cy="86" r="4.2" fill="#FEF08A"/>
+                                <circle cx="155" cy="86" r="2" fill="#090D16"/>
+                                <circle cx="185" cy="86" r="4.2" fill="#FEF08A"/>
+                                <circle cx="185" cy="86" r="2" fill="#090D16"/>
+                                <ellipse cx="170" cy="110" rx="20" ry="11" fill="#44403C"/>
+                                <path class="eye-sparkle" d="M202,64 L205,69 L210,71 L205,73 L202,78 L199,73 L194,71 L199,69 Z" fill="#FCD116"/>
                             </g>
-                            <!-- Iconic V-Shaped Tamaraw Horns -->
-                            <path d="M148,66 L124,24 L144,58" fill="#E7E5E4" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
-                            <path d="M192,66 L216,24 L196,58" fill="#E7E5E4" stroke="#44403C" stroke-width="2.5" stroke-linejoin="round"/>
-                            <rect x="138" y="58" width="64" height="66" rx="24" fill="#292524" stroke="#57534E" stroke-width="2"/>
-                            <circle cx="155" cy="86" r="4.2" fill="#FEF08A"/>
-                            <circle cx="155" cy="86" r="2" fill="#090D16"/>
-                            <circle cx="185" cy="86" r="4.2" fill="#FEF08A"/>
-                            <circle cx="185" cy="86" r="2" fill="#090D16"/>
-                            <ellipse cx="170" cy="110" rx="20" ry="11" fill="#44403C"/>
-                            <path class="eye-sparkle" d="M202,64 L205,69 L210,71 L205,73 L202,78 L199,73 L194,71 L199,69 Z" fill="#FCD116"/>
                         </svg>
                     </div>
                 `;
             }
 
-            // 6. BUTANDING (Whale Shark): Fin Salute + Big Gulp
+            // 9. BUTANDING (Whale Shark)
             return `
                 <div class="xl-animal-stage text-center">
-                    ${saluteSpeechBubble('Butanding (Donsol / Oslob)', 'Pectoral Fin Salute + Big Gulp')}
                     <svg viewBox="0 0 380 240" class="w-[88vw] max-w-[520px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
                         <defs>
                             <linearGradient id="wsBack" x1="0" y1="0" x2="0" y2="1">
@@ -1701,27 +1761,29 @@
                                 <stop offset="100%" stop-color="#E2E8F0"/>
                             </linearGradient>
                         </defs>
-                        <path d="M62,126 L20,82 L36,126 L18,172 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
-                        <path d="M164,84 L184,44 L204,86 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
-                        <path d="M60,126 Q146,72 276,104 Q306,112 308,124 L254,126 Q150,148 60,126 Z" fill="url(#wsBack)" stroke="#0B192C" stroke-width="2.2"/>
-                        <g class="butanding-jaw">
-                            <path d="M250,126 L304,132 Q294,152 246,152 Q156,162 64,128 Z" fill="#CBD5E1" stroke="#0B192C" stroke-width="2"/>
-                        </g>
-                        <g class="sir-salute-arm">
-                            <path d="M214,136 Q262,102 276,114 Q256,144 212,146 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2.2"/>
-                        </g>
-                        <g fill="#F8FAFC" opacity="0.78">
-                            <circle cx="122" cy="112" r="2.8"/><circle cx="140" cy="105" r="2.8"/><circle cx="158" cy="100" r="2.8"/><circle cx="176" cy="98" r="2.8"/>
-                            <circle cx="130" cy="126" r="2.8"/><circle cx="150" cy="122" r="2.8"/><circle cx="170" cy="118" r="2.8"/><circle cx="190" cy="114" r="2.8"/>
-                            <circle cx="214" cy="110" r="2.8"/><circle cx="236" cy="112" r="2.8"/>
-                        </g>
-                        <circle cx="276" cy="113" r="4.2" fill="#090D16"/>
-                        <circle cx="275" cy="112" r="1.4" fill="#FFFFFF"/>
-                        <path class="eye-sparkle" d="M286,96 L289,101 L294,103 L289,105 L286,110 L283,105 L278,103 L283,101 Z" fill="#FCD116"/>
-                        <g class="prey-fish">
-                            <polygon points="324,126 342,118 338,126 342,134" fill="#F97316"/>
-                            <ellipse cx="316" cy="126" rx="10" ry="5.5" fill="#FB923C" stroke="#9A3412" stroke-width="1.2"/>
-                            <circle cx="311" cy="125" r="1.4" fill="#0F172A"/>
+                        <g class="body-dance-groove">
+                            <path d="M62,126 L20,82 L36,126 L18,172 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
+                            <path d="M164,84 L184,44 L204,86 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2"/>
+                            <path d="M60,126 Q146,72 276,104 Q306,112 308,124 L254,126 Q150,148 60,126 Z" fill="url(#wsBack)" stroke="#0B192C" stroke-width="2.2"/>
+                            <g class="butanding-jaw">
+                                <path d="M250,126 L304,132 Q294,152 246,152 Q156,162 64,128 Z" fill="#CBD5E1" stroke="#0B192C" stroke-width="2"/>
+                            </g>
+                            <g class="salute-and-dance-right">
+                                <path d="M214,136 Q262,102 276,114 Q256,144 212,146 Z" fill="#1E3A5F" stroke="#0B192C" stroke-width="2.2"/>
+                            </g>
+                            <g fill="#F8FAFC" opacity="0.78">
+                                <circle cx="122" cy="112" r="2.8"/><circle cx="140" cy="105" r="2.8"/><circle cx="158" cy="100" r="2.8"/><circle cx="176" cy="98" r="2.8"/>
+                                <circle cx="130" cy="126" r="2.8"/><circle cx="150" cy="122" r="2.8"/><circle cx="170" cy="118" r="2.8"/><circle cx="190" cy="114" r="2.8"/>
+                                <circle cx="214" cy="110" r="2.8"/><circle cx="236" cy="112" r="2.8"/>
+                            </g>
+                            <circle cx="276" cy="113" r="4.2" fill="#090D16"/>
+                            <circle cx="275" cy="112" r="1.4" fill="#FFFFFF"/>
+                            <path class="eye-sparkle" d="M286,96 L289,101 L294,103 L289,105 L286,110 L283,105 L278,103 L283,101 Z" fill="#FCD116"/>
+                            <g class="prey-fish">
+                                <polygon points="324,126 342,118 338,126 342,134" fill="#F97316"/>
+                                <ellipse cx="316" cy="126" rx="10" ry="5.5" fill="#FB923C" stroke="#9A3412" stroke-width="1.2"/>
+                                <circle cx="311" cy="125" r="1.4" fill="#0F172A"/>
+                            </g>
                         </g>
                     </svg>
                 </div>
@@ -1742,15 +1804,15 @@
                 stage.classList.add('hidden');
                 stage.classList.remove('flex');
                 stage.innerHTML = '';
-            }, 2800);
+            }, 3600);
         }
 
         function setLang(l) {
             state.lang = l;
-            document.getElementById('btnTL').className = l === 'tl'
+            document.getElementById('btnEN').className = l === 'en'
                 ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
                 : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
-            document.getElementById('btnEN').className = l === 'en'
+            document.getElementById('btnTL').className = l === 'tl'
                 ? 'px-2.5 py-1 rounded-lg bg-phBlue text-white transition'
                 : 'px-2.5 py-1 rounded-lg text-slate-700 hover:bg-white transition';
             render();
@@ -1806,12 +1868,7 @@
             if (slide.scene === 'taiwan') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
-                        <defs>
-                            <linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#0038A8"/>
-                                <stop offset="100%" stop-color="#38BDF8"/>
-                            </linearGradient>
-                        </defs>
+                        <defs><linearGradient id="twSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0038A8"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
                         <rect width="400" height="162" fill="url(#twSky)"/>
                         <circle cx="322" cy="40" r="17" fill="#FCD116"/>
                         <rect y="162" width="400" height="48" fill="#1E293B"/>
@@ -1827,19 +1884,12 @@
                     </svg>
                 `;
             }
-
             if (slide.scene === 'merlion') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
                         <defs>
-                            <linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#0038A8"/>
-                                <stop offset="100%" stop-color="#0284C7"/>
-                            </linearGradient>
-                            <linearGradient id="sgSea" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#0EA5E9"/>
-                                <stop offset="100%" stop-color="#0369A1"/>
-                            </linearGradient>
+                            <linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0038A8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+                            <linearGradient id="sgSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
                         </defs>
                         <rect width="400" height="145" fill="url(#sgSky)"/>
                         <circle cx="320" cy="42" r="20" fill="#FCD116" opacity="0.92"/>
@@ -1857,16 +1907,10 @@
                     </svg>
                 `;
             }
-
             if (slide.scene === 'hkdisney') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-blue-100">
-                        <defs>
-                            <linearGradient id="hkSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#0038A8"/>
-                                <stop offset="100%" stop-color="#2563EB"/>
-                            </linearGradient>
-                        </defs>
+                        <defs><linearGradient id="hkSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0038A8"/><stop offset="100%" stop-color="#2563EB"/></linearGradient></defs>
                         <rect width="400" height="152" fill="url(#hkSky)"/>
                         <rect y="152" width="400" height="58" fill="#0284C7"/>
                         <circle cx="72" cy="44" r="16" fill="#FCD116"/>
@@ -1878,16 +1922,10 @@
                     </svg>
                 `;
             }
-
             if (slide.scene === 'macau') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
-                        <defs>
-                            <linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#0038A8"/>
-                                <stop offset="100%" stop-color="#38BDF8"/>
-                            </linearGradient>
-                        </defs>
+                        <defs><linearGradient id="mcSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0038A8"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs>
                         <rect width="400" height="156" fill="url(#mcSky)"/>
                         <rect y="156" width="400" height="54" fill="#E2E8F0"/>
                         <rect x="145" y="64" width="110" height="92" fill="#FFFFFF" stroke="#475569" stroke-width="2"/>
@@ -1901,19 +1939,12 @@
                     </svg>
                 `;
             }
-
             if (slide.scene === 'baliswing') {
                 return `
                     <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl bg-sky-100">
                         <defs>
-                            <linearGradient id="baliSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#0284C7"/>
-                                <stop offset="100%" stop-color="#7DD3FC"/>
-                            </linearGradient>
-                            <linearGradient id="baliCliff" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#16A34A"/>
-                                <stop offset="100%" stop-color="#14532D"/>
-                            </linearGradient>
+                            <linearGradient id="baliSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#7DD3FC"/></linearGradient>
+                            <linearGradient id="baliCliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#14532D"/></linearGradient>
                         </defs>
                         <rect width="400" height="148" fill="url(#baliSky)"/>
                         <circle cx="332" cy="40" r="18" fill="#FCD116"/>
@@ -1927,18 +1958,11 @@
                     </svg>
                 `;
             }
-
             return `
                 <svg viewBox="0 0 400 210" class="w-full h-44 sm:h-48 rounded-2xl">
                     <defs>
-                        <linearGradient id="scSky_${slide.scene}" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="${slide.sky}"/>
-                            <stop offset="100%" stop-color="#BAE6FD"/>
-                        </linearGradient>
-                        <linearGradient id="scSea_${slide.scene}" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="${slide.water}"/>
-                            <stop offset="100%" stop-color="#0369A1"/>
-                        </linearGradient>
+                        <linearGradient id="scSky_${slide.scene}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${slide.sky}"/><stop offset="100%" stop-color="#BAE6FD"/></linearGradient>
+                        <linearGradient id="scSea_${slide.scene}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${slide.water}"/><stop offset="100%" stop-color="#0369A1"/></linearGradient>
                     </defs>
                     <rect width="400" height="136" fill="url(#scSky_${slide.scene})"/>
                     <circle cx="324" cy="42" r="20" fill="#FCD116"/>
@@ -2008,9 +2032,7 @@
             pill.textContent = `${state.totalPax} Pax · ${state.rooms} Rm · ${state.duration} · ${state.budget}${destShort}`;
         }
 
-        function hasRoomSetupStep() {
-            return state.totalPax > 3;
-        }
+        function hasRoomSetupStep() { return state.totalPax > 3; }
 
         function getActiveSteps() {
             const all = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
@@ -2022,9 +2044,7 @@
             while (state.roomSetup.length < roomCount) {
                 state.roomSetup.push({ adults: 0, seniors: 0, teens: 0, children: 0 });
             }
-            if (state.roomSetup.length > roomCount) {
-                state.roomSetup.length = roomCount;
-            }
+            if (state.roomSetup.length > roomCount) state.roomSetup.length = roomCount;
         }
 
         function resetRoomsToZero() {
@@ -2037,7 +2057,6 @@
             ensureRoomSetupArray();
             const n = state.roomSetup.length;
             state.roomSetup = Array.from({ length: n }, () => ({ adults: 0, seniors: 0, teens: 0, children: 0 }));
-
             ['adults', 'seniors', 'teens', 'children'].forEach(k => {
                 let qty = state[k];
                 let idx = 0;
@@ -2075,9 +2094,7 @@
             const next = state.totalPax + delta;
             if (next < 1) return;
             state.totalPax = next;
-            if (state.totalPax > 3 && state.rooms < 1) {
-                state.rooms = 1;
-            }
+            if (state.totalPax > 3 && state.rooms < 1) state.rooms = 1;
             render();
         }
 
@@ -2113,24 +2130,18 @@
         function open3D2NWarning() {
             const tr = t();
             const modal = document.getElementById('d3WarningModal');
-            const body = document.getElementById('d3WarningBody');
-            const priceBody = document.getElementById('d3PriceWarningBody');
-            const q = document.getElementById('d3WarningQuestion');
-            const yesBtn = document.getElementById('d3YesBtn');
-            const noBtn = document.getElementById('d3NoBtn');
-            if (body) body.textContent = tr.d3WarnBody;
-            if (priceBody) priceBody.textContent = tr.d3PriceWarn;
-            if (q) q.textContent = tr.d3WarnQ;
-            if (yesBtn) yesBtn.textContent = tr.d3Yes;
-            if (noBtn) noBtn.textContent = tr.d3No;
+            document.getElementById('d3WarningBody').textContent = tr.d3WarnBody;
+            document.getElementById('d3PriceWarningBody').textContent = tr.d3PriceWarn;
+            document.getElementById('d3WarningQuestion').textContent = tr.d3WarnQ;
+            document.getElementById('d3YesBtn').textContent = tr.d3Yes;
+            document.getElementById('d3NoBtn').textContent = tr.d3No;
             if (modal) modal.classList.remove('hidden');
         }
 
         function confirm3D2N() {
             state.duration = '3D2N';
             state.d3Confirmed = true;
-            const modal = document.getElementById('d3WarningModal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('d3WarningModal').classList.add('hidden');
             render();
         }
 
@@ -2138,15 +2149,11 @@
             state.duration = '';
             state.d3Confirmed = false;
             state.step = 5;
-            const modal = document.getElementById('d3WarningModal');
-            if (modal) modal.classList.add('hidden');
+            document.getElementById('d3WarningModal').classList.add('hidden');
             render();
         }
 
-        function setOccasion(val) {
-            state.occasion = val;
-            render();
-        }
+        function setOccasion(val) { state.occasion = val; render(); }
 
         function updateOccasionOther(val) {
             state.occasionOther = val;
@@ -2160,15 +2167,8 @@
             }
         }
 
-        function setSurpriseChoice(val) {
-            state.wantsSurprise = val;
-            render();
-        }
-
-        function setDestTab(tab) {
-            state.destTab = tab;
-            render();
-        }
+        function setSurpriseChoice(val) { state.wantsSurprise = val; render(); }
+        function setDestTab(tab) { state.destTab = tab; render(); }
 
         function setAirlineTier(tier) {
             state.airlineTier = tier;
@@ -2178,71 +2178,30 @@
 
         function toggleAirline(name) {
             const idx = state.preferredAirlines.indexOf(name);
-            if (idx >= 0) {
-                state.preferredAirlines.splice(idx, 1);
-            } else {
-                state.preferredAirlines.push(name);
-            }
+            if (idx >= 0) state.preferredAirlines.splice(idx, 1);
+            else state.preferredAirlines.push(name);
             render();
         }
 
-        function setPreferredAirport(ap) {
-            state.preferredAirport = ap;
-            render();
-        }
+        function setPreferredAirport(ap) { state.preferredAirport = ap; render(); }
+        function setClarkOkay(val) { state.clarkOkay = val; render(); }
 
-        function setClarkOkay(val) {
-            state.clarkOkay = val;
-            render();
-        }
-
-        // Subtle Flag Background CSS for Step 8 Local & International Destination Cards
         function getFlagBackdropStyle(flagCode) {
-            if (flagCode === 'ph') {
-                return 'background: linear-gradient(180deg, rgba(0,56,168,0.11) 0%, rgba(0,56,168,0.11) 50%, rgba(206,17,38,0.10) 50%, rgba(206,17,38,0.10) 100%);';
-            }
-            if (flagCode === 'tw') {
-                return 'background: radial-gradient(circle at 18% 28%, rgba(0,0,149,0.20) 0%, rgba(0,0,149,0.20) 24%, transparent 25%), linear-gradient(135deg, rgba(254,0,0,0.13) 0%, rgba(254,0,0,0.08) 100%);';
-            }
-            if (flagCode === 'vn') {
-                return 'background: radial-gradient(circle at 85% 50%, rgba(255,255,0,0.26) 0%, rgba(255,255,0,0.12) 22%, transparent 35%), linear-gradient(135deg, rgba(218,37,29,0.14) 0%, rgba(218,37,29,0.08) 100%);';
-            }
-            if (flagCode === 'th') {
-                return 'background: linear-gradient(180deg, rgba(165,25,49,0.13) 0%, rgba(255,255,255,0.92) 22%, rgba(45,42,74,0.16) 40%, rgba(45,42,74,0.16) 60%, rgba(255,255,255,0.92) 78%, rgba(165,25,49,0.13) 100%);';
-            }
-            if (flagCode === 'sg') {
-                return 'background: linear-gradient(180deg, rgba(239,51,64,0.14) 0%, rgba(239,51,64,0.14) 50%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.95) 100%);';
-            }
-            if (flagCode === 'sg_my') {
-                return 'background: linear-gradient(115deg, rgba(239,51,64,0.14) 0%, rgba(255,255,255,0.92) 48%, rgba(1,0,102,0.15) 52%, rgba(255,204,0,0.18) 100%);';
-            }
-            if (flagCode === 'hk') {
-                return 'background: radial-gradient(circle at 82% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 18%, transparent 28%), linear-gradient(135deg, rgba(222,41,16,0.14) 0%, rgba(222,41,16,0.08) 100%);';
-            }
-            if (flagCode === 'hk_mo') {
-                return 'background: linear-gradient(115deg, rgba(222,41,16,0.14) 0%, rgba(222,41,16,0.08) 48%, rgba(0,120,94,0.15) 52%, rgba(0,120,94,0.09) 100%);';
-            }
-            if (flagCode === 'mo') {
-                return 'background: radial-gradient(circle at 82% 50%, rgba(255,222,0,0.24) 0%, transparent 28%), linear-gradient(135deg, rgba(0,120,94,0.15) 0%, rgba(0,120,94,0.08) 100%);';
-            }
-            if (flagCode === 'id') {
-                return 'background: linear-gradient(180deg, rgba(206,17,38,0.14) 0%, rgba(206,17,38,0.14) 50%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.95) 100%);';
-            }
+            if (flagCode === 'ph') return 'background: linear-gradient(180deg, rgba(0,56,168,0.11) 0%, rgba(0,56,168,0.11) 50%, rgba(206,17,38,0.10) 50%, rgba(206,17,38,0.10) 100%);';
+            if (flagCode === 'tw') return 'background: radial-gradient(circle at 18% 28%, rgba(0,0,149,0.20) 0%, rgba(0,0,149,0.20) 24%, transparent 25%), linear-gradient(135deg, rgba(254,0,0,0.13) 0%, rgba(254,0,0,0.08) 100%);';
+            if (flagCode === 'vn') return 'background: radial-gradient(circle at 85% 50%, rgba(255,255,0,0.26) 0%, rgba(255,255,0,0.12) 22%, transparent 35%), linear-gradient(135deg, rgba(218,37,29,0.14) 0%, rgba(218,37,29,0.08) 100%);';
+            if (flagCode === 'th') return 'background: linear-gradient(180deg, rgba(165,25,49,0.13) 0%, rgba(255,255,255,0.92) 22%, rgba(45,42,74,0.16) 40%, rgba(45,42,74,0.16) 60%, rgba(255,255,255,0.92) 78%, rgba(165,25,49,0.13) 100%);';
+            if (flagCode === 'sg') return 'background: linear-gradient(180deg, rgba(239,51,64,0.14) 0%, rgba(239,51,64,0.14) 50%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.95) 100%);';
+            if (flagCode === 'sg_my') return 'background: linear-gradient(115deg, rgba(239,51,64,0.14) 0%, rgba(255,255,255,0.92) 48%, rgba(1,0,102,0.15) 52%, rgba(255,204,0,0.18) 100%);';
+            if (flagCode === 'hk') return 'background: radial-gradient(circle at 82% 50%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.4) 18%, transparent 28%), linear-gradient(135deg, rgba(222,41,16,0.14) 0%, rgba(222,41,16,0.08) 100%);';
+            if (flagCode === 'hk_mo') return 'background: linear-gradient(115deg, rgba(222,41,16,0.14) 0%, rgba(222,41,16,0.08) 48%, rgba(0,120,94,0.15) 52%, rgba(0,120,94,0.09) 100%);';
+            if (flagCode === 'mo') return 'background: radial-gradient(circle at 82% 50%, rgba(255,222,0,0.24) 0%, transparent 28%), linear-gradient(135deg, rgba(0,120,94,0.15) 0%, rgba(0,120,94,0.08) 100%);';
+            if (flagCode === 'id') return 'background: linear-gradient(180deg, rgba(206,17,38,0.14) 0%, rgba(206,17,38,0.14) 50%, rgba(255,255,255,0.95) 50%, rgba(255,255,255,0.95) 100%);';
             return '';
         }
 
         function getFlagEmoji(flagCode) {
-            const map = {
-                tw: '🇹🇼',
-                vn: '🇻🇳',
-                th: '🇹🇭',
-                sg: '🇸🇬',
-                sg_my: '🇸🇬🇲🇾',
-                hk: '🇭🇰',
-                hk_mo: '🇭🇰🇲🇴',
-                mo: '🇲🇴',
-                id: '🇮🇩'
-            };
+            const map = { tw: '🇹🇼', vn: '🇻🇳', th: '🇹🇭', sg: '🇸🇬', sg_my: '🇸🇬🇲🇾', hk: '🇭🇰', hk_mo: '🇭🇰🇲🇴', mo: '🇲🇴', id: '🇮🇩' };
             return map[flagCode] || '🌏';
         }
 
@@ -2258,29 +2217,19 @@
         }
 
         function canGoNext() {
-            if (state.step === 2) {
-                return (state.adults + state.seniors + state.teens + state.children) === state.totalPax;
-            }
-            if (state.step === 4) {
-                return isRoomAssignmentComplete();
-            }
+            if (state.step === 2) return (state.adults + state.seniors + state.teens + state.children) === state.totalPax;
+            if (state.step === 4) return isRoomAssignmentComplete();
             if (state.step === 5) {
                 if (!state.duration) return false;
                 if (state.duration === '3D2N' && !state.d3Confirmed) return false;
                 return true;
             }
             if (state.step === 6) {
-                if (state.occasion === 'others') {
-                    return state.occasionOther.trim().length > 0;
-                }
+                if (state.occasion === 'others') return state.occasionOther.trim().length > 0;
                 return Boolean(state.occasion);
             }
-            if (state.step === 8) {
-                return Boolean(state.destination);
-            }
-            if (state.step === 9) {
-                return state.preferredAirlines.length > 0 && Boolean(state.preferredAirport);
-            }
+            if (state.step === 8) return Boolean(state.destination);
+            if (state.step === 9) return state.preferredAirlines.length > 0 && Boolean(state.preferredAirport);
             return true;
         }
 
@@ -2293,12 +2242,8 @@
                 triggerWildlifeTransition();
                 sfxJeepStep();
                 state.step = steps[idx + 1];
-                if (state.step === steps[steps.length - 1]) {
-                    sfxFinishLine();
-                }
-                if (state.step === 4) {
-                    ensureRoomSetupArray();
-                }
+                if (state.step === steps[steps.length - 1]) sfxFinishLine();
+                if (state.step === 4) ensureRoomSetupArray();
                 render();
             }
         }
@@ -2356,11 +2301,7 @@
         }
 
         function buildBatokStampSummary() {
-            const marks = [];
-            marks.push(`${state.totalPax} Pax`);
-            marks.push(`${state.rooms} Rm`);
-            marks.push(state.duration || '4D3N');
-            marks.push(state.budget);
+            const marks = [`${state.totalPax} Pax`, `${state.rooms} Rm`, state.duration || '4D3N', state.budget];
             if (state.destination) marks.push(state.destination.split(' - ')[0]);
             return marks.join(' · ');
         }
@@ -2368,12 +2309,9 @@
         function openReceiptModal() {
             if (!allTermsChecked()) return;
             const modal = document.getElementById('receiptModal');
-            const body = document.getElementById('receiptBody');
-            const status = document.getElementById('modalCopyStatus');
-            const stampLine = document.getElementById('batokStampLine');
-            if (stampLine) stampLine.textContent = buildBatokStampSummary();
-            if (body) body.textContent = buildSummaryText();
-            if (status) status.textContent = '';
+            document.getElementById('batokStampLine').textContent = buildBatokStampSummary();
+            document.getElementById('receiptBody').textContent = buildSummaryText();
+            document.getElementById('modalCopyStatus').textContent = '';
             if (modal) {
                 modal.classList.remove('hidden');
                 sfxReceiptPrint();
@@ -2414,21 +2352,18 @@
                 honeymoon: 'Romantic Staycation (Perfect for Honeymooners)'
             };
             const hotelLabel = hotelMap[state.hotelPref] || hotelMap.standard;
-
             const scopeLabel = state.destTab === 'intl' ? 'International' : 'Local (Philippines)';
             const accessLabel = state.accessType === 'friend'
                 ? `Direct Friend${state.referrerName.trim() ? ` (${state.referrerName.trim()})` : ''}`
                 : `Referred by ${state.referrerName.trim()}`;
-
             const surpriseLabel = state.wantsSurprise === 'yes'
                 ? `YES${state.surpriseNotes.trim() ? ` (${state.surpriseNotes.trim()})` : ' (Cake / Dinner Date / Special Setup)'}`
                 : 'No';
-
             const flightTierLabel = state.airlineTier === 'budget' ? 'Budget Airlines OK' : 'Full-Service Airlines Only';
 
             return [
                 '================================',
-                '      ALVIR\'S TRIP PLANNER',
+                "      ALVIR'S TRIP PLANNER",
                 '================================',
                 `Access    : ${accessLabel}`,
                 `Total Pax : ${state.totalPax}`,
@@ -2470,20 +2405,12 @@
             const isFinal = currentIdx === steps.length - 1;
             const pct = Math.round(((currentIdx + 1) / steps.length) * 100);
 
-            const fill = document.getElementById('routeProgressFill');
-            const mover = document.getElementById('jeepneyMover');
-            const pctText = document.getElementById('routePercentText');
-            const celeb = document.getElementById('finishCelebration');
+            document.getElementById('routeProgressFill').style.width = `${pct}%`;
+            document.getElementById('jeepneyMover').style.left = `${Math.min(80, Math.max(8, pct * 0.80))}%`;
+            document.getElementById('routePercentText').textContent = `${pct}%`;
+            document.getElementById('finishCelebration').classList.toggle('hidden', !isFinal);
 
-            if (fill) fill.style.width = `${pct}%`;
-            if (mover) mover.style.left = `${Math.min(80, Math.max(8, pct * 0.80))}%`;
-            if (pctText) pctText.textContent = `${pct}%`;
-            if (celeb) {
-                celeb.classList.toggle('hidden', !isFinal);
-            }
-
-            const strip = document.getElementById('stepStrip');
-            strip.innerHTML = steps.map(s => {
+            document.getElementById('stepStrip').innerHTML = steps.map(s => {
                 const active = s === state.step;
                 const done = steps.indexOf(s) < currentIdx;
                 return `
@@ -2601,7 +2528,7 @@
                         </div>
 
                         <div class="mt-3 p-3 rounded-2xl border text-xs font-bold ${allAssigned ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-slate-900'}">
-                            <div class="mb-1.5 font-extrabold">${allAssigned ? '✓ Kumpleto na ang room assignment!' : tr.s4Guide}</div>
+                            <div class="mb-1.5 font-extrabold">${allAssigned ? '✓ Room assignment complete!' : tr.s4Guide}</div>
                             <div class="flex flex-wrap gap-2">
                                 <span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200">${tr.remaining}:</span>
                                 <span class="px-2 py-0.5 rounded-lg ${remAdults > 0 ? 'bg-phBlue text-white' : 'bg-white text-slate-500 border border-slate-200'}">${remAdults} Adults</span>
@@ -2667,7 +2594,6 @@
                 `;
             }
 
-            // Step 6: Occasion + Surprise Banner Offer
             if (state.step === 6) {
                 const occasions = [
                     { id: 'birthday', label: tr.occBday, icon: '🎂' },
@@ -2707,7 +2633,6 @@
                             </div>
                         ` : ''}
 
-                        <!-- Surprise Setup Banner Before Proceeding -->
                         <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50/60 to-blue-50 border-2 border-phYellow shadow-2xs space-y-2.5">
                             <div class="flex items-start gap-2.5">
                                 <span class="text-2xl">🎁</span>
@@ -2742,7 +2667,6 @@
                 `;
             }
 
-            // Step 7: Budget range per pax (every ₱1,000, "(Every 2000)" removed)
             if (state.step === 7) {
                 return `
                     <div>
@@ -2762,7 +2686,6 @@
                 `;
             }
 
-            // Step 8: Local vs International with Light Flag Backgrounds
             if (state.step === 8) {
                 const isIntl = state.destTab === 'intl';
                 return `
@@ -2821,7 +2744,6 @@
                 `;
             }
 
-            // Step 9: Flights & Airport Selection with Airline/Airport Logos + Bulacan Clark Banner
             if (state.step === 9) {
                 const airlinesList = state.airlineTier === 'budget' ? BUDGET_AIRLINES : FULL_SERVICE_AIRLINES;
                 return `
@@ -2831,7 +2753,6 @@
                             <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s9FlightsSub}</p>
                         </div>
 
-                        <!-- Budget vs Full-Service Toggle -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <button type="button" onclick="setAirlineTier('budget')"
                                 class="text-left p-3.5 rounded-2xl border-2 transition ${state.airlineTier === 'budget' ? 'border-phBlue bg-blue-50/75' : 'border-slate-200 bg-white hover:border-phBlue/40'}">
@@ -2846,7 +2767,6 @@
                             </button>
                         </div>
 
-                        <!-- Airline Logos Grid -->
                         <div>
                             <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
                                 Select Preferred Carriers (Tap one or more):
@@ -2869,7 +2789,6 @@
                             </div>
                         </div>
 
-                        <!-- Preferred Airport List with IATA Logos -->
                         <div>
                             <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
                                 Preferred Departure Airport:
@@ -2894,7 +2813,6 @@
                             </div>
                         </div>
 
-                        <!-- Bulacan Owner Clark (CRK) Banner -->
                         <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-phYellow flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             <div class="flex items-start gap-2.5">
                                 <span class="px-2 py-1 rounded-lg bg-phBlue text-phYellow font-mono font-black text-xs shrink-0">CRK</span>
@@ -2917,33 +2835,12 @@
                 `;
             }
 
-            // Step 10: Accommodation Tiers
             if (state.step === 10) {
                 const items = [
-                    {
-                        id: 'budget',
-                        title: 'Budget-Friendly',
-                        note: 'Clean, comfortable private room with private toilet & air-conditioning—best value for money.',
-                        badge: ''
-                    },
-                    {
-                        id: 'standard',
-                        title: 'Standard',
-                        note: 'Well-reviewed mid-range hotels with great amenities, ideal location, and balanced pricing.',
-                        badge: 'Recommended'
-                    },
-                    {
-                        id: 'upscale',
-                        title: 'Boutique & Upscale',
-                        note: 'Elevated resort-style stays, spacious suites, premium pools, and top-tier hospitality without the pretentious tag.',
-                        badge: ''
-                    },
-                    {
-                        id: 'honeymoon',
-                        title: 'Romantic Staycation',
-                        note: 'Perfect for honeymooners—intimate ambiance, scenic views, and couple-friendly perks.',
-                        badge: 'Perfect for Honeymooners'
-                    }
+                    { id: 'budget', title: 'Budget-Friendly', note: 'Clean, comfortable private room with private toilet & air-conditioning—best value for money.', badge: '' },
+                    { id: 'standard', title: 'Standard', note: 'Well-reviewed mid-range hotels with great amenities, ideal location, and balanced pricing.', badge: 'Recommended' },
+                    { id: 'upscale', title: 'Boutique & Upscale', note: 'Elevated resort-style stays, spacious suites, premium pools, and top-tier hospitality without the pretentious tag.', badge: '' },
+                    { id: 'honeymoon', title: 'Romantic Staycation', note: 'Perfect for honeymooners—intimate ambiance, scenic views, and couple-friendly perks.', badge: 'Perfect for Honeymooners' }
                 ];
                 return `
                     <div>
@@ -2970,7 +2867,6 @@
                 `;
             }
 
-            // Step 11: Mandatory Checkmarks Before Summary Pop-Up
             const readySummary = allTermsChecked();
             return `
                 <div>
@@ -2983,29 +2879,26 @@
                     </p>
 
                     <div class="mt-3 space-y-2.5 text-xs text-slate-800">
-                        <!-- Checkmark 1: Weather -->
                         <label class="flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${state.agreeWeather ? 'border-phBlue bg-blue-50/60' : 'border-slate-200 bg-slate-50 hover:border-phBlue/40'}">
                             <input type="checkbox" ${state.agreeWeather ? 'checked' : ''} onchange="toggleTermCheck('agreeWeather', this.checked)" class="w-4 h-4 mt-0.5 accent-phBlue shrink-0">
                             <div>
-                                <div class="font-extrabold text-slate-900">1. Weather & Rainy Season Advisory</div>
+                                <div class="font-extrabold text-slate-900">1. Weather &amp; Rainy Season Advisory</div>
                                 <p class="text-slate-600 mt-0.5 leading-relaxed">
                                     Please remind me if your target dates fall under rainy season (depending on the Philippines or your chosen country). I strongly recommend checking Google for the forecasted weather on your exact travel dates before booking.
                                 </p>
                             </div>
                         </label>
 
-                        <!-- Checkmark 2: Price Match -->
                         <label class="flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${state.agreePriceMatch ? 'border-phBlue bg-blue-50/60' : 'border-slate-200 bg-slate-50 hover:border-phBlue/40'}">
                             <input type="checkbox" ${state.agreePriceMatch ? 'checked' : ''} onchange="toggleTermCheck('agreePriceMatch', this.checked)" class="w-4 h-4 mt-0.5 accent-phBlue shrink-0">
                             <div>
-                                <div class="font-extrabold text-slate-900">2. Lowest-Price Guarantee & Price Match</div>
+                                <div class="font-extrabold text-slate-900">2. Lowest-Price Guarantee &amp; Price Match</div>
                                 <p class="text-slate-600 mt-0.5 leading-relaxed">
                                     I accept price matching! To guarantee that I give you the lowest rate, please send me the exact travel itinerary details you found elsewhere and I will price-match it—and make it even lower if possible.
                                 </p>
                             </div>
                         </label>
 
-                        <!-- Checkmark 3: Downpayment -->
                         <label class="flex items-start gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${state.agreeDownpayment ? 'border-phBlue bg-blue-50/60' : 'border-slate-200 bg-slate-50 hover:border-phBlue/40'}">
                             <input type="checkbox" ${state.agreeDownpayment ? 'checked' : ''} onchange="toggleTermCheck('agreeDownpayment', this.checked)" class="w-4 h-4 mt-0.5 accent-phBlue shrink-0">
                             <div>
