@@ -65,9 +65,43 @@
 
         @keyframes jeepBounce {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-2.5px) rotate(-0.7deg); }
+            50% { transform: translateY(-2.8px) rotate(-0.7deg); }
         }
-        .jeep-bob { animation: jeepBounce 0.95s ease-in-out infinite; }
+        .jeep-bob { animation: jeepBounce 0.85s ease-in-out infinite; }
+
+        @keyframes toploadSway {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            35% { transform: translateY(-2.5px) rotate(-2deg); }
+            70% { transform: translateY(-1.5px) rotate(2deg); }
+        }
+        .topload-passenger { transform-box: fill-box; transform-origin: bottom center; animation: toploadSway 1.1s ease-in-out infinite; }
+
+        @keyframes barkerHop {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(-4deg); }
+            55% { transform: translateY(0px) rotate(3deg); }
+            80% { transform: translateY(-3px) rotate(-2deg); }
+        }
+        .tarsier-barker-anim { transform-box: fill-box; transform-origin: bottom center; animation: barkerHop 1.3s ease-in-out infinite; }
+
+        @keyframes barkerWave {
+            0%, 100% { transform: rotate(0deg); }
+            40% { transform: rotate(-28deg); }
+            75% { transform: rotate(14deg); }
+        }
+        .barker-arm { transform-box: fill-box; transform-origin: 20% 80%; animation: barkerWave 0.65s ease-in-out infinite; }
+
+        @keyframes bubblePop {
+            0%, 100% { transform: scale(1) translateY(0px); }
+            50% { transform: scale(1.04) translateY(-2px); }
+        }
+        .barker-bubble { animation: bubblePop 1.8s ease-in-out infinite; }
+
+        @keyframes exhaustPuff {
+            0% { opacity: 0.85; transform: translate(0, 0) scale(0.5); }
+            100% { opacity: 0; transform: translate(-22px, -8px) scale(1.6); }
+        }
+        .exhaust-smoke { animation: exhaustPuff 0.9s ease-out infinite; }
 
         @keyframes sparklePulse {
             0%, 100% { opacity: 0.15; transform: scale(0.5) rotate(0deg); }
@@ -379,7 +413,7 @@
                     class="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition"
                     aria-label="Toggle Sound Effects">
                     <span id="soundIcon">🔊</span>
-                    <span id="soundLabel">SFX ON</span>
+                    <span id="soundLabel">Jeep SFX ON</span>
                 </button>
 
                 <div class="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-0.5 text-xs font-bold">
@@ -390,78 +424,159 @@
         </div>
     </header>
 
-    <!-- Progress Track with Custom Jeepney & Checkered Finish Line Banner -->
+    <!-- Progress Track with Animated Jeepney Topload + Tarsier Barker + Dynamic Destination Signboard & Finish Line -->
     <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-4">
-        <div class="premium-card rounded-2xl p-3.5 sm:px-5 relative overflow-hidden">
-            <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-1.5">
-                <span class="signboard-title text-sm text-phBlue">Trip Route Progress</span>
-                <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">9%</span>
+        <div class="premium-card rounded-2xl p-3.5 sm:px-5 relative overflow-visible">
+            <!-- Top Row: Dynamic Jeepney Signboard + Tarsier Barker Speech Bubble -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-1 rounded-lg bg-phYellow border-2 border-slate-900 signboard-title text-xs sm:text-sm text-slate-950 shadow-2xs tracking-wide" id="jeepSignboardBadge">
+                        ★ BYAHENG PILIPINAS ★
+                    </span>
+                    <div class="barker-bubble inline-flex items-center gap-1.5 px-3 py-1 rounded-2xl bg-phBlue text-white text-[11px] sm:text-xs font-extrabold shadow-xs border border-blue-900">
+                        <span>🐵</span>
+                        <span id="tarsierBarkerText">"Oh punuin n'yo na, lalakad na!"</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="playRandomJeepHorn()" title="Busina ng Jeep!"
+                        class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-phRed font-extrabold text-[11px] transition">
+                        📯 Busina
+                    </button>
+                    <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">9%</span>
+                </div>
             </div>
 
-            <div class="relative h-14 flex items-center mb-2">
-                <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden pr-24">
+            <!-- Road Track + Animated Topload Jeepney + Destination Finish Line (No Airport) -->
+            <div class="relative h-24 sm:h-28 flex items-end pb-2 mb-2 mt-1">
+                <!-- Roadway Base Line -->
+                <div class="w-full h-3.5 rounded-full bg-slate-800 border border-slate-950 overflow-hidden pr-28 relative shadow-inner">
                     <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 9%"></div>
                 </div>
 
-                <!-- Black & White Checkered Finish Line Banner -->
-                <div id="finishFlag" class="absolute right-0 top-1/2 -translate-y-1/2 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1 shadow-xs z-10">
+                <!-- Destination Finish Line Banner (Mismong Destination Name, Walang Airport) -->
+                <div id="finishFlag" class="absolute right-0 bottom-0.5 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 shadow-sm z-10 max-w-[165px] sm:max-w-[220px]">
                     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 rounded-xs border border-slate-900">
                         <rect width="6" height="6" x="0" y="0" fill="#0F172A"/><rect width="6" height="6" x="6" y="0" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="0" fill="#0F172A"/><rect width="6" height="6" x="18" y="0" fill="#FFFFFF"/>
                         <rect width="6" height="6" x="0" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="6" fill="#0F172A"/><rect width="6" height="6" x="12" y="6" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="6" fill="#0F172A"/>
                         <rect width="6" height="6" x="0" y="12" fill="#0F172A"/><rect width="6" height="6" x="6" y="12" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="12" fill="#0F172A"/><rect width="6" height="6" x="18" y="12" fill="#FFFFFF"/>
                         <rect width="6" height="6" x="0" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="6" y="18" fill="#0F172A"/><rect width="6" height="6" x="12" y="18" fill="#FFFFFF"/><rect width="6" height="6" x="18" y="18" fill="#0F172A"/>
                     </svg>
-                    <span class="signboard-title text-[11px] sm:text-xs text-slate-950 leading-none">
-                        Finish Line
+                    <span id="finishDestinationLabel" class="signboard-title text-[11px] sm:text-xs text-slate-950 leading-tight truncate">
+                        Pilipinas
                     </span>
                 </div>
 
-                <!-- Moving Jeepney -->
-                <div id="jeepneyMover" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-500 ease-out z-20 jeep-bob" style="left: 9%;">
-                    <svg viewBox="0 0 180 112" class="w-20 sm:w-24 h-12 sm:h-14 drop-shadow-md">
-                        <line x1="25" y1="12" x2="25" y2="34" stroke="#0F172A" stroke-width="2.2"/>
-                        <rect x="7" y="12" width="18" height="6" fill="#0038A8" stroke="#0F172A" stroke-width="1"/>
-                        <rect x="7" y="18" width="18" height="6" fill="#CE1126" stroke="#0F172A" stroke-width="1"/>
-                        <polygon points="25,12 16,18 25,24" fill="#FFFFFF"/>
-                        <circle cx="22" cy="18" r="1.4" fill="#FCD116"/>
+                <!-- Moving Jeepney with Cute Philippine Animals on Topload + Tarsier Barker Hanging at Rear Estribo -->
+                <div id="jeepneyMover" onclick="playRandomJeepHorn()" title="Click for Jeepney Busina!"
+                    class="cursor-pointer absolute bottom-0 -translate-x-1/2 transition-all duration-500 ease-out z-20 jeep-bob" style="left: 11%;">
+                    <svg viewBox="0 0 230 145" class="w-32 sm:w-40 h-20 sm:h-24 drop-shadow-md overflow-visible">
+                        <!-- Exhaust Smoke Puffs -->
+                        <circle class="exhaust-smoke" cx="28" cy="116" r="4.5" fill="#CBD5E1"/>
+                        <circle class="exhaust-smoke" style="animation-delay:0.45s" cx="22" cy="118" r="3.5" fill="#E2E8F0"/>
 
-                        <rect x="34" y="19" width="84" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
-                        <line x1="52" y1="19" x2="52" y2="28" stroke="#0F172A" stroke-width="2"/>
-                        <line x1="74" y1="19" x2="74" y2="28" stroke="#0F172A" stroke-width="2"/>
-                        <line x1="96" y1="19" x2="96" y2="28" stroke="#0F172A" stroke-width="2"/>
+                        <!-- TARSIER BARKER HANGING ON REAR ESTRIBO (LEFT SIDE OF JEEP) -->
+                        <g class="tarsier-barker-anim">
+                            <!-- Rear Estribo Step -->
+                            <rect x="26" y="108" width="16" height="4" rx="1.5" fill="#475569" stroke="#0F172A" stroke-width="1.3"/>
+                            <!-- Tarsier Body -->
+                            <ellipse cx="32" cy="96" rx="8" ry="11" fill="#8B6444" stroke="#291A10" stroke-width="1.5"/>
+                            <!-- Tarsier Left Arm Holding Jeepney Grab Bar -->
+                            <path d="M38,90 L48,84" stroke="#6E4E34" stroke-width="3.2" stroke-linecap="round"/>
+                            <!-- Tarsier Right Arm Waving / Calling Passengers -->
+                            <g class="barker-arm">
+                                <path d="M26,90 Q14,80 18,68" stroke="#8B6444" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                                <circle cx="18" cy="67" r="2.5" fill="#A17A56"/>
+                            </g>
+                            <!-- Tarsier Head & Big Eyes -->
+                            <circle cx="30" cy="79" r="10.5" fill="#A17A56" stroke="#291A10" stroke-width="1.5"/>
+                            <circle cx="26" cy="78" r="3.8" fill="#FDE68A" stroke="#0F172A" stroke-width="1"/>
+                            <circle cx="26" cy="78" r="2" fill="#0F172A"/>
+                            <circle cx="34" cy="78" r="3.8" fill="#FDE68A" stroke="#0F172A" stroke-width="1"/>
+                            <circle cx="34" cy="78" r="2" fill="#0F172A"/>
+                            <!-- Open Calling Mouth -->
+                            <ellipse cx="30" cy="84" rx="2.5" ry="2" fill="#CE1126"/>
+                        </g>
 
-                        <path d="M23,36 Q24,28 36,28 L116,28 Q128,28 130,36 Z" fill="#99CC00" stroke="#0F172A" stroke-width="2.2"/>
-                        <rect x="23" y="34" width="107" height="3.5" fill="#FCD116"/>
-                        <rect x="22" y="37.5" width="109" height="4.5" fill="#F00068" stroke="#0F172A" stroke-width="1.8"/>
+                        <!-- TOPLOAD PASSENGERS (CUTE PHILIPPINE ANIMALS ON THE ROOF RACK!) -->
+                        <!-- 1. Cute Pawikan (Sea Turtle) on Left Topload -->
+                        <g class="topload-passenger" style="animation-delay:0.1s">
+                            <ellipse cx="70" cy="34" rx="11" ry="8" fill="#1F594B" stroke="#091C17" stroke-width="1.5"/>
+                            <circle cx="62" cy="28" r="5" fill="#2A7461" stroke="#091C17" stroke-width="1.3"/>
+                            <circle cx="60" cy="27" r="1.2" fill="#0F172A"/>
+                        </g>
 
-                        <rect x="28" y="42" width="98" height="24" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
-                        <rect x="28" y="42" width="5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-                        <rect x="57" y="42" width="4.5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-                        <rect x="89" y="42" width="4.5" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
-                        <rect x="121" y="42" width="6" height="24" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                        <!-- 2. Cute Philippine Eagle (Haribon) in Center Topload -->
+                        <g class="topload-passenger" style="animation-delay:0.35s">
+                            <ellipse cx="98" cy="31" rx="8" ry="10" fill="#5C3A21" stroke="#29170B" stroke-width="1.5"/>
+                            <circle cx="98" cy="20" r="6.5" fill="#FEF3C7" stroke="#92400E" stroke-width="1.3"/>
+                            <path d="M93,14 L96,10 L98,14 L100,10 L103,14" fill="#D97706" stroke="#451A03" stroke-width="1"/>
+                            <polygon points="103,20 108,22 103,24" fill="#FACC15" stroke="#713F12" stroke-width="1"/>
+                            <circle cx="100" cy="19" r="1.2" fill="#0F172A"/>
+                        </g>
 
-                        <path d="M21,64 L127,64 L127,54 L162,58 Q169,60 169,68 L169,86 L21,86 Z" fill="#F00068" stroke="#0F172A" stroke-width="2.3"/>
+                        <!-- 3. Cute Carabao / Tamaraw with Horns on Right Topload -->
+                        <g class="topload-passenger" style="animation-delay:0.6s">
+                            <rect x="118" y="21" width="16" height="16" rx="6" fill="#1E293B" stroke="#0F172A" stroke-width="1.5"/>
+                            <path d="M119,22 Q111,13 114,25" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M133,22 Q141,13 138,25" fill="none" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+                            <circle cx="123" cy="27" r="1.3" fill="#FFFFFF"/>
+                            <circle cx="130" cy="27" r="1.3" fill="#FFFFFF"/>
+                            <ellipse cx="126.5" cy="32" rx="4.5" ry="2.5" fill="#475569"/>
+                        </g>
 
-                        <rect x="25" y="65" width="84" height="10" rx="2" fill="#FCD116" stroke="#0F172A" stroke-width="1.6"/>
-                        <text x="67" y="72.5" text-anchor="middle" font-family="serif" font-weight="bold" font-size="7.5" fill="#0F172A">★ PHILIPPINES ★</text>
+                        <!-- Philippine Flag Pole at Rear Roof -->
+                        <line x1="48" y1="16" x2="48" y2="48" stroke="#0F172A" stroke-width="2.2"/>
+                        <rect x="30" y="16" width="18" height="6" fill="#0038A8" stroke="#0F172A" stroke-width="1"/>
+                        <rect x="30" y="22" width="18" height="6" fill="#CE1126" stroke="#0F172A" stroke-width="1"/>
+                        <polygon points="48,16 39,22 48,28" fill="#FFFFFF"/>
+                        <circle cx="45" cy="22" r="1.4" fill="#FCD116"/>
 
-                        <rect x="25" y="76" width="84" height="5" fill="#99CC00"/>
-                        <rect x="25" y="81" width="142" height="5" fill="#0EA5E9"/>
-                        <polygon points="129,58 164,61 164,67 129,65" fill="#0EA5E9" stroke="#0F172A" stroke-width="1.4"/>
+                        <!-- Roof Luggage Rack -->
+                        <rect x="56" y="36" width="88" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
+                        <line x1="74" y1="36" x2="74" y2="45" stroke="#0F172A" stroke-width="2"/>
+                        <line x1="98" y1="36" x2="98" y2="45" stroke="#0F172A" stroke-width="2"/>
+                        <line x1="122" y1="36" x2="122" y2="45" stroke="#0F172A" stroke-width="2"/>
 
-                        <ellipse cx="166" cy="69" rx="3.5" ry="5.5" fill="#99CC00" stroke="#0F172A" stroke-width="1.8"/>
-                        <rect x="18" y="86" width="153" height="6" rx="2" fill="#99CC00" stroke="#0F172A" stroke-width="2"/>
+                        <!-- Jeepney Roof & Colorful Stripes -->
+                        <path d="M45,53 Q46,45 58,45 L142,45 Q154,45 156,53 Z" fill="#99CC00" stroke="#0F172A" stroke-width="2.2"/>
+                        <rect x="45" y="51" width="111" height="3.5" fill="#FCD116"/>
+                        <rect x="44" y="54.5" width="113" height="4.5" fill="#F00068" stroke="#0F172A" stroke-width="1.8"/>
 
-                        <path d="M38,87 Q62,67 86,87 Z" fill="#F00068" stroke="#FCD116" stroke-width="2"/>
-                        <path d="M38,87 Q62,67 86,87" fill="none" stroke="#0F172A" stroke-width="2"/>
+                        <!-- Passenger Windows -->
+                        <rect x="50" y="59" width="102" height="25" fill="#F8FAFC" stroke="#0F172A" stroke-width="2"/>
+                        <rect x="50" y="59" width="5" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                        <rect x="81" y="59" width="4.5" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                        <rect x="115" y="59" width="4.5" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
+                        <rect x="147" y="59" width="6" height="25" fill="#F00068" stroke="#0F172A" stroke-width="1.6"/>
 
-                        <circle cx="62" cy="91" r="14" fill="#0F172A"/>
-                        <circle cx="62" cy="91" r="6.5" fill="#E2E8F0"/>
-                        <circle cx="62" cy="91" r="2" fill="#0F172A"/>
+                        <!-- Main Jeepney Body & Hood -->
+                        <path d="M43,83 L153,83 L153,72 L192,76 Q200,78 200,87 L200,107 L43,107 Z" fill="#F00068" stroke="#0F172A" stroke-width="2.3"/>
 
-                        <circle cx="144" cy="91" r="14" fill="#0F172A"/>
-                        <circle cx="144" cy="91" r="6.5" fill="#E2E8F0"/>
-                        <circle cx="144" cy="91" r="2" fill="#0F172A"/>
+                        <!-- DYNAMIC KARATULA / SIGNBOARD ON JEEPNEY BODY -->
+                        <rect x="47" y="84" width="96" height="12" rx="2.5" fill="#FCD116" stroke="#0F172A" stroke-width="1.7"/>
+                        <text id="jeepSvgSignboardText" x="95" y="92.5" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="7.2" fill="#0F172A">BYAHENG PILIPINAS</text>
+
+                        <!-- Lower Decorative Stripes & Windshield -->
+                        <rect x="47" y="97" width="96" height="5" fill="#99CC00"/>
+                        <rect x="47" y="102" width="151" height="5" fill="#0EA5E9"/>
+                        <polygon points="155,76 194,79 194,86 155,84" fill="#0EA5E9" stroke="#0F172A" stroke-width="1.4"/>
+
+                        <!-- Headlight & Front Bumper -->
+                        <ellipse cx="197" cy="88" rx="3.5" ry="5.5" fill="#FCD116" stroke="#0F172A" stroke-width="1.8"/>
+                        <rect x="40" y="107" width="162" height="6" rx="2" fill="#99CC00" stroke="#0F172A" stroke-width="2"/>
+
+                        <!-- Fender & Wheels -->
+                        <path d="M62,108 Q86,88 110,108 Z" fill="#F00068" stroke="#FCD116" stroke-width="2"/>
+                        <path d="M62,108 Q86,88 110,108" fill="none" stroke="#0F172A" stroke-width="2"/>
+
+                        <circle cx="86" cy="113" r="14.5" fill="#0F172A"/>
+                        <circle cx="86" cy="113" r="6.8" fill="#E2E8F0"/>
+                        <circle cx="86" cy="113" r="2.2" fill="#0F172A"/>
+
+                        <circle cx="172" cy="113" r="14.5" fill="#0F172A"/>
+                        <circle cx="172" cy="113" r="6.8" fill="#E2E8F0"/>
+                        <circle cx="172" cy="113" r="2.2" fill="#0F172A"/>
                     </svg>
                 </div>
 
@@ -517,7 +632,7 @@
                 </div>
             </section>
 
-            <!-- Right Column: Interactive Step Card -->
+            <!-- Right Column: Destination-First Interactive Step Card -->
             <section id="stepCard" class="lg:col-span-7 premium-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between"></section>
         </div>
     </main>
@@ -642,7 +757,9 @@
             accessType: 'friend',
             referrerName: '',
             lang: 'en', // English as default language
-            step: 1,
+            step: 1, // Destination-First Flow: Step 1 = Destination, Step 2 = Total Pax, Step 3 = Breakdown, Step 4 = Rooms, Step 5 = Room Setup, Step 6 = Duration, Step 7 = Occasion, Step 8 = Budget, Step 9 = Flights, Step 10 = Hotel, Step 11 = Summary
+            destTab: 'local',
+            destination: '',
             totalPax: 2,
             adults: 2,
             seniors: 0,
@@ -657,8 +774,6 @@
             wantsSurprise: 'no',
             surpriseNotes: '',
             budget: '₱5,000 - ₱6,000',
-            destTab: 'local',
-            destination: '',
             airlineTier: 'budget',
             preferredAirlines: ['Cebu Pacific'],
             preferredAirport: 'Clark International Airport (CRK)',
@@ -678,7 +793,7 @@
         let idleWhangOdTimer = null;
         let audioCtx = null;
 
-        // YouTube IFrame Background Music Player (Piliin Mo Ang Pilipinas Beat - 8zfwIjFB6fc)
+        // YouTube IFrame Background Music Player (Piliin Mo Ang Pilipinas Instrumental - 8zfwIjFB6fc)
         let ytPlayer = null;
         let ytReady = false;
 
@@ -763,7 +878,7 @@
             }
         }
 
-        // 9 Philippine Wildlife Animals (Includes Dugong, Thresher Shark & Bayawak + Salute -> Samba -> Watch Me Nae Nae, Zero Text)
+        // 9 Philippine Wildlife Animals
         const INITIAL_ANIMALS = ['dugong', 'thresher', 'bayawak', 'turtle', 'carabao', 'eagle', 'tarsier', 'tamaraw', 'whaleshark'];
         const ALL_ANIMALS = ['dugong', 'thresher', 'bayawak', 'turtle', 'carabao', 'eagle', 'tarsier', 'tamaraw', 'whaleshark'];
         let nextClickCounter = 0;
@@ -883,25 +998,29 @@
 
         const I18N = {
             tl: {
-                steps: ['1. Ilan Lahat', '2. Klasipikasyon', '3. Kwarto', '4. Room Setup', '5. Tagal', '6. Okasyon', '7. Budget', '8. Destinasyon', '9. Flights', '10. Hotel', '11. Buod'],
-                s1Title: '1. Ilan lahat ang babyahe?',
-                s1Sub: 'Overall headcount kasama ang bata, teens, adults, at seniors.',
-                s2Title: '2. Klasipikasyon ng mga babyahe',
-                s2Sub: 'Dapat eksaktong mag-match sa sinelect mo sa Step 1 (',
-                s2Mismatch: 'Hindi pa tugma sa Step 1! Kailangang eksakto ang kabuuan.',
+                steps: ['1. Destinasyon', '2. Ilan Lahat', '3. Klasipikasyon', '4. Kwarto', '5. Room Setup', '6. Tagal', '7. Okasyon', '8. Budget', '9. Flights', '10. Hotel', '11. Buod'],
+                destFirstTitle: '1. Saan ang byahe natin? (Local o International)',
+                destFirstSub: 'Pumili muna ng lugar—mag-u-update agad ang karatula ng jeep at finish line mo!',
+                destLocalBtn: 'Local (Philippines)',
+                destIntlBtn: 'International',
+                paxTitle: '2. Ilan lahat ang babyahe?',
+                paxSub: 'Overall headcount kasama ang bata, teens, adults, at seniors.',
+                classTitle: '3. Klasipikasyon ng mga babyahe',
+                classSub: 'Dapat eksaktong mag-match sa sinelect mo sa Step 2 (',
+                classMismatch: 'Hindi pa tugma sa Step 2! Kailangang eksakto ang kabuuan.',
                 adults: 'Adults (18–59)',
                 seniors: 'Seniors (60+)',
                 teens: 'Teens (13–17)',
                 children: 'Children / Infant (12 & below)',
-                s3Title: '3. Ilan ang kwartong kailangan?',
-                s3Sub: 'Kapag more than 3 pax, minimum of 1 room o pwedeng 2+ rooms.',
-                s4Title: '4. Room Arrangement Setup',
-                s4Sub: 'I-click ang + sa bawat kwarto para i-assign kung sino ang magkakasama (Default: 0).',
-                s4Guide: 'I-assign lahat ng Adults, Seniors, Teens, at Children/Infant sa mga kwarto bago mag-Next.',
+                roomsTitle: '4. Ilan ang kwartong kailangan?',
+                roomsSub: 'Kapag more than 3 pax, minimum of 1 room o pwedeng 2+ rooms.',
+                setupTitle: '5. Room Arrangement Setup',
+                setupSub: 'I-click ang + sa bawat kwarto para i-assign kung sino ang magkakasama (Default: 0).',
+                setupGuide: 'I-assign lahat ng Adults, Seniors, Teens, at Children/Infant sa mga kwarto bago mag-Next.',
                 clearRooms: 'I-reset sa 0',
                 autoArrange: 'Auto-Assign',
                 remaining: 'Kailangan pang i-assign',
-                s5Title: '5. Gaano kayo katagal magbyahe?',
+                durTitle: '6. Gaano kayo katagal magbyahe?',
                 d3Note: 'Recommended lang ito kung maganda ang flight timing—umaga alis at gabi uwi para sulit.',
                 d3WarnBody: '3D2N is recommended only when flight timing is ideal—morning departure and evening return flight to maximize your itinerary.',
                 d3PriceWarn: 'Paalala sa Presyo: Malaki ang chances na mahal at expect high prices kapag morning ang alis at gabi ang uwi, lalo na papuntang Boracay.',
@@ -909,25 +1028,20 @@
                 d3Yes: 'Oo, okay lang sa akin',
                 d3No: 'Hindi, balik sa options',
                 d4Badge: 'Most Recommended Anywhere',
-                s6OccasionTitle: "6. May sine-celebrate ba kayo sa trip na 'to?",
-                s6OccasionSub: 'Pumili ng okasyon para ma-customize natin ang vibe at itinerary.',
+                occTitle: "7. May sine-celebrate ba kayo sa trip na 'to?",
+                occSub: 'Pumili ng okasyon para ma-customize natin ang vibe at itinerary.',
                 occBday: 'Birthday',
                 occAnniv: 'Anniversary',
                 occHoneymoon: 'Honeymoon',
                 occFamily: 'Family Trip',
                 occOthers: 'Others (Please specify)',
                 occPlaceholder: 'I-type dito ang okasyon (hal. Barkada Trip, Graduation, Company Outing)...',
-                s7BudgetTitle: '7. Budget range per pax',
-                s8DestTitle: '8. Local o International ba ang byahe?',
-                s8DestSub: 'Pumili muna sa Local (Philippines) o International destinations.',
-                destLocalBtn: 'Local (Philippines)',
-                destIntlBtn: 'International',
-                s9FlightsTitle: '9. Flight Preference & Preferred Airport',
-                s9FlightsSub: 'Piliin kung okay kayo sa budget airlines o mas gusto ninyo ng full-service carriers.',
-                s10HotelTitle: '10. Preferred Accommodation',
-                s10Std: 'Minimum standard: Private room, private toilet, at air-conditioned.',
-                s11SummaryTitle: '11. Important Reminders, Terms & Summary',
-                agreeBtn: 'Buksan ang Summary Pop-Up',
+                budgetTitle: '8. Budget range per pax',
+                flightsTitle: '9. Flight Preference & Preferred Airport',
+                flightsSub: 'Piliin kung okay kayo sa budget airlines o mas gusto ninyo ng full-service carriers.',
+                hotelTitle: '10. Preferred Accommodation',
+                hotelStd: 'Minimum standard: Private room, private toilet, at air-conditioned.',
+                summaryTitle: '11. Important Reminders, Terms & Summary',
                 needAgree: 'I-check muna ang lahat ng 3 important reminders sa itaas bago magpatuloy sa summary.',
                 viewReceiptBtn: 'Buksan ang Summary Pop-Up',
                 screenshotTip: 'Screenshot this page and send to Alvir.',
@@ -938,25 +1052,29 @@
                 reset: 'Reset'
             },
             en: {
-                steps: ['1. Total Pax', '2. Breakdown', '3. Rooms', '4. Room Setup', '5. Duration', '6. Occasion', '7. Budget', '8. Destination', '9. Flights', '10. Hotel', '11. Summary'],
-                s1Title: '1. How many travelers in total?',
-                s1Sub: 'Overall count including children, teens, adults, and seniors.',
-                s2Title: '2. Traveler classification',
-                s2Sub: 'Must match your total from Step 1 (',
-                s2Mismatch: 'Does not match Step 1 yet! Total must be exact.',
+                steps: ['1. Destination', '2. Total Pax', '3. Breakdown', '4. Rooms', '5. Room Setup', '6. Duration', '7. Occasion', '8. Budget', '9. Flights', '10. Hotel', '11. Summary'],
+                destFirstTitle: '1. Where are we heading first? (Local or International)',
+                destFirstSub: 'Pick your destination first—your jeepney signboard and finish line update right away!',
+                destLocalBtn: 'Local (Philippines)',
+                destIntlBtn: 'International',
+                paxTitle: '2. How many travelers in total?',
+                paxSub: 'Overall count including children, teens, adults, and seniors.',
+                classTitle: '3. Traveler classification',
+                classSub: 'Must match your total from Step 2 (',
+                classMismatch: 'Does not match Step 2 yet! Total must be exact.',
                 adults: 'Adults (18–59)',
                 seniors: 'Seniors (60+)',
                 teens: 'Teens (13–17)',
                 children: 'Children / Infant (12 & below)',
-                s3Title: '3. How many rooms do you need?',
-                s3Sub: 'For more than 3 pax, minimum of 1 room or 2+ rooms.',
-                s4Title: '4. Room Arrangement Setup',
-                s4Sub: 'Click + in each room to assign who stays together (Starts at 0).',
-                s4Guide: 'Please assign all Adults, Seniors, Teens, and Children/Infant into rooms before clicking Next.',
+                roomsTitle: '4. How many rooms do you need?',
+                roomsSub: 'For more than 3 pax, minimum of 1 room or 2+ rooms.',
+                setupTitle: '5. Room Arrangement Setup',
+                setupSub: 'Click + in each room to assign who stays together (Starts at 0).',
+                setupGuide: 'Please assign all Adults, Seniors, Teens, and Children/Infant into rooms before clicking Next.',
                 clearRooms: 'Reset to 0',
                 autoArrange: 'Auto-Assign',
                 remaining: 'Remaining to assign',
-                s5Title: '5. How long will you travel?',
+                durTitle: '6. How long will you travel?',
                 d3Note: 'Recommended only if flight timing is ideal—morning departure and evening return flight.',
                 d3WarnBody: '3D2N is recommended only when flight timing is ideal—morning departure and evening return flight to maximize your itinerary.',
                 d3PriceWarn: 'Price Alert: Expect higher airfare prices when booking morning departures and evening return flights—especially to Boracay.',
@@ -964,25 +1082,20 @@
                 d3Yes: 'Yes, that is okay with me',
                 d3No: 'No, go back to options',
                 d4Badge: 'Most Recommended Anywhere',
-                s6OccasionTitle: '6. Are you celebrating anything on this trip?',
-                s6OccasionSub: 'Pick an occasion so we can tailor the vibe and itinerary for you.',
+                occTitle: '7. Are you celebrating anything on this trip?',
+                occSub: 'Pick an occasion so we can tailor the vibe and itinerary for you.',
                 occBday: 'Birthday',
                 occAnniv: 'Anniversary',
                 occHoneymoon: 'Honeymoon',
                 occFamily: 'Family Trip',
                 occOthers: 'Others (Please specify)',
                 occPlaceholder: 'Specify your occasion here (e.g., Barkada Trip, Graduation, Reconnect)...',
-                s7BudgetTitle: '7. Budget range per pax',
-                s8DestTitle: '8. Is this a Local or International trip?',
-                s8DestSub: 'Select Local (Philippines) or International first, then pick your destination.',
-                destLocalBtn: 'Local (Philippines)',
-                destIntlBtn: 'International',
-                s9FlightsTitle: '9. Flight Preference & Preferred Airport',
-                s9FlightsSub: 'Choose between budget carriers or full-service airlines, plus your preferred departure airport.',
-                s10HotelTitle: '10. Preferred Accommodation',
-                s10Std: 'Minimum standard: Private room, private toilet, and air-conditioned.',
-                s11SummaryTitle: '11. Important Reminders, Terms & Summary',
-                agreeBtn: 'Open Summary Pop-Up',
+                budgetTitle: '8. Budget range per pax',
+                flightsTitle: '9. Flight Preference & Preferred Airport',
+                flightsSub: 'Choose between budget carriers or full-service airlines, plus your preferred departure airport.',
+                hotelTitle: '10. Preferred Accommodation',
+                hotelStd: 'Minimum standard: Private room, private toilet, and air-conditioned.',
+                summaryTitle: '11. Important Reminders, Terms & Summary',
                 needAgree: 'Please check all 3 important reminders above before viewing your summary.',
                 viewReceiptBtn: 'Open Summary Pop-Up',
                 screenshotTip: 'Screenshot this page and send to Alvir.',
@@ -996,6 +1109,36 @@
 
         function t() {
             return I18N[state.lang];
+        }
+
+        // Helper for Short Destination Name (Used in Dynamic Jeepney Signboard & Finish Line)
+        function getShortDestinationName() {
+            if (!state.destination) {
+                return state.destTab === 'intl' ? 'International' : 'Pilipinas';
+            }
+            const raw = state.destination;
+            if (raw.startsWith('Palawan - Coron, El Nido')) return 'Coron & El Nido';
+            if (raw.startsWith('Palawan - Coron')) return 'Coron, Palawan';
+            if (raw.startsWith('Palawan - El Nido')) return 'El Nido, Palawan';
+            if (raw.startsWith('Palawan - Balabac')) return 'Balabac, Palawan';
+            if (raw.startsWith('Palawan - Puerto Princesa')) return 'Puerto Princesa';
+            if (raw.startsWith('Cebu - South')) return 'South Cebu';
+            if (raw.startsWith('Cebu - North')) return 'North Cebu';
+            if (raw.startsWith('Cebu plus Siquijor')) return 'Cebu & Siquijor';
+            if (raw.startsWith('Iloilo with Guimaras')) return 'Iloilo & Guimaras';
+            if (raw.startsWith('Iloilo Only')) return 'Iloilo';
+            if (raw.startsWith('Camiguin')) return 'Camiguin & Bukidnon';
+            if (raw.startsWith('Taiwan')) return 'Taipei, Taiwan';
+            if (raw.startsWith('Vietnam - Da Nang')) return 'Da Nang & Hoi An';
+            if (raw.startsWith('Vietnam - Hanoi & Sapa')) return 'Hanoi & Sapa';
+            if (raw.startsWith('Vietnam - Hanoi, Sapa & Da Nang')) return 'Vietnam Grand Tour';
+            if (raw.startsWith('Thailand - Bangkok Only')) return 'Bangkok, Thailand';
+            if (raw.startsWith('Thailand - Bangkok & Phuket')) return 'Bangkok & Phuket';
+            if (raw.startsWith('Singapore to Malaysia')) return 'Singapore & KL';
+            if (raw.startsWith('Hong Kong (with Disneyland')) return 'Hong Kong';
+            if (raw.startsWith('Hong Kong + Macau')) return 'Hong Kong & Macau';
+            if (raw.startsWith('Indonesia - Bali')) return 'Bali, Indonesia';
+            return raw.split(' (')[0].split(' - ')[0];
         }
 
         // 90-Second Inactivity Timer for Apo Whang-Od Pop-Up
@@ -1296,6 +1439,7 @@
 
         function nextIntroStep() {
             ensureBgmPlaying();
+            playRandomJeepHorn();
             if (state.introStep === 2 && state.accessType === 'referral' && !state.referrerName.trim()) return;
             if (state.introStep < 3) {
                 state.introStep++;
@@ -1306,6 +1450,7 @@
         }
 
         function prevIntroStep() {
+            playRandomJeepHorn();
             if (state.introStep > 1) {
                 state.introStep--;
                 renderOnboarding();
@@ -1314,6 +1459,7 @@
 
         function setAccessType(type) {
             state.accessType = type;
+            playRandomJeepHorn();
             renderOnboarding();
         }
 
@@ -1331,16 +1477,23 @@
 
         function finishOnboarding() {
             ensureBgmPlaying();
+            playRandomJeepHorn();
             state.introOpen = false;
             renderOnboarding();
             resetWhangOdIdleTimer();
         }
 
         function reopenIntro() {
+            playRandomJeepHorn();
             state.introStep = 1;
             state.introOpen = true;
             renderOnboarding();
         }
+
+        // ============================================================
+        // MULTI-VARIATION PINOY JEEPNEY SOUND EFFECTS ENGINE (6 Variations)
+        // ============================================================
+        let lastJeepVariation = -1;
 
         function getAudioCtx() {
             if (!state.soundEnabled) return null;
@@ -1363,7 +1516,7 @@
             osc.type = type;
             osc.frequency.setValueAtTime(freq, now);
             gain.gain.setValueAtTime(0.0001, now);
-            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.015);
             gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
             osc.connect(gain);
             gain.connect(ctx.destination);
@@ -1371,16 +1524,63 @@
             osc.stop(now + duration + 0.02);
         }
 
+        function playJeepDualHorn(f1, f2, duration, delay = 0, gainVal = 0.045) {
+            playTone(f1, duration, 'sawtooth', gainVal, delay);
+            playTone(f2, duration, 'triangle', gainVal * 0.9, delay);
+        }
+
+        function playRandomJeepHorn() {
+            if (!state.soundEnabled) return;
+            let idx = Math.floor(Math.random() * 6);
+            if (idx === lastJeepVariation) idx = (idx + 1) % 6;
+            lastJeepVariation = idx;
+
+            if (idx === 0) {
+                // Variation 1: Classic "Beep-Beep!" Pinoy Jeepney Dual Horn
+                playJeepDualHorn(440, 554.37, 0.11, 0, 0.045);
+                playJeepDualHorn(440, 554.37, 0.14, 0.15, 0.05);
+            } else if (idx === 1) {
+                // Variation 2: Musical 3-Note "La Cucaracha / Jeepney" Riff
+                playJeepDualHorn(523.25, 659.25, 0.09, 0, 0.04);
+                playJeepDualHorn(587.33, 739.99, 0.09, 0.11, 0.04);
+                playJeepDualHorn(659.25, 830.61, 0.18, 0.22, 0.05);
+            } else if (idx === 2) {
+                // Variation 3: Quick "Peep-Peep-Peeep!" Barker Call
+                playJeepDualHorn(493.88, 622.25, 0.07, 0, 0.042);
+                playJeepDualHorn(493.88, 622.25, 0.07, 0.10, 0.042);
+                playJeepDualHorn(587.33, 739.99, 0.16, 0.20, 0.048);
+            } else if (idx === 3) {
+                // Variation 4: Deep Diesel Engine Rev + Single Honk ("Vroom-Honk!")
+                playTone(75, 0.22, 'sawtooth', 0.035, 0);
+                playTone(110, 0.20, 'triangle', 0.035, 0.03);
+                playJeepDualHorn(415.30, 523.25, 0.16, 0.14, 0.05);
+            } else if (idx === 4) {
+                // Variation 5: Double-Tap "Para Po!" Metallic Bell + Horn
+                playTone(1318.5, 0.09, 'sine', 0.04, 0);
+                playTone(1567.98, 0.12, 'sine', 0.04, 0.08);
+                playJeepDualHorn(466.16, 587.33, 0.13, 0.17, 0.045);
+            } else {
+                // Variation 6: Upbeat 4-Note Fiesta Jeepney Fanfare
+                playJeepDualHorn(392.00, 493.88, 0.08, 0, 0.04);
+                playJeepDualHorn(493.88, 622.25, 0.08, 0.09, 0.04);
+                playJeepDualHorn(587.33, 739.99, 0.08, 0.18, 0.04);
+                playJeepDualHorn(783.99, 987.77, 0.18, 0.27, 0.05);
+            }
+        }
+
+        // Global Click Listener: Plays a different Jeepney Sound Effect on every button click
+        document.addEventListener('click', function (e) {
+            const btn = e.target.closest('button, label');
+            if (!btn) return;
+            if (btn.id === 'btnSound' || btn.id === 'btnBgm') return;
+            if (btn.disabled) return;
+            playRandomJeepHorn();
+        }, true);
+
         function sfxWhangOdTap() {
             playTone(320, 0.07, 'triangle', 0.045, 0);
             playTone(440, 0.07, 'triangle', 0.045, 0.14);
             playTone(320, 0.07, 'triangle', 0.045, 0.28);
-        }
-
-        function sfxJeepStep() {
-            playTone(140, 0.14, 'triangle', 0.035, 0);
-            playTone(587.33, 0.18, 'sine', 0.03, 0.07);
-            playTone(880, 0.14, 'sine', 0.025, 0.14);
         }
 
         function sfxSparkle() {
@@ -1406,9 +1606,9 @@
             const icon = document.getElementById('soundIcon');
             const label = document.getElementById('soundLabel');
             if (icon) icon.textContent = state.soundEnabled ? '🔊' : '🔇';
-            if (label) label.textContent = state.soundEnabled ? 'SFX ON' : 'SFX OFF';
+            if (label) label.textContent = state.soundEnabled ? 'Jeep SFX ON' : 'Jeep SFX OFF';
             if (state.soundEnabled) {
-                playTone(660, 0.1, 'sine', 0.03, 0);
+                playRandomJeepHorn();
             }
         }
 
@@ -1427,7 +1627,6 @@
 
         // PURE ANIMAL SVG BUILDER (ZERO DESCRIPTION TEXT — Salute -> Brazilian Samba -> Watch Me Whip & Nae Nae)
         function buildAnimalSvg(key) {
-            // 1. DUGONG (Sea Cow)
             if (key === 'dugong') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1468,7 +1667,6 @@
                 `;
             }
 
-            // 2. THRESHER SHARK (Malapascua Cebu Icon)
             if (key === 'thresher') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1511,7 +1709,6 @@
                 `;
             }
 
-            // 3. BAYAWAK (Philippine Monitor Lizard)
             if (key === 'bayawak') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1553,7 +1750,6 @@
                 `;
             }
 
-            // 4. PAWIKAN (Sea Turtle)
             if (key === 'turtle') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1595,7 +1791,6 @@
                 `;
             }
 
-            // 5. KALABAW (Philippine Carabao)
             if (key === 'carabao') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1644,7 +1839,6 @@
                 `;
             }
 
-            // 6. PHILIPPINE EAGLE (Haribon)
             if (key === 'eagle') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1676,7 +1870,6 @@
                 `;
             }
 
-            // 7. TARSIER (Bohol Tarsier)
             if (key === 'tarsier') {
                 return `
                     <div class="move-tarsier-cling text-center">
@@ -1719,7 +1912,6 @@
                 `;
             }
 
-            // 8. TAMARAW (Mindoro Dwarf Buffalo)
             if (key === 'tamaraw') {
                 return `
                     <div class="xl-animal-stage text-center">
@@ -1750,7 +1942,6 @@
                 `;
             }
 
-            // 9. BUTANDING (Whale Shark)
             return `
                 <div class="xl-animal-stage text-center">
                     <svg viewBox="0 0 380 240" class="w-[88vw] max-w-[520px] h-auto mx-auto drop-shadow-[0_22px_32px_rgba(15,23,42,0.35)]">
@@ -2021,22 +2212,54 @@
                     state.destination = match ? match.name : name;
                 }
             }
-            state.step = 8;
+            state.step = 1;
             render();
+        }
+
+        function updateDynamicJeepneyAndFinishLine() {
+            const shortDest = getShortDestinationName();
+            const upperDest = shortDest.toUpperCase();
+            const signboardFull = `BYAHENG ${upperDest}`;
+
+            const badge = document.getElementById('jeepSignboardBadge');
+            if (badge) badge.textContent = `★ ${signboardFull} ★`;
+
+            const svgSign = document.getElementById('jeepSvgSignboardText');
+            if (svgSign) {
+                svgSign.textContent = signboardFull.length > 22 ? signboardFull.slice(0, 21) + '…' : signboardFull;
+            }
+
+            const finishLbl = document.getElementById('finishDestinationLabel');
+            if (finishLbl) finishLbl.textContent = shortDest;
+
+            const barkerText = document.getElementById('tarsierBarkerText');
+            if (barkerText) {
+                const steps = getActiveSteps();
+                const isFinal = state.step === steps[steps.length - 1];
+                if (isFinal) {
+                    barkerText.textContent = `"Nandito na tayo sa ${shortDest}! Screenshot na!"`;
+                } else if (state.destination) {
+                    barkerText.textContent = `"Oh punuin n'yo na, lalakad na pa-${shortDest}!"`;
+                } else {
+                    barkerText.textContent = `"Oh punuin n'yo na, lalakad na!"`;
+                }
+            }
         }
 
         function renderLiveSnapshot() {
             const pill = document.getElementById('liveTripPill');
             if (!pill) return;
-            const destShort = state.destination ? ` · ${state.destination.split(' - ')[0]}` : '';
-            pill.textContent = `${state.totalPax} Pax · ${state.rooms} Rm · ${state.duration} · ${state.budget}${destShort}`;
+            const destShort = state.destination ? `${getShortDestinationName()} · ` : '';
+            pill.textContent = `${destShort}${state.totalPax} Pax · ${state.rooms} Rm · ${state.duration} · ${state.budget}`;
         }
 
         function hasRoomSetupStep() { return state.totalPax > 3; }
 
+        // Destination-First Step Order:
+        // 1: Destination, 2: Total Pax, 3: Breakdown, 4: Rooms, 5: Room Setup (if >3 pax), 6: Duration, 7: Occasion, 8: Budget, 9: Flights, 10: Hotel, 11: Summary
         function getActiveSteps() {
             const all = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
-            return hasRoomSetupStep() ? all : all.filter(s => s !== 4);
+            return hasRoomSetupStep() ? all : all.filter(s => s !== 5);
         }
 
         function ensureRoomSetupArray() {
@@ -2148,7 +2371,7 @@
         function decline3D2N() {
             state.duration = '';
             state.d3Confirmed = false;
-            state.step = 5;
+            state.step = 6;
             document.getElementById('d3WarningModal').classList.add('hidden');
             render();
         }
@@ -2158,7 +2381,7 @@
         function updateOccasionOther(val) {
             state.occasionOther = val;
             const nextBtn = document.getElementById('mainNextBtn');
-            if (nextBtn && state.step === 6) {
+            if (nextBtn && state.step === 7) {
                 const ok = canGoNext();
                 nextBtn.disabled = !ok;
                 nextBtn.className = ok
@@ -2168,7 +2391,23 @@
         }
 
         function setSurpriseChoice(val) { state.wantsSurprise = val; render(); }
-        function setDestTab(tab) { state.destTab = tab; render(); }
+
+        function setDestTab(tab) {
+            state.destTab = tab;
+            state.showcaseTab = tab;
+            state.slideIndex = 0;
+            setShowcaseTab(tab);
+            render();
+        }
+
+        function selectDestination(destName) {
+            state.destination = destName;
+            // Sync slideshow highlight if matching
+            const slides = getSlides();
+            const slideIdx = slides.findIndex(s => destName.toLowerCase().includes(s.name.toLowerCase()));
+            if (slideIdx >= 0) state.slideIndex = slideIdx;
+            render();
+        }
 
         function setAirlineTier(tier) {
             state.airlineTier = tier;
@@ -2217,18 +2456,18 @@
         }
 
         function canGoNext() {
-            if (state.step === 2) return (state.adults + state.seniors + state.teens + state.children) === state.totalPax;
-            if (state.step === 4) return isRoomAssignmentComplete();
-            if (state.step === 5) {
+            if (state.step === 1) return Boolean(state.destination);
+            if (state.step === 3) return (state.adults + state.seniors + state.teens + state.children) === state.totalPax;
+            if (state.step === 5) return isRoomAssignmentComplete();
+            if (state.step === 6) {
                 if (!state.duration) return false;
                 if (state.duration === '3D2N' && !state.d3Confirmed) return false;
                 return true;
             }
-            if (state.step === 6) {
+            if (state.step === 7) {
                 if (state.occasion === 'others') return state.occasionOther.trim().length > 0;
                 return Boolean(state.occasion);
             }
-            if (state.step === 8) return Boolean(state.destination);
             if (state.step === 9) return state.preferredAirlines.length > 0 && Boolean(state.preferredAirport);
             return true;
         }
@@ -2240,10 +2479,9 @@
             const idx = steps.indexOf(state.step);
             if (idx >= 0 && idx < steps.length - 1) {
                 triggerWildlifeTransition();
-                sfxJeepStep();
                 state.step = steps[idx + 1];
                 if (state.step === steps[steps.length - 1]) sfxFinishLine();
-                if (state.step === 4) ensureRoomSetupArray();
+                if (state.step === 5) ensureRoomSetupArray();
                 render();
             }
         }
@@ -2259,6 +2497,8 @@
 
         function resetAll() {
             state.step = 1;
+            state.destTab = 'local';
+            state.destination = '';
             state.totalPax = 2;
             state.adults = 2;
             state.seniors = 0;
@@ -2273,8 +2513,6 @@
             state.wantsSurprise = 'no';
             state.surpriseNotes = '';
             state.budget = '₱5,000 - ₱6,000';
-            state.destTab = 'local';
-            state.destination = '';
             state.airlineTier = 'budget';
             state.preferredAirlines = ['Cebu Pacific'];
             state.preferredAirport = 'Clark International Airport (CRK)';
@@ -2302,7 +2540,7 @@
 
         function buildBatokStampSummary() {
             const marks = [`${state.totalPax} Pax`, `${state.rooms} Rm`, state.duration || '4D3N', state.budget];
-            if (state.destination) marks.push(state.destination.split(' - ')[0]);
+            if (state.destination) marks.unshift(getShortDestinationName());
             return marks.join(' · ');
         }
 
@@ -2366,6 +2604,8 @@
                 "      ALVIR'S TRIP PLANNER",
                 '================================',
                 `Access    : ${accessLabel}`,
+                `Trip Type : ${scopeLabel}`,
+                `Destin.   : ${state.destination || 'Not selected'}`,
                 `Total Pax : ${state.totalPax}`,
                 `Breakdown : ${state.adults} Adults (18-59)`,
                 `            ${state.seniors} Seniors (60+)`,
@@ -2377,8 +2617,6 @@
                 `Occasion  : ${getOccasionDisplayLabel()}`,
                 `Surprise? : ${surpriseLabel}`,
                 `Budget/Pax: ${state.budget}`,
-                `Trip Type : ${scopeLabel}`,
-                `Destin.   : ${state.destination || 'Not selected'}`,
                 `Airlines  : ${flightTierLabel} (${state.preferredAirlines.join(', ')})`,
                 `Airport   : ${state.preferredAirport}`,
                 `Clark OK? : ${state.clarkOkay === 'yes' ? 'Yes, Clark (CRK) works!' : 'Prefer other airport'}`,
@@ -2406,7 +2644,7 @@
             const pct = Math.round(((currentIdx + 1) / steps.length) * 100);
 
             document.getElementById('routeProgressFill').style.width = `${pct}%`;
-            document.getElementById('jeepneyMover').style.left = `${Math.min(80, Math.max(8, pct * 0.80))}%`;
+            document.getElementById('jeepneyMover').style.left = `${Math.min(78, Math.max(10, pct * 0.78))}%`;
             document.getElementById('routePercentText').textContent = `${pct}%`;
             document.getElementById('finishCelebration').classList.toggle('hidden', !isFinal);
 
@@ -2444,11 +2682,81 @@
         function renderStepBody() {
             const tr = t();
 
+            // STEP 1: DESTINATION-FIRST FLOW (Local & International Selection)
             if (state.step === 1) {
+                const isIntl = state.destTab === 'intl';
+                const shortDest = getShortDestinationName();
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s1Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s1Sub}</p>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.destFirstTitle}</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.destFirstSub}</p>
+                            </div>
+                            ${state.destination ? `
+                                <span class="px-3 py-1 rounded-full bg-phYellow text-slate-950 signboard-title text-xs border border-slate-900 shadow-2xs">
+                                    BYAHENG ${shortDest.toUpperCase()}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <div class="mt-3 grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
+                            <button type="button" onclick="setDestTab('local')"
+                                class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition ${!isIntl ? 'bg-phBlue text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
+                                🇵🇭 ${tr.destLocalBtn}
+                            </button>
+                            <button type="button" onclick="setDestTab('intl')"
+                                class="py-2.5 px-3 rounded-xl text-xs font-extrabold transition ${isIntl ? 'bg-phRed text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
+                                ✈️ ${tr.destIntlBtn}
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[42vh] overflow-y-auto thin-scroll pr-1">
+                            ${!isIntl
+                                ? LOCAL_DESTINATIONS.map(d => {
+                                    const sel = state.destination === d;
+                                    const safeVal = d.replace(/'/g, "\\'");
+                                    return `
+                                        <button type="button" onclick="selectDestination('${safeVal}')"
+                                            style="${sel ? '' : getFlagBackdropStyle('ph')}"
+                                            class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition flex items-start gap-2 ${
+                                                sel
+                                                    ? 'border-phBlue bg-phBlue text-white shadow-xs'
+                                                    : 'border-slate-200 text-slate-900 hover:border-phBlue/50'
+                                            }">
+                                            <span class="shrink-0">🇵🇭</span>
+                                            <span>${d}</span>
+                                        </button>
+                                    `;
+                                }).join('')
+                                : INTL_DESTINATIONS.map(item => {
+                                    const sel = state.destination === item.name;
+                                    const safeVal = item.name.replace(/'/g, "\\'");
+                                    return `
+                                        <button type="button" onclick="selectDestination('${safeVal}')"
+                                            style="${sel ? '' : getFlagBackdropStyle(item.flag)}"
+                                            class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition flex items-start gap-2 ${
+                                                sel
+                                                    ? 'border-phRed bg-phRed text-white shadow-xs'
+                                                    : 'border-slate-200 text-slate-900 hover:border-phRed/50'
+                                            }">
+                                            <span class="shrink-0">${getFlagEmoji(item.flag)}</span>
+                                            <span>${item.name}</span>
+                                        </button>
+                                    `;
+                                }).join('')
+                            }
+                        </div>
+                    </div>
+                `;
+            }
+
+            // STEP 2: TOTAL PAX
+            if (state.step === 2) {
+                return `
+                    <div>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.paxTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.paxSub}</p>
                         <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
                             <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Overall Pax</div>
                             <div class="flex items-center justify-center gap-6 mt-4">
@@ -2461,17 +2769,18 @@
                 `;
             }
 
-            if (state.step === 2) {
+            // STEP 3: AGE BREAKDOWN
+            if (state.step === 3) {
                 const currentSum = state.adults + state.seniors + state.teens + state.children;
                 const matches = currentSum === state.totalPax;
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s2Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s2Sub}${state.totalPax})</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.classTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.classSub}${state.totalPax})</p>
 
                         <div class="mt-3 flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-extrabold ${matches ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-phRed border border-red-200'}">
                             <span>Selected: ${currentSum} / ${state.totalPax}</span>
-                            <span>${matches ? 'MATCHED' : tr.s2Mismatch}</span>
+                            <span>${matches ? 'MATCHED' : tr.classMismatch}</span>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
@@ -2484,11 +2793,12 @@
                 `;
             }
 
-            if (state.step === 3) {
+            // STEP 4: ROOM COUNT
+            if (state.step === 4) {
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s3Title}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s3Sub}</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.roomsTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.roomsSub}</p>
                         <div class="mt-6 max-w-sm mx-auto p-6 rounded-3xl bg-gradient-to-b from-slate-50 to-white border border-slate-200 text-center shadow-2xs">
                             <div class="text-xs uppercase font-extrabold tracking-wider text-slate-500">Rooms</div>
                             <div class="flex items-center justify-center gap-6 mt-4">
@@ -2501,7 +2811,8 @@
                 `;
             }
 
-            if (state.step === 4) {
+            // STEP 5: ROOM ARRANGEMENT SETUP (>3 PAX)
+            if (state.step === 5) {
                 ensureRoomSetupArray();
                 const assigned = getAssignedTotals();
                 const remAdults = Math.max(0, state.adults - assigned.adults);
@@ -2514,8 +2825,8 @@
                     <div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
-                                <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s4Title}</h2>
-                                <p class="text-xs sm:text-sm text-slate-500">${tr.s4Sub}</p>
+                                <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.setupTitle}</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">${tr.setupSub}</p>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <button type="button" onclick="resetRoomsToZero()" class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 font-bold text-xs hover:bg-slate-200">
@@ -2528,7 +2839,7 @@
                         </div>
 
                         <div class="mt-3 p-3 rounded-2xl border text-xs font-bold ${allAssigned ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-slate-900'}">
-                            <div class="mb-1.5 font-extrabold">${allAssigned ? '✓ Room assignment complete!' : tr.s4Guide}</div>
+                            <div class="mb-1.5 font-extrabold">${allAssigned ? '✓ Room assignment complete!' : tr.setupGuide}</div>
                             <div class="flex flex-wrap gap-2">
                                 <span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200">${tr.remaining}:</span>
                                 <span class="px-2 py-0.5 rounded-lg ${remAdults > 0 ? 'bg-phBlue text-white' : 'bg-white text-slate-500 border border-slate-200'}">${remAdults} Adults</span>
@@ -2561,7 +2872,8 @@
                 `;
             }
 
-            if (state.step === 5) {
+            // STEP 6: DURATION
+            if (state.step === 6) {
                 const options = [
                     { code: '3D2N', label: '3 Days 2 Nights', note: tr.d3Note, warning: true },
                     { code: '4D3N', label: '4 Days 3 Nights', note: tr.d4Badge, recommended: true },
@@ -2570,7 +2882,7 @@
                 ];
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s5Title}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.durTitle}</h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                             ${options.map(o => {
                                 const sel = state.duration === o.code;
@@ -2594,7 +2906,8 @@
                 `;
             }
 
-            if (state.step === 6) {
+            // STEP 7: OCCASION / SURPRISE
+            if (state.step === 7) {
                 const occasions = [
                     { id: 'birthday', label: tr.occBday, icon: '🎂' },
                     { id: 'anniversary', label: tr.occAnniv, icon: '💍' },
@@ -2604,8 +2917,8 @@
                 ];
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s6OccasionTitle}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.s6OccasionSub}</p>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.occTitle}</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">${tr.occSub}</p>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
                             ${occasions.map(o => {
@@ -2667,10 +2980,11 @@
                 `;
             }
 
-            if (state.step === 7) {
+            // STEP 8: BUDGET
+            if (state.step === 8) {
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s7BudgetTitle}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.budgetTitle}</h2>
                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-4 max-h-[45vh] overflow-y-auto thin-scroll pr-1">
                             ${BUDGETS.map(b => {
                                 const sel = state.budget === b;
@@ -2686,71 +3000,14 @@
                 `;
             }
 
-            if (state.step === 8) {
-                const isIntl = state.destTab === 'intl';
-                return `
-                    <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s8DestTitle}</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s8DestSub}</p>
-
-                        <div class="mt-3 grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
-                            <button type="button" onclick="setDestTab('local')"
-                                class="py-2 px-3 rounded-xl text-xs font-extrabold transition ${!isIntl ? 'bg-phBlue text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
-                                🇵🇭 ${tr.destLocalBtn}
-                            </button>
-                            <button type="button" onclick="setDestTab('intl')"
-                                class="py-2 px-3 rounded-xl text-xs font-extrabold transition ${isIntl ? 'bg-phRed text-white shadow-2xs' : 'text-slate-700 hover:bg-white'}">
-                                ✈️ ${tr.destIntlBtn}
-                            </button>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 max-h-[40vh] overflow-y-auto thin-scroll pr-1">
-                            ${!isIntl
-                                ? LOCAL_DESTINATIONS.map(d => {
-                                    const sel = state.destination === d;
-                                    const safeVal = d.replace(/'/g, "\\'");
-                                    return `
-                                        <button type="button" onclick="state.destination='${safeVal}'; render();"
-                                            style="${sel ? '' : getFlagBackdropStyle('ph')}"
-                                            class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition flex items-start gap-2 ${
-                                                sel
-                                                    ? 'border-phBlue bg-phBlue text-white shadow-xs'
-                                                    : 'border-slate-200 text-slate-900 hover:border-phBlue/50'
-                                            }">
-                                            <span class="shrink-0">🇵🇭</span>
-                                            <span>${d}</span>
-                                        </button>
-                                    `;
-                                }).join('')
-                                : INTL_DESTINATIONS.map(item => {
-                                    const sel = state.destination === item.name;
-                                    const safeVal = item.name.replace(/'/g, "\\'");
-                                    return `
-                                        <button type="button" onclick="state.destination='${safeVal}'; render();"
-                                            style="${sel ? '' : getFlagBackdropStyle(item.flag)}"
-                                            class="text-left px-3.5 py-2.5 rounded-2xl border-2 text-xs font-bold transition flex items-start gap-2 ${
-                                                sel
-                                                    ? 'border-phRed bg-phRed text-white shadow-xs'
-                                                    : 'border-slate-200 text-slate-900 hover:border-phRed/50'
-                                            }">
-                                            <span class="shrink-0">${getFlagEmoji(item.flag)}</span>
-                                            <span>${item.name}</span>
-                                        </button>
-                                    `;
-                                }).join('')
-                            }
-                        </div>
-                    </div>
-                `;
-            }
-
+            // STEP 9: FLIGHTS & AIRPORT
             if (state.step === 9) {
                 const airlinesList = state.airlineTier === 'budget' ? BUDGET_AIRLINES : FULL_SERVICE_AIRLINES;
                 return `
                     <div class="space-y-3.5 max-h-[58vh] overflow-y-auto thin-scroll pr-1">
                         <div>
-                            <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s9FlightsTitle}</h2>
-                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.s9FlightsSub}</p>
+                            <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.flightsTitle}</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${tr.flightsSub}</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -2835,6 +3092,7 @@
                 `;
             }
 
+            // STEP 10: HOTEL
             if (state.step === 10) {
                 const items = [
                     { id: 'budget', title: 'Budget-Friendly', note: 'Clean, comfortable private room with private toilet & air-conditioning—best value for money.', badge: '' },
@@ -2844,9 +3102,9 @@
                 ];
                 return `
                     <div>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s10HotelTitle}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.hotelTitle}</h2>
                         <div class="mt-2 px-4 py-2.5 rounded-2xl bg-blue-50 text-phBlue text-xs font-extrabold border border-blue-200/80">
-                            ${tr.s10Std}
+                            ${tr.hotelStd}
                         </div>
                         <div class="space-y-2.5 mt-3.5">
                             ${items.map(it => {
@@ -2867,12 +3125,13 @@
                 `;
             }
 
+            // STEP 11: SUMMARY & TERMS
             const readySummary = allTermsChecked();
             return `
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-0.5 rounded-full bg-phRed text-white text-[10px] font-extrabold uppercase">Important</span>
-                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.s11SummaryTitle}</h2>
+                        <h2 class="signboard-title text-xl sm:text-2xl text-phBlue">${tr.summaryTitle}</h2>
                     </div>
                     <p class="text-xs font-bold text-slate-700 mt-1">
                         This is very important—please take time to read and check each item below before proceeding:
@@ -2934,6 +3193,7 @@
 
         function render() {
             renderOnboarding();
+            updateDynamicJeepneyAndFinishLine();
             renderStepStrip();
             renderSlideshow();
             renderLiveSnapshot();
