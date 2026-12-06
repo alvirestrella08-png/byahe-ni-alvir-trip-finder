@@ -153,20 +153,11 @@
             animation: kickedFlyOff 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Happy Fiesta Party Dance Animations */
         @keyframes fiestaPartyJump {
-            0%, 100% {
-                transform: translateY(0px) rotate(-4deg) scale(1);
-            }
-            25% {
-                transform: translateY(-14px) rotate(5deg) scale(1.06);
-            }
-            50% {
-                transform: translateY(0px) rotate(4deg) scale(0.97);
-            }
-            75% {
-                transform: translateY(-11px) rotate(-5deg) scale(1.05);
-            }
+            0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+            25% { transform: translateY(-14px) rotate(5deg) scale(1.06); }
+            50% { transform: translateY(0px) rotate(4deg) scale(0.97); }
+            75% { transform: translateY(-11px) rotate(-5deg) scale(1.05); }
         }
         .fiesta-party-body {
             transform-box: fill-box;
@@ -256,6 +247,31 @@
         <div id="ytBgmPlayer"></div>
     </div>
 
+    <!-- Klook-Style Language & Currency Switcher Modal -->
+    <div id="localeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeLocaleModal()">
+        <div class="modal-pop w-full max-w-xl rounded-2xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200">
+            <!-- Tabs Header (Klook Style) -->
+            <div class="px-6 pt-4 border-b border-slate-200 flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <button type="button" id="localeTabLang" onclick="switchLocaleTab('language')"
+                        class="pb-3 text-sm font-extrabold border-b-[3px] border-phBlue text-phBlue transition">
+                        Language
+                    </button>
+                    <button type="button" id="localeTabCurr" onclick="switchLocaleTab('currency')"
+                        class="pb-3 text-sm font-bold border-b-[3px] border-transparent text-slate-600 hover:text-slate-900 transition">
+                        Currency
+                    </button>
+                </div>
+                <button type="button" onclick="closeLocaleModal()" class="w-8 h-8 rounded-full hover:bg-slate-100 text-slate-500 font-bold text-sm flex items-center justify-center">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="localeModalBody" class="p-6 max-h-[65vh] overflow-y-auto thin-scroll"></div>
+        </div>
+    </div>
+
     <!-- Premium Single-Card Welcome Banner Overlay -->
     <div id="onboardingOverlay" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
         <div id="onboardingBox" class="modal-pop w-full max-w-2xl rounded-3xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200 my-auto"></div>
@@ -339,11 +355,24 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
+                <!-- Klook-Size Language & Currency Trigger Button (12px font) -->
+                <button type="button" id="localeTriggerBtn" onclick="openLocaleModal('language')"
+                    class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 border border-slate-200 text-[12px] font-semibold text-slate-700 flex items-center gap-1.5 transition"
+                    title="Language & Currency">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                    <span id="localeHeaderText">EN · PHP</span>
+                    <span class="text-[10px] text-slate-400">▼</span>
+                </button>
+
                 <a href="https://alvirestrella08-png.github.io/Palawan-Exclusive-Alvir/"
                     onclick="playRandomJeepHorn()"
                     class="px-4 py-2 rounded-2xl bg-gradient-to-r from-phRed via-orange-600 to-amber-500 hover:brightness-105 text-white font-extrabold text-xs sm:text-sm shadow-md border-2 border-phYellow flex items-center gap-2 transition">
                     <span class="flame-anim text-base sm:text-lg" aria-hidden="true">🔥</span>
-                    <span>Book your Palawan Tour here</span>
+                    <span id="palawanBannerLabel">Book your Palawan Tour here</span>
                     <span class="flame-anim text-base sm:text-lg" style="animation-delay:0.3s" aria-hidden="true">🔥</span>
                 </a>
 
@@ -379,15 +408,12 @@
             </div>
 
             <div class="relative h-32 sm:h-36 flex items-end pb-2 mb-2 mt-1">
-                <!-- Road Progress Bar -->
                 <div class="w-full h-3.5 rounded-full bg-slate-800 border border-slate-950 overflow-hidden pr-28 relative shadow-inner">
                     <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 9%"></div>
                 </div>
 
-                <!-- Station Animal Checkpoints Waiting on the Road -->
                 <div id="stationAnimalsLayer" class="absolute inset-x-0 bottom-4 h-14 pointer-events-none z-10"></div>
 
-                <!-- Finish Line Flag -->
                 <div id="finishFlag" class="absolute right-0 bottom-0.5 flex items-center gap-1.5 bg-white border-2 border-slate-900 rounded-xl px-2.5 py-1.5 shadow-sm z-20 max-w-[165px] sm:max-w-[230px]">
                     <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 rounded-xs border border-slate-900">
                         <rect width="6" height="6" x="0" y="0" fill="#0F172A"/><rect width="6" height="6" x="6" y="0" fill="#FFFFFF"/><rect width="6" height="6" x="12" y="0" fill="#0F172A"/><rect width="6" height="6" x="18" y="0" fill="#FFFFFF"/>
@@ -400,7 +426,6 @@
                     </span>
                 </div>
 
-                <!-- Jeepney with Dynamic Topload Animal Passengers + Kicking Barker -->
                 <div id="jeepneyMover" onclick="playRandomJeepHorn()" title="Click for Jeepney Busina!"
                     class="cursor-pointer absolute bottom-0 -translate-x-1/2 transition-all duration-500 ease-out z-30 jeep-bob" style="left: 11%;">
                     <svg viewBox="0 0 260 185" class="w-44 sm:w-52 h-28 sm:h-32 drop-shadow-md overflow-visible">
@@ -410,7 +435,6 @@
                         <g id="jeepToploadPassengers"></g>
                         <g id="jeepKickedFlyLayer"></g>
 
-                        <!-- Tarsier Barker at the Back Estribo -->
                         <g id="jeepTarsierBarker" class="tarsier-barker-anim">
                             <rect x="22" y="148" width="16" height="4" rx="1.5" fill="#475569" stroke="#0F172A" stroke-width="1.3"/>
                             <ellipse cx="28" cy="136" rx="8" ry="11" fill="#8B6444" stroke="#291A10" stroke-width="1.5"/>
@@ -427,14 +451,12 @@
                             <ellipse cx="26" cy="124" rx="2.5" ry="2" fill="#CE1126"/>
                         </g>
 
-                        <!-- PH Flagpole -->
                         <line x1="44" y1="56" x2="44" y2="88" stroke="#0F172A" stroke-width="2.2"/>
                         <rect x="26" y="56" width="18" height="6" fill="#0038A8" stroke="#0F172A" stroke-width="1"/>
                         <rect x="26" y="62" width="18" height="6" fill="#CE1126" stroke="#0F172A" stroke-width="1"/>
                         <polygon points="44,56 35,62 44,68" fill="#FFFFFF"/>
                         <circle cx="41" cy="62" r="1.4" fill="#FCD116"/>
 
-                        <!-- Topload Roof Rack -->
                         <rect x="48" y="76" width="152" height="9" rx="4.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.2"/>
                         <line x1="72" y1="76" x2="72" y2="85" stroke="#0F172A" stroke-width="2"/>
                         <line x1="100" y1="76" x2="100" y2="85" stroke="#0F172A" stroke-width="2"/>
@@ -442,7 +464,6 @@
                         <line x1="156" y1="76" x2="156" y2="85" stroke="#0F172A" stroke-width="2"/>
                         <line x1="182" y1="76" x2="182" y2="85" stroke="#0F172A" stroke-width="2"/>
 
-                        <!-- Jeepney Roof & Body -->
                         <path d="M41,93 Q42,85 54,85 L162,85 Q174,85 176,93 Z" fill="#99CC00" stroke="#0F172A" stroke-width="2.2"/>
                         <rect x="41" y="91" width="135" height="3.5" fill="#FCD116"/>
                         <rect x="40" y="94.5" width="137" height="4.5" fill="#F00068" stroke="#0F172A" stroke-width="1.8"/>
@@ -502,10 +523,10 @@
                                 <svg viewBox="0 0 36 24" class="w-4 h-3 rounded-2xs shrink-0">
                                     <rect width="36" height="12" fill="#0038A8"/><rect y="12" width="36" height="12" fill="#CE1126"/><polygon points="0,0 17,12 0,24" fill="#FFFFFF"/><circle cx="6" cy="12" r="2.8" fill="#FCD116"/>
                                 </svg>
-                                <span>Philippines</span>
+                                <span id="tabLocalLabel">Philippines</span>
                             </button>
                             <button type="button" id="tabIntl" onclick="setShowcaseTab('intl')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white text-slate-700 border border-slate-200 hover:border-phRed transition">
-                                ✈️ International
+                                <span id="tabIntlLabel">✈️ International</span>
                             </button>
                         </div>
                         <div class="flex items-center gap-1">
@@ -520,7 +541,7 @@
                 <div class="px-4 pb-4">
                     <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 via-white to-amber-50 border border-blue-200/80 flex items-center justify-between gap-2">
                         <div>
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-phRed">Live Trip Snapshot</div>
+                            <div id="liveSnapshotTitle" class="text-[10px] font-extrabold uppercase tracking-wider text-phRed">Live Trip Snapshot</div>
                             <div id="liveTripPill" class="text-xs font-bold text-slate-800 mt-0.5">0 Pax · 1 Rm · 4D3N · ₱5,000 - ₱6,000</div>
                         </div>
                         <span class="signboard-title px-3 py-1 rounded-full bg-phYellow text-slate-950 text-xs shrink-0 shadow-2xs">
@@ -587,7 +608,6 @@
                 <button type="button" onclick="closeReceiptModal()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold">✕ Close</button>
             </div>
 
-            <!-- Happy Fiesta Thank You Party Stage -->
             <div id="fiestaPartyStage" class="modal-pop rounded-2xl bg-gradient-to-r from-phBlue via-amber-400 to-phRed p-1 shadow-2xl">
                 <div class="rounded-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 px-3 py-3.5 text-center relative overflow-hidden">
                     <div class="flex items-center justify-between mb-1.5">
@@ -608,7 +628,6 @@
                 </div>
             </div>
 
-            <!-- Official Receipt -->
             <div id="paperReceipt" class="receipt-unfold bg-[#FFFDF8] text-slate-900 rounded-t-2xl shadow-2xl border-x border-t border-slate-300 relative overflow-hidden">
                 <div class="h-2.5 flex">
                     <div class="w-1/3 bg-phBlue"></div>
@@ -628,8 +647,8 @@
                     <div id="receiptBody" class="py-3.5 space-y-2 border-b-2 border-dashed border-slate-300 text-[11.5px]"></div>
 
                     <div class="pt-3.5 text-center space-y-2">
-                        <div class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 font-sans text-[11px] font-bold text-phBlue">
-                            📸 Screenshot this receipt &amp; send it to Alvir!
+                        <div id="receiptSendPrompt" class="p-2.5 rounded-xl bg-blue-50 border border-blue-200 font-sans text-[11px] font-bold text-phBlue">
+                            📸 Screenshot this receipt &amp; send it to Alvir for your personalized rates!
                         </div>
                         <div class="grid grid-cols-2 gap-2 font-sans pt-1">
                             <button type="button" onclick="copySummary()" class="py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs transition">
@@ -650,6 +669,10 @@
     <script>
         const state = {
             currentStep: 0,
+            // Localization (Default: English & PHP)
+            language: 'en',
+            currency: 'PHP',
+            localeActiveTab: 'language',
             destinationTab: 'local',
             selectedCountry: '',
             openCountryDropdown: '',
@@ -660,20 +683,20 @@
             duration: '4D3N',
             customDays: 4,
             customNights: 3,
-            // Step 2: Travel Dates + Weekend Rate Warning & Weekday Flexibility
+            // Step 2: Travel Dates
             dateFlexible: false,
             startDate: '',
             endDate: '',
             flexibleWithWeekdays: true,
-            // Step 3: Total Pax + Exact Age Classification Breakdown (All default to 0)
+            // Step 3: Total Pax + Exact Age Classification Breakdown
             pax: 0,
             ageCounts: {
-                adult: 0,    // 18 to 59
-                senior: 0,   // 60+
-                infant: 0,   // 2 & below
-                child: 0     // 3 to 17
+                adult: 0,
+                senior: 0,
+                infant: 0,
+                child: 0
             },
-            // Step 4: Rooms & Room Assignment (default to 0)
+            // Step 4: Rooms & Room Assignment
             rooms: 1,
             roomAssignments: [
                 { adult: 0, senior: 0, infant: 0, child: 0 }
@@ -683,7 +706,8 @@
             customAccommodation: '',
             occasion: 'Just Exploring / Barkada',
             customOccasion: '',
-            budget: '₱5,000 - ₱6,000',
+            budgetIndex: 1,
+            isCustomBudget: false,
             customBudget: '',
             inclusions: ['Hotel / Accommodation', 'Airport / Port Transfers'],
             customInclusion: '',
@@ -707,19 +731,277 @@
             kickedAnimal: null
         };
 
-        const stepsMeta = [
-            { short: 'Destination', title: 'Where do you want to go?' },
-            { short: 'Duration', title: 'How many days & nights?' },
-            { short: 'Dates', title: 'When is your target travel date?' },
-            { short: 'Travelers', title: 'Total travelers & age classification?' },
-            { short: 'Rooms', title: 'How many rooms & room assignment?' },
-            { short: 'Stay', title: 'Preferred accommodation type?' },
-            { short: 'Occasion', title: 'What are we celebrating?' },
-            { short: 'Budget', title: 'Target budget range per pax?' },
-            { short: 'Inclusions', title: 'What should be included?' },
-            { short: 'Flights', title: 'Preferred flights & airline type?' },
-            { short: 'Review', title: 'Review & Generate Receipt' }
+        // --- Klook-Style Language & Currency Configuration ---
+        const suggestedLanguages = [
+            { code: 'tl', label: 'Tagalog', short: 'TL' },
+            { code: 'en', label: 'English (Philippines)', short: 'EN' }
         ];
+
+        const moreLanguages = [
+            { code: 'en-us', label: 'English (US)', short: 'EN' },
+            { code: 'id', label: 'Bahasa Indonesia', short: 'ID' },
+            { code: 'ms', label: 'Bahasa Malaysia', short: 'MS' },
+            { code: 'zh-cn', label: '简体中文', short: 'ZH' },
+            { code: 'zh-tw', label: '繁體中文 (台灣)', short: 'TW' },
+            { code: 'zh-hk', label: '繁體中文 (香港)', short: 'HK' },
+            { code: 'ja', label: '日本語', short: 'JA' },
+            { code: 'ko', label: '한국어', short: 'KO' },
+            { code: 'th', label: 'ไทย', short: 'TH' },
+            { code: 'vi', label: 'Tiếng Việt', short: 'VI' },
+            { code: 'es', label: 'Español', short: 'ES' },
+            { code: 'fr', label: 'Français', short: 'FR' }
+        ];
+
+        const currencyList = [
+            { code: 'PHP', symbol: '₱', name: 'Philippine Peso', rate: 1, decimals: 0 },
+            { code: 'USD', symbol: '$', name: 'US Dollar', rate: 0.0172, decimals: 0 },
+            { code: 'SGD', symbol: 'S$', name: 'Singapore Dollar', rate: 0.0232, decimals: 0 },
+            { code: 'HKD', symbol: 'HK$', name: 'Hong Kong Dollar', rate: 0.134, decimals: 0 },
+            { code: 'TWD', symbol: 'NT$', name: 'New Taiwan Dollar', rate: 0.56, decimals: 0 },
+            { code: 'JPY', symbol: '¥', name: 'Japanese Yen', rate: 2.65, decimals: 0 },
+            { code: 'KRW', symbol: '₩', name: 'South Korean Won', rate: 24.5, decimals: 0 },
+            { code: 'THB', symbol: '฿', name: 'Thai Baht', rate: 0.59, decimals: 0 },
+            { code: 'VND', symbol: '₫', name: 'Vietnamese Dong', rate: 438, decimals: 0 },
+            { code: 'MYR', symbol: 'RM', name: 'Malaysian Ringgit', rate: 0.077, decimals: 0 },
+            { code: 'AUD', symbol: 'A$', name: 'Australian Dollar', rate: 0.0268, decimals: 0 },
+            { code: 'EUR', symbol: '€', name: 'Euro', rate: 0.0163, decimals: 0 },
+            { code: 'AED', symbol: 'AED ', name: 'UAE Dirham', rate: 0.063, decimals: 0 }
+        ];
+
+        const budgetTiersPHP = [
+            { min: 3000, max: 4999 },
+            { min: 5000, max: 6000 },
+            { min: 6001, max: 10000 },
+            { min: 10001, max: 15000 },
+            { min: 15001, max: 20000 },
+            { min: 20001, max: null }
+        ];
+
+        const uiTranslations = {
+            en: {
+                palawanBanner: 'Book your Palawan Tour here',
+                philippines: 'Philippines',
+                international: '✈️ International',
+                liveSnapshot: 'Live Trip Snapshot',
+                prevBtn: '← Previous',
+                nextBtn: 'Next Step →',
+                finishBtn: 'Review Terms & Finish 🎉',
+                receiptPrompt: '📸 Screenshot this receipt & send it to Alvir for your personalized rates!',
+                steps: [
+                    { short: 'Destination', title: 'Where do you want to go?' },
+                    { short: 'Duration', title: 'How many days & nights?' },
+                    { short: 'Dates', title: 'When is your target travel date?' },
+                    { short: 'Travelers', title: 'Total travelers & age classification?' },
+                    { short: 'Rooms', title: 'How many rooms & room assignment?' },
+                    { short: 'Stay', title: 'Preferred accommodation type?' },
+                    { short: 'Occasion', title: 'What are we celebrating?' },
+                    { short: 'Budget', title: 'Target budget range per pax?' },
+                    { short: 'Inclusions', title: 'What should be included?' },
+                    { short: 'Flights', title: 'Preferred flights & airline type?' },
+                    { short: 'Review', title: 'Review & Generate Receipt' }
+                ]
+            },
+            tl: {
+                palawanBanner: 'I-book ang Palawan Tour dito',
+                philippines: 'Pilipinas',
+                international: '✈️ Abroad / International',
+                liveSnapshot: 'Buod ng Byahe Mo',
+                prevBtn: '← Balik',
+                nextBtn: 'Susunod →',
+                finishBtn: 'Basahin ang Terms & Tapusin 🎉',
+                receiptPrompt: '📸 I-screenshot ang resibo na ito at i-send kay Alvir para ma-send ang personalized rates mo!',
+                steps: [
+                    { short: 'Destinasyon', title: 'Saan mo gustong pumunta?' },
+                    { short: 'Tagal', title: 'Ilang araw at gabi ang byahe?' },
+                    { short: 'Petsa', title: 'Kailan ang target travel date mo?' },
+                    { short: 'Kasama', title: 'Ilang travelers at edad ng bawat isa?' },
+                    { short: 'Kwarto', title: 'Ilang kwarto at hati-hati ng guests?' },
+                    { short: 'Hotel', title: 'Anong klaseng accommodation ang gusto mo?' },
+                    { short: 'Okasyon', title: 'Anong ipagdiriwang natin?' },
+                    { short: 'Budget', title: 'Target budget bawat tao (per pax)?' },
+                    { short: 'Kasama sa Tour', title: 'Ano-ano ang gusto mong kasama?' },
+                    { short: 'Flights', title: 'Preferred airport at airline type?' },
+                    { short: 'Review', title: 'I-review at Kunin ang Quotation Receipt' }
+                ]
+            }
+        };
+
+        function getActiveLangPack() {
+            return state.language === 'tl' ? uiTranslations.tl : uiTranslations.en;
+        }
+
+        function getActiveCurrencyObj() {
+            return currencyList.find(c => c.code === state.currency) || currencyList[0];
+        }
+
+        function formatConvertedMoney(phpAmount) {
+            const cur = getActiveCurrencyObj();
+            const converted = phpAmount * cur.rate;
+            const rounded = cur.code === 'JPY' || cur.code === 'KRW' || cur.code === 'VND'
+                ? Math.round(converted / 10) * 10
+                : Math.round(converted);
+            return `${cur.symbol}${rounded.toLocaleString('en-US')}`;
+        }
+
+        function getFormattedBudgetLabel(tierIdx) {
+            const tier = budgetTiersPHP[tierIdx];
+            if (!tier) return 'Custom';
+            if (tier.max === null) {
+                return `${formatConvertedMoney(tier.min)}+`;
+            }
+            return `${formatConvertedMoney(tier.min)} - ${formatConvertedMoney(tier.max)}`;
+        }
+
+        function getCurrentBudgetDisplay() {
+            if (state.isCustomBudget) {
+                return state.customBudget.trim() || 'Custom Budget';
+            }
+            return getFormattedBudgetLabel(state.budgetIndex);
+        }
+
+        function openLocaleModal(tab = 'language') {
+            state.localeActiveTab = tab;
+            const modal = document.getElementById('localeModal');
+            if (modal) modal.classList.remove('hidden');
+            renderLocaleModal();
+        }
+
+        function closeLocaleModal() {
+            const modal = document.getElementById('localeModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function switchLocaleTab(tab) {
+            state.localeActiveTab = tab;
+            renderLocaleModal();
+        }
+
+        function selectLanguage(code) {
+            state.language = code;
+            applyLocalization();
+            closeLocaleModal();
+        }
+
+        function selectCurrency(code) {
+            state.currency = code;
+            applyLocalization();
+            closeLocaleModal();
+        }
+
+        function renderLocaleModal() {
+            const tabLang = document.getElementById('localeTabLang');
+            const tabCurr = document.getElementById('localeTabCurr');
+            const body = document.getElementById('localeModalBody');
+            if (!tabLang || !tabCurr || !body) return;
+
+            tabLang.className = state.localeActiveTab === 'language'
+                ? 'pb-3 text-sm font-extrabold border-b-[3px] border-phBlue text-phBlue transition'
+                : 'pb-3 text-sm font-bold border-b-[3px] border-transparent text-slate-600 hover:text-slate-900 transition';
+            tabCurr.className = state.localeActiveTab === 'currency'
+                ? 'pb-3 text-sm font-extrabold border-b-[3px] border-phBlue text-phBlue transition'
+                : 'pb-3 text-sm font-bold border-b-[3px] border-transparent text-slate-600 hover:text-slate-900 transition';
+
+            if (state.localeActiveTab === 'language') {
+                body.innerHTML = `
+                    <div class="space-y-5">
+                        <div>
+                            <div class="text-sm font-extrabold text-slate-900 mb-3">Suggested languages</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                ${suggestedLanguages.map(lang => {
+                                    const active = state.language === lang.code;
+                                    return `
+                                        <button type="button" onclick="selectLanguage('${lang.code}')"
+                                            class="py-2 px-3 rounded-lg text-left text-[12px] font-semibold transition flex items-center justify-between ${
+                                                active
+                                                    ? 'text-phBlue font-extrabold bg-blue-50/80'
+                                                    : 'text-slate-700 hover:bg-slate-50'
+                                            }">
+                                            <span>${lang.label}</span>
+                                            ${active ? '<span class="text-phBlue font-extrabold">✓</span>' : ''}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-100 pt-4">
+                            <div class="text-sm font-extrabold text-slate-900 mb-3">More languages</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                ${moreLanguages.map(lang => {
+                                    const active = state.language === lang.code;
+                                    return `
+                                        <button type="button" onclick="selectLanguage('${lang.code}')"
+                                            class="py-2 px-3 rounded-lg text-left text-[12px] font-semibold transition flex items-center justify-between ${
+                                                active
+                                                    ? 'text-phBlue font-extrabold bg-blue-50/80'
+                                                    : 'text-slate-700 hover:bg-slate-50'
+                                            }">
+                                            <span>${lang.label}</span>
+                                            ${active ? '<span class="text-phBlue font-extrabold">✓</span>' : ''}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <div>
+                        <div class="text-sm font-extrabold text-slate-900 mb-3">Select Currency</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            ${currencyList.map(c => {
+                                const active = state.currency === c.code;
+                                return `
+                                    <button type="button" onclick="selectCurrency('${c.code}')"
+                                        class="py-2.5 px-3 rounded-lg text-left text-[12px] transition flex items-center justify-between ${
+                                            active
+                                                ? 'text-phBlue font-extrabold bg-blue-50/80'
+                                                : 'text-slate-700 hover:bg-slate-50 font-semibold'
+                                        }">
+                                        <div>
+                                            <span class="font-extrabold">${c.code}</span>
+                                            <span class="text-slate-400 ml-1">${c.symbol.trim()}</span>
+                                            <div class="text-[11px] text-slate-500 font-normal">${c.name}</div>
+                                        </div>
+                                        ${active ? '<span class="text-phBlue font-extrabold">✓</span>' : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function applyLocalization() {
+            const allLangs = [...suggestedLanguages, ...moreLanguages];
+            const foundLang = allLangs.find(l => l.code === state.language) || { short: 'EN' };
+            const headerTxt = document.getElementById('localeHeaderText');
+            if (headerTxt) {
+                headerTxt.textContent = `${foundLang.short} · ${state.currency}`;
+            }
+
+            const pack = getActiveLangPack();
+            const palawanLabel = document.getElementById('palawanBannerLabel');
+            const tabLocalLabel = document.getElementById('tabLocalLabel');
+            const tabIntlLabel = document.getElementById('tabIntlLabel');
+            const liveTitle = document.getElementById('liveSnapshotTitle');
+            const receiptPrompt = document.getElementById('receiptSendPrompt');
+
+            if (palawanLabel) palawanLabel.textContent = pack.palawanBanner;
+            if (tabLocalLabel) tabLocalLabel.textContent = pack.philippines;
+            if (tabIntlLabel) tabIntlLabel.textContent = pack.international;
+            if (liveTitle) liveTitle.textContent = pack.liveSnapshot;
+            if (receiptPrompt) receiptPrompt.textContent = pack.receiptPrompt;
+
+            updateProgressUI();
+            renderStep();
+        }
+
+        function getStepsMeta() {
+            return getActiveLangPack().steps;
+        }
 
         // Exact requested order: Adult -> Senior -> Infant -> Children
         const ageCategories = [
@@ -1203,7 +1485,7 @@
             const toploadGroup = document.getElementById('jeepToploadPassengers');
             const kickedLayer = document.getElementById('jeepKickedFlyLayer');
             const toploadBadge = document.getElementById('toploadCounterBadge');
-            const totalSteps = stepsMeta.length;
+            const totalSteps = getStepsMeta().length;
 
             if (stationLayer) {
                 let html = '';
@@ -1862,7 +2144,7 @@
                             Welcome to <span class="text-phBlue">Alvir's</span> <span class="text-phRed">Trip Planner!</span>
                         </h2>
                         <p class="text-xs sm:text-base font-medium text-slate-600 mt-3 leading-relaxed">
-                            Customize your dream Philippine or international itinerary in under 2 minutes—complete with room assignments, transparent rates, and an instant summary receipt.
+                            Customize your dream Philippine or international itinerary in under 2 minutes—complete with room assignments, transparent rates, and an instant quotation receipt to send directly to Alvir.
                         </p>
                     </div>
 
@@ -1876,8 +2158,8 @@
                             <div class="text-xs font-semibold text-slate-600 mt-1">Exact age breakdown and room-by-room guest assignment.</div>
                         </div>
                         <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-2xs">
-                            <div class="text-xs font-extrabold text-phRed uppercase tracking-wider">3. Instant Summary</div>
-                            <div class="text-xs font-semibold text-slate-600 mt-1">One-tap receipt ready to screenshot and send directly to Alvir.</div>
+                            <div class="text-xs font-extrabold text-phRed uppercase tracking-wider">3. Instant Quotation</div>
+                            <div class="text-xs font-semibold text-slate-600 mt-1">One-tap receipt ready to screenshot and send to Alvir for your rates.</div>
                         </div>
                     </div>
 
@@ -2105,7 +2387,8 @@
         }
 
         function updateProgressUI() {
-            const totalSteps = stepsMeta.length;
+            const steps = getStepsMeta();
+            const totalSteps = steps.length;
             const pct = Math.min(100, Math.round(((state.currentStep + 1) / totalSteps) * 100));
             const jeepLeft = Math.min(82, 11 + (state.currentStep / (totalSteps - 1)) * 73);
 
@@ -2134,14 +2417,14 @@
             }
 
             const durLabel = state.duration === 'Custom' ? `${state.customDays}D${state.customNights}N` : state.duration;
-            const budLabel = state.budget === 'Custom' ? (state.customBudget.trim() || 'Custom Budget') : state.budget;
+            const budLabel = getCurrentBudgetDisplay();
             if (livePill) {
                 livePill.textContent = `${state.pax} Pax · ${state.rooms} Rm · ${durLabel} · ${budLabel}`;
             }
 
             const strip = document.getElementById('stepStrip');
             if (strip) {
-                strip.innerHTML = stepsMeta.map((s, idx) => {
+                strip.innerHTML = steps.map((s, idx) => {
                     const active = idx === state.currentStep;
                     const done = idx < state.currentStep;
                     return `
@@ -2373,8 +2656,10 @@
         function renderStep() {
             const card = document.getElementById('stepCard');
             if (!card) return;
+            const pack = getActiveLangPack();
+            const steps = pack.steps;
             const step = state.currentStep;
-            const meta = stepsMeta[step];
+            const meta = steps[step];
 
             let bodyHtml = '';
 
@@ -2394,7 +2679,7 @@
                                     <polygon points="0,0 17,12 0,24" fill="#FFFFFF"/>
                                     <circle cx="6" cy="12" r="2.8" fill="#FCD116"/>
                                 </svg>
-                                <span>Philippines</span>
+                                <span>${pack.philippines}</span>
                             </button>
                             <button type="button" onclick="setDestinationTab('intl')"
                                 class="flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition ${
@@ -2402,7 +2687,7 @@
                                         ? 'bg-phRed text-white shadow-xs'
                                         : 'text-slate-600 hover:text-slate-900'
                                 }">
-                                ✈️ International
+                                ${pack.international}
                             </button>
                         </div>
 
@@ -2838,33 +3123,42 @@
                     </div>
                 `;
             } else if (step === 7) {
-                const budgets = [
-                    '₱3,000 - ₱4,999',
-                    '₱5,000 - ₱6,000',
-                    '₱6,001 - ₱10,000',
-                    '₱10,001 - ₱15,000',
-                    '₱15,001 - ₱20,000',
-                    '₱20,001+',
-                    'Custom'
-                ];
+                const activeCur = getActiveCurrencyObj();
                 bodyHtml = `
                     <div class="space-y-3">
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                            ${budgets.map(b => `
-                                <button type="button" onclick="state.budget='${b}'; updateProgressUI(); renderStep();"
-                                    class="py-3 px-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold transition ${
-                                        state.budget === b
-                                            ? 'border-phBlue bg-phBlue text-white shadow-xs'
-                                            : 'border-slate-200 bg-white text-slate-800 hover:border-blue-300'
-                                    }">
-                                    ${b}
-                                </button>
-                            `).join('')}
+                        <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
+                            <span>Showing rates in <strong class="text-phBlue">${activeCur.code} (${activeCur.symbol.trim()})</strong></span>
+                            <button type="button" onclick="openLocaleModal('currency')" class="text-phBlue underline font-extrabold">
+                                Change Currency
+                            </button>
                         </div>
-                        ${state.budget === 'Custom' ? `
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                            ${budgetTiersPHP.map((_, idx) => {
+                                const selected = !state.isCustomBudget && state.budgetIndex === idx;
+                                return `
+                                    <button type="button" onclick="state.isCustomBudget=false; state.budgetIndex=${idx}; updateProgressUI(); renderStep();"
+                                        class="py-3 px-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold transition ${
+                                            selected
+                                                ? 'border-phBlue bg-phBlue text-white shadow-xs'
+                                                : 'border-slate-200 bg-white text-slate-800 hover:border-blue-300'
+                                        }">
+                                        ${getFormattedBudgetLabel(idx)}
+                                    </button>
+                                `;
+                            }).join('')}
+                            <button type="button" onclick="state.isCustomBudget=true; updateProgressUI(); renderStep();"
+                                class="py-3 px-3 rounded-2xl border-2 text-xs sm:text-sm font-extrabold transition ${
+                                    state.isCustomBudget
+                                        ? 'border-phBlue bg-phBlue text-white shadow-xs'
+                                        : 'border-slate-200 bg-white text-slate-800 hover:border-blue-300'
+                                }">
+                                Custom
+                            </button>
+                        </div>
+                        ${state.isCustomBudget ? `
                             <input type="text" value="${state.customBudget}"
                                 oninput="state.customBudget = this.value; updateProgressUI();"
-                                placeholder="Enter target budget per pax (e.g. ₱8,500/pax)..."
+                                placeholder="Enter target budget per pax (e.g. ${activeCur.symbol.trim()}8,500/pax)..."
                                 class="w-full px-3.5 py-2.5 rounded-xl border-2 border-phBlue bg-white text-sm font-bold">
                         ` : ''}
                     </div>
@@ -2956,7 +3250,7 @@
                 const sources = ['Facebook', 'TikTok', 'Instagram', 'Referred by a Friend', 'Repeat Client'];
                 const destName = getResolvedDestination();
                 const durLabel = state.duration === 'Custom' ? `${state.customDays}D${state.customNights}N` : state.duration;
-                const budLabel = state.budget === 'Custom' ? (state.customBudget.trim() || 'Custom Budget') : state.budget;
+                const budLabel = getCurrentBudgetDisplay();
 
                 bodyHtml = `
                     <div class="space-y-3.5">
@@ -2964,7 +3258,7 @@
                             <div><span class="text-slate-500 font-semibold">Destination:</span> <strong class="text-slate-900">${destName}</strong></div>
                             <div><span class="text-slate-500 font-semibold">Duration:</span> <strong class="text-slate-900">${durLabel}</strong></div>
                             <div><span class="text-slate-500 font-semibold">Group:</span> <strong class="text-slate-900">${state.pax} Pax (${formatAgeBreakdownSummary()})</strong></div>
-                            <div><span class="text-slate-500 font-semibold">Budget:</span> <strong class="text-phBlue">${budLabel}</strong></div>
+                            <div><span class="text-slate-500 font-semibold">Budget (${state.currency}):</span> <strong class="text-phBlue">${budLabel}</strong></div>
                         </div>
 
                         <div>
@@ -2994,7 +3288,7 @@
                         </div>
 
                         <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-amber-950">All set! Generate your official assessment receipt now.</span>
+                            <span class="text-xs font-bold text-amber-950">All set! Generate your quotation request receipt &amp; send it to Alvir for your rates.</span>
                             <button type="button" onclick="openTermsModal()"
                                 class="px-4 py-2 rounded-xl bg-phRed hover:bg-phRedDark text-white font-extrabold text-xs shadow-xs shrink-0 transition">
                                 Generate Receipt 🎉
@@ -3013,12 +3307,12 @@
                     <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-slate-100">
                         <div>
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-phRed">
-                                Step ${step + 1} of ${stepsMeta.length}
+                                Step ${step + 1} of ${steps.length}
                             </span>
                             <h2 class="signboard-title text-xl sm:text-2xl text-slate-900 mt-0.5">${meta.title}</h2>
                         </div>
                         <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700 font-mono text-xs font-bold">
-                            ${step + 1}/${stepsMeta.length}
+                            ${step + 1}/${steps.length}
                         </span>
                     </div>
 
@@ -3028,18 +3322,18 @@
                 <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between gap-2">
                     <button type="button" onclick="prevStep()" ${step === 0 ? 'disabled' : ''}
                         class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-extrabold text-slate-700 hover:bg-slate-100 disabled:opacity-35 transition">
-                        ← Previous
+                        ${pack.prevBtn}
                     </button>
 
-                    ${step < stepsMeta.length - 1 ? `
+                    ${step < steps.length - 1 ? `
                         <button type="button" onclick="nextStep()" ${disableNext ? 'disabled' : ''}
                             class="px-5 py-2.5 rounded-xl bg-phBlue hover:bg-phBlueDark text-white font-extrabold text-xs sm:text-sm shadow-xs disabled:opacity-40 disabled:cursor-not-allowed transition">
-                            Next Step →
+                            ${pack.nextBtn}
                         </button>
                     ` : `
                         <button type="button" onclick="openTermsModal()"
                             class="px-5 py-2.5 rounded-xl bg-phRed hover:bg-phRedDark text-white font-extrabold text-xs sm:text-sm shadow-xs transition">
-                            Review Terms &amp; Finish 🎉
+                            ${pack.finishBtn}
                         </button>
                     `}
                 </div>
@@ -3047,7 +3341,8 @@
         }
 
         function goToStep(idx) {
-            const target = Math.max(0, Math.min(stepsMeta.length - 1, idx));
+            const totalSteps = getStepsMeta().length;
+            const target = Math.max(0, Math.min(totalSteps - 1, idx));
             if (target > 3 && !isStep3Valid()) return;
             if (target > 4 && !isStep4RoomsValid()) return;
 
@@ -3063,6 +3358,7 @@
         }
 
         function nextStep() {
+            const totalSteps = getStepsMeta().length;
             if (state.currentStep === 0 && !state.isOtherDestination && !state.destination) {
                 state.destination = state.destinationTab === 'local' ? 'Coron, Palawan' : 'Taipei, Taiwan';
             }
@@ -3072,11 +3368,11 @@
             if (state.currentStep === 4 && !isStep4RoomsValid()) {
                 return;
             }
-            if (state.currentStep < stepsMeta.length - 1) {
+            if (state.currentStep < totalSteps - 1) {
                 state.currentStep += 1;
                 state.lastBoardedIdx = state.currentStep;
                 playBoardSound();
-                if (state.currentStep === stepsMeta.length - 1) {
+                if (state.currentStep === totalSteps - 1) {
                     playRandomJeepHorn();
                 }
                 updateProgressUI();
@@ -3136,9 +3432,7 @@
             const occStr = state.occasion === 'Other'
                 ? (state.customOccasion.trim() || 'Special Trip')
                 : state.occasion;
-            const budStr = state.budget === 'Custom'
-                ? (state.customBudget.trim() || 'Custom Budget')
-                : state.budget;
+            const budStr = `${getCurrentBudgetDisplay()} (${state.currency})`;
             const incList = [...state.inclusions];
             if (state.customInclusion.trim()) incList.push(state.customInclusion.trim());
             const originStr = state.departureAirport === 'Other'
@@ -3166,7 +3460,7 @@
             `).join('');
 
             if (captionEl) {
-                captionEl.textContent = `🎉 Maraming salamat! Your whole travel squad is celebrating your ${getResolvedDestination()} trip!`;
+                captionEl.textContent = `🎉 Maraming salamat! Send this quotation summary to Alvir to receive your custom ${getResolvedDestination()} rates!`;
             }
         }
 
@@ -3221,7 +3515,7 @@
         function copySummary() {
             const data = buildReceiptData();
             const text = [
-                `ALVIR'S TRIP PLANNER - ASSESSMENT SUMMARY`,
+                `ALVIR'S TRIP PLANNER - QUOTATION REQUEST`,
                 `Destination: ${data.dest}`,
                 `Duration: ${data.durStr}`,
                 `Dates: ${data.dateStr}`,
@@ -3237,7 +3531,7 @@
 
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(text).then(() => {
-                    alert('Summary copied! Paste and send it directly to Alvir.');
+                    alert('Quotation summary copied! Paste and send it directly to Alvir for your rates.');
                 });
             }
         }
@@ -3245,8 +3539,7 @@
         // --- Initial Boot ---
         renderOnboarding();
         renderShowcase();
-        updateProgressUI();
-        renderStep();
+        applyLocalization();
     </script>
 </body>
 </html>
