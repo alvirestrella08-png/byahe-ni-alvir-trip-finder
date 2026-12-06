@@ -2207,7 +2207,6 @@
 
             state.ageCounts[key] = current + delta;
 
-            // Keep Total Pax at least equal to classified total if client taps + directly on age brackets while pax is lower
             const newTotal = getAgeTotal();
             if (delta > 0 && state.pax < newTotal) {
                 state.pax = newTotal;
@@ -2225,7 +2224,6 @@
             if (state.roomAssignments.length > state.rooms) {
                 state.roomAssignments = state.roomAssignments.slice(0, state.rooms);
             }
-            // Clamp per-category assigned totals if ageCounts decreased
             ageCategories.forEach(cat => {
                 const maxAllowed = state.ageCounts[cat.key] || 0;
                 let assigned = getAssignedForCategory(cat.key);
@@ -2274,17 +2272,14 @@
             renderStep();
         }
 
-        // Balanced round-robin auto-assignment across all rooms
         function autoBalanceRooms() {
             syncRoomAssignmentArray();
-            // Reset all rooms to 0 first
             state.roomAssignments.forEach(rm => {
                 ageCategories.forEach(cat => {
                     rm[cat.key] = 0;
                 });
             });
 
-            // Distribute each category evenly across rooms
             let roomCursor = 0;
             ageCategories.forEach(cat => {
                 const count = state.ageCounts[cat.key] || 0;
@@ -2633,7 +2628,6 @@
                     </div>
                 `;
             } else if (step === 3) {
-                // Step 4: Default 0, clickable + and - buttons, strict match rule before Next
                 const totalClassified = getAgeTotal();
                 const isMatched = isStep3Valid();
                 const diff = state.pax - totalClassified;
@@ -2702,7 +2696,6 @@
                     </div>
                 `;
             } else if (step === 4) {
-                // Step 5: Rooms (-, number, + only; no 1rm-6rms preset tabs) + Balanced Auto-Assign + Match Rule
                 syncRoomAssignmentArray();
                 const roomsValid = isStep4RoomsValid();
                 const totalAssigned = getTotalAssignedInRooms();
@@ -3055,7 +3048,6 @@
 
         function goToStep(idx) {
             const target = Math.max(0, Math.min(stepsMeta.length - 1, idx));
-            // Enforce validation rules if trying to jump forward past Step 4 or Step 5
             if (target > 3 && !isStep3Valid()) return;
             if (target > 4 && !isStep4RoomsValid()) return;
 
