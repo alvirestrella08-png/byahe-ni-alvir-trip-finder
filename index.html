@@ -238,6 +238,12 @@
             100% { opacity: 0; transform: translateY(42px) rotate(140deg); }
         }
         .confetti-piece { animation: confettiDrift 2s ease-out infinite; }
+
+        .cal-cell {
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
     </style>
 </head>
 <body class="min-h-[100dvh] w-full flex flex-col font-sans overflow-x-hidden">
@@ -250,7 +256,6 @@
     <!-- Klook-Style Language & Currency Switcher Modal -->
     <div id="localeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeLocaleModal()">
         <div class="modal-pop w-full max-w-xl rounded-2xl overflow-hidden bg-white text-slate-900 shadow-2xl border border-slate-200">
-            <!-- Tabs Header (Klook Style) -->
             <div class="px-6 pt-4 border-b border-slate-200 flex items-center justify-between">
                 <div class="flex items-center gap-6">
                     <button type="button" id="localeTabLang" onclick="switchLocaleTab('language')"
@@ -266,8 +271,6 @@
                     ✕
                 </button>
             </div>
-
-            <!-- Modal Body -->
             <div id="localeModalBody" class="p-6 max-h-[65vh] overflow-y-auto thin-scroll"></div>
         </div>
     </div>
@@ -355,7 +358,6 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
-                <!-- Klook-Size Language & Currency Trigger Button (12px font) -->
                 <button type="button" id="localeTriggerBtn" onclick="openLocaleModal('language')"
                     class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 border border-slate-200 text-[12px] font-semibold text-slate-700 flex items-center gap-1.5 transition"
                     title="Language & Currency">
@@ -397,19 +399,19 @@
                 </div>
                 <div class="flex items-center gap-2">
                     <span id="toploadCounterBadge" class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-[11px]">
-                        🐾 Topload: 1/11
+                        🐾 Topload: 1/10
                     </span>
                     <button type="button" onclick="playRandomJeepHorn()" title="Busina ng Jeep!"
                         class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-phRed font-extrabold text-[11px] transition">
                         📯 Busina
                     </button>
-                    <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">9%</span>
+                    <span id="routePercentText" class="font-mono text-xs font-extrabold text-phBlue">10%</span>
                 </div>
             </div>
 
             <div class="relative h-32 sm:h-36 flex items-end pb-2 mb-2 mt-1">
                 <div class="w-full h-3.5 rounded-full bg-slate-800 border border-slate-950 overflow-hidden pr-28 relative shadow-inner">
-                    <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 9%"></div>
+                    <div id="routeProgressFill" class="h-full bg-gradient-to-r from-phBlue via-phYellow to-phRed transition-all duration-500" style="width: 10%"></div>
                 </div>
 
                 <div id="stationAnimalsLayer" class="absolute inset-x-0 bottom-4 h-14 pointer-events-none z-10"></div>
@@ -667,6 +669,8 @@
     </div>
 
     <script>
+        const nowInit = new Date();
+
         const state = {
             currentStep: 0,
             // Localization (Default: English & PHP)
@@ -679,16 +683,20 @@
             destination: '',
             isOtherDestination: false,
             customDestination: '',
-            // Step 1: Duration
+            // Step 1: Combined Two-Month Drag Calendar + Duration (Days & Nights)
+            calViewYear: nowInit.getFullYear(),
+            calViewMonth: nowInit.getMonth(),
+            isDraggingCalendar: false,
+            dragAnchorDate: '',
+            hoverDate: '',
             duration: '4D3N',
             customDays: 4,
             customNights: 3,
-            // Step 2: Travel Dates
             dateFlexible: false,
             startDate: '',
             endDate: '',
             flexibleWithWeekdays: true,
-            // Step 3: Total Pax + Exact Age Classification Breakdown
+            // Step 2: Total Pax + Exact Age Classification Breakdown
             pax: 0,
             ageCounts: {
                 adult: 0,
@@ -696,12 +704,12 @@
                 infant: 0,
                 child: 0
             },
-            // Step 4: Rooms & Room Assignment
+            // Step 3: Rooms & Room Assignment
             rooms: 1,
             roomAssignments: [
                 { adult: 0, senior: 0, infant: 0, child: 0 }
             ],
-            // Step 5-8
+            // Step 4-7
             accommodation: 'Budget Hotel / Inn',
             customAccommodation: '',
             occasion: 'Just Exploring / Barkada',
@@ -711,11 +719,11 @@
             customBudget: '',
             inclusions: ['Hotel / Accommodation', 'Airport / Port Transfers'],
             customInclusion: '',
-            // Step 9: Preferred Flights
+            // Step 8: Preferred Flights
             departureAirport: 'Manila (MNL)',
             customAirport: '',
             budgetAirlineOk: 'Yes',
-            // Step 10: Review
+            // Step 9: Review
             referralSource: 'Facebook',
             referrerName: '',
             termsAgreed: false,
@@ -730,6 +738,240 @@
             lastBoardedIdx: -1,
             kickedAnimal: null
         };
+
+        // --- Calendar Date Utilities & Drag/Click Range Engine ---
+        function toDateISO(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseDateISO(isoStr) {
+            if (!isoStr) return null;
+            const parts = isoStr.split('-').map(Number);
+            if (parts.length !== 3) return null;
+            return new Date(parts[0], parts[1] - 1, parts[2]);
+        }
+
+        function addDaysISO(isoStr, daysToAdd) {
+            const dt = parseDateISO(isoStr);
+            if (!dt) return '';
+            dt.setDate(dt.getDate() + daysToAdd);
+            return toDateISO(dt);
+        }
+
+        function diffDaysISO(startISO, endISO) {
+            const s = parseDateISO(startISO);
+            const e = parseDateISO(endISO);
+            if (!s || !e) return 0;
+            return Math.round((e - s) / 86400000);
+        }
+
+        function formatHumanDate(isoStr) {
+            const dt = parseDateISO(isoStr);
+            if (!dt) return '';
+            return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function formatShortDate(isoStr) {
+            const dt = parseDateISO(isoStr);
+            if (!dt) return '';
+            return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        }
+
+        function syncDurationFromDates() {
+            if (!state.startDate) return;
+            const end = state.endDate || state.startDate;
+            const nights = Math.max(0, diffDaysISO(state.startDate, end));
+            const days = nights + 1;
+            const code = `${days}D${nights}N`;
+            const presets = ['2D1N', '3D2N', '4D3N', '5D4N', '6D5N', '7D6N'];
+            if (presets.includes(code)) {
+                state.duration = code;
+            } else {
+                state.duration = 'Custom';
+            }
+            state.customDays = days;
+            state.customNights = nights;
+        }
+
+        function getResolvedDurationLabel() {
+            if (state.duration === 'Custom') {
+                return `${state.customDays}D${state.customNights}N`;
+            }
+            return state.duration;
+        }
+
+        function getResolvedDurationFull() {
+            const days = state.duration === 'Custom'
+                ? state.customDays
+                : parseInt(state.duration.split('D')[0], 10);
+            const nights = state.duration === 'Custom'
+                ? state.customNights
+                : parseInt(state.duration.split('D')[1], 10);
+            return `${days} ${days === 1 ? 'Day' : 'Days'}, ${nights} ${nights === 1 ? 'Night' : 'Nights'} (${days}D${nights}N)`;
+        }
+
+        function selectQuickDurationPill(durCode) {
+            state.duration = durCode;
+            if (durCode !== 'Custom') {
+                const days = parseInt(durCode.split('D')[0], 10);
+                const nights = parseInt(durCode.split('D')[1], 10);
+                state.customDays = days;
+                state.customNights = nights;
+                if (!state.dateFlexible && state.startDate) {
+                    state.endDate = addDaysISO(state.startDate, nights);
+                }
+            } else if (!state.dateFlexible && state.startDate) {
+                state.endDate = addDaysISO(state.startDate, state.customNights);
+            }
+            updateProgressUI();
+            renderStep();
+        }
+
+        function shiftCalendarMonths(delta) {
+            const base = new Date(state.calViewYear, state.calViewMonth + delta, 1);
+            const minMonth = new Date(nowInit.getFullYear(), nowInit.getMonth(), 1);
+            if (base < minMonth) return;
+            state.calViewYear = base.getFullYear();
+            state.calViewMonth = base.getMonth();
+            renderStep();
+        }
+
+        function handleCalPointerDown(isoStr) {
+            state.dateFlexible = false;
+            if (!state.isDraggingCalendar && state.startDate && !state.endDate && isoStr !== state.startDate) {
+                // Second click completes range on tap/mobile
+                if (isoStr < state.startDate) {
+                    state.endDate = state.startDate;
+                    state.startDate = isoStr;
+                } else {
+                    state.endDate = isoStr;
+                }
+                state.hoverDate = '';
+                syncDurationFromDates();
+                updateProgressUI();
+                renderStep();
+                return;
+            }
+
+            state.isDraggingCalendar = true;
+            state.dragAnchorDate = isoStr;
+            state.startDate = isoStr;
+            state.endDate = '';
+            state.hoverDate = isoStr;
+            renderStep();
+        }
+
+        function handleCalPointerEnter(isoStr) {
+            if (!state.isDraggingCalendar || !state.dragAnchorDate) return;
+            if (state.hoverDate === isoStr) return;
+            state.hoverDate = isoStr;
+            if (isoStr < state.dragAnchorDate) {
+                state.startDate = isoStr;
+                state.endDate = state.dragAnchorDate;
+            } else {
+                state.startDate = state.dragAnchorDate;
+                state.endDate = isoStr;
+            }
+            syncDurationFromDates();
+            updateProgressUI();
+            renderStep();
+        }
+
+        document.addEventListener('pointerup', () => {
+            if (state.isDraggingCalendar) {
+                state.isDraggingCalendar = false;
+                if (state.startDate && !state.endDate) {
+                    // Single tap started; allow second tap OR keep 1D0N until second tap
+                    syncDurationFromDates();
+                } else if (state.startDate && state.endDate) {
+                    syncDurationFromDates();
+                }
+                state.hoverDate = '';
+                updateProgressUI();
+                if (state.currentStep === 1) renderStep();
+            }
+        });
+
+        function clearSelectedDates() {
+            state.startDate = '';
+            state.endDate = '';
+            state.hoverDate = '';
+            state.dragAnchorDate = '';
+            state.isDraggingCalendar = false;
+            updateProgressUI();
+            renderStep();
+        }
+
+        function buildSingleMonthHtml(year, month, todayISO) {
+            const monthTitle = new Date(year, month, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            const firstWeekday = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const weekHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+            const rangeStart = state.startDate;
+            const rangeEnd = state.endDate || state.startDate;
+
+            let cellsHtml = '';
+            for (let empty = 0; empty < firstWeekday; empty++) {
+                cellsHtml += `<div class="h-10"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const isPast = iso < todayISO;
+                const weekday = (firstWeekday + d - 1) % 7;
+                const isSunday = weekday === 0;
+                const isStart = rangeStart && iso === rangeStart;
+                const isEnd = rangeEnd && iso === rangeEnd;
+                const isInBetween = rangeStart && rangeEnd && iso > rangeStart && iso < rangeEnd;
+
+                if (isPast) {
+                    cellsHtml += `
+                        <div class="h-10 flex items-center justify-center text-xs sm:text-sm font-semibold text-slate-300 select-none">
+                            ${d}
+                        </div>
+                    `;
+                } else {
+                    let cellClasses = 'cal-cell h-10 flex flex-col items-center justify-center text-xs sm:text-sm font-bold cursor-pointer transition relative ';
+                    if (isStart || isEnd) {
+                        cellClasses += 'bg-phBlue text-white font-extrabold rounded-xl shadow-xs z-10 ';
+                    } else if (isInBetween) {
+                        cellClasses += 'bg-blue-100/90 text-phBlueDark font-extrabold ';
+                    } else {
+                        cellClasses += (isSunday ? 'text-phRed ' : 'text-slate-800 ') + 'hover:bg-blue-50 rounded-xl ';
+                    }
+
+                    cellsHtml += `
+                        <div onpointerdown="handleCalPointerDown('${iso}')"
+                             onpointerenter="handleCalPointerEnter('${iso}')"
+                             class="${cellClasses}">
+                            <span>${d}</span>
+                            ${isStart ? `<span class="text-[8px] leading-none uppercase tracking-tighter text-phYellow font-extrabold">Start</span>` : ''}
+                            ${!isStart && isEnd ? `<span class="text-[8px] leading-none uppercase tracking-tighter text-phYellow font-extrabold">End</span>` : ''}
+                        </div>
+                    `;
+                }
+            }
+
+            return `
+                <div class="flex-1 min-w-0">
+                    <div class="text-center font-extrabold text-sm sm:text-base text-slate-900 pb-2.5 border-b border-slate-100">
+                        ${monthTitle}
+                    </div>
+                    <div class="grid grid-cols-7 text-center py-2 text-[11px] font-extrabold">
+                        ${weekHeaders.map((w, idx) => `
+                            <div class="${idx === 0 ? 'text-phRed' : 'text-slate-500'}">${w}</div>
+                        `).join('')}
+                    </div>
+                    <div class="grid grid-cols-7 gap-y-1">
+                        ${cellsHtml}
+                    </div>
+                </div>
+            `;
+        }
 
         // --- Klook-Style Language & Currency Configuration ---
         const suggestedLanguages = [
@@ -789,8 +1031,7 @@
                 receiptPrompt: '📸 Screenshot this receipt & send it to Alvir for your personalized rates!',
                 steps: [
                     { short: 'Destination', title: 'Where do you want to go?' },
-                    { short: 'Duration', title: 'How many days & nights?' },
-                    { short: 'Dates', title: 'When is your target travel date?' },
+                    { short: 'Dates & Days', title: 'Select travel dates & duration' },
                     { short: 'Travelers', title: 'Total travelers & age classification?' },
                     { short: 'Rooms', title: 'How many rooms & room assignment?' },
                     { short: 'Stay', title: 'Preferred accommodation type?' },
@@ -812,8 +1053,7 @@
                 receiptPrompt: '📸 I-screenshot ang resibo na ito at i-send kay Alvir para ma-send ang personalized rates mo!',
                 steps: [
                     { short: 'Destinasyon', title: 'Saan mo gustong pumunta?' },
-                    { short: 'Tagal', title: 'Ilang araw at gabi ang byahe?' },
-                    { short: 'Petsa', title: 'Kailan ang target travel date mo?' },
+                    { short: 'Petsa at Tagal', title: 'Piliin ang petsa at ilang araw/gabi' },
                     { short: 'Kasama', title: 'Ilang travelers at edad ng bawat isa?' },
                     { short: 'Kwarto', title: 'Ilang kwarto at hati-hati ng guests?' },
                     { short: 'Hotel', title: 'Anong klaseng accommodation ang gusto mo?' },
@@ -2416,10 +2656,13 @@
                 else celeb.classList.add('hidden');
             }
 
-            const durLabel = state.duration === 'Custom' ? `${state.customDays}D${state.customNights}N` : state.duration;
+            const durLabel = getResolvedDurationLabel();
+            const dateTag = (!state.dateFlexible && state.startDate)
+                ? ` (${formatShortDate(state.startDate)}${state.endDate && state.endDate !== state.startDate ? '–' + formatShortDate(state.endDate) : ''})`
+                : '';
             const budLabel = getCurrentBudgetDisplay();
             if (livePill) {
-                livePill.textContent = `${state.pax} Pax · ${state.rooms} Rm · ${durLabel} · ${budLabel}`;
+                livePill.textContent = `${state.pax} Pax · ${state.rooms} Rm · ${durLabel}${dateTag} · ${budLabel}`;
             }
 
             const strip = document.getElementById('stepStrip');
@@ -2449,18 +2692,15 @@
         function checkWeekendSelected() {
             const dates = [state.startDate, state.endDate].filter(Boolean);
             for (const dStr of dates) {
-                const parts = dStr.split('-').map(Number);
-                if (parts.length === 3) {
-                    const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+                const dt = parseDateISO(dStr);
+                if (dt) {
                     const day = dt.getDay();
                     if (day === 0 || day === 6) return true;
                 }
             }
             if (state.startDate && state.endDate) {
-                const s = state.startDate.split('-').map(Number);
-                const e = state.endDate.split('-').map(Number);
-                const start = new Date(s[0], s[1] - 1, s[2]);
-                const end = new Date(e[0], e[1] - 1, e[2]);
+                const start = parseDateISO(state.startDate);
+                const end = parseDateISO(state.endDate);
                 const cursor = new Date(start);
                 let guard = 0;
                 while (cursor <= end && guard < 31) {
@@ -2533,11 +2773,11 @@
             return ageCategories.reduce((sum, cat) => sum + getAssignedForCategory(cat.key), 0);
         }
 
-        function isStep3Valid() {
+        function isStepTravelersValid() {
             return state.pax > 0 && getAgeTotal() === state.pax;
         }
 
-        function isStep4RoomsValid() {
+        function isStepRoomsValid() {
             if (state.rooms <= 1) return true;
             return ageCategories.every(cat => getAssignedForCategory(cat.key) === (state.ageCounts[cat.key] || 0));
         }
@@ -2652,7 +2892,7 @@
             renderStep();
         }
 
-        // --- Render All 11 Interactive Steps ---
+        // --- Render All 10 Interactive Steps ---
         function renderStep() {
             const card = document.getElementById('stepCard');
             if (!card) return;
@@ -2664,6 +2904,7 @@
             let bodyHtml = '';
 
             if (step === 0) {
+                // Step 0: Destination
                 bodyHtml = `
                     <div class="space-y-4">
                         <div class="flex items-center gap-2 p-1 rounded-2xl bg-slate-100 border border-slate-200">
@@ -2800,87 +3041,139 @@
                     </div>
                 `;
             } else if (step === 1) {
+                // Step 1: Two-Month Drag Calendar + Auto Days & Nights
                 const durations = ['2D1N', '3D2N', '4D3N', '5D4N', '6D5N', '7D6N', 'Custom'];
+                const todayISO = toDateISO(nowInit);
+                const m1Year = state.calViewYear;
+                const m1Month = state.calViewMonth;
+                const m2Date = new Date(m1Year, m1Month + 1, 1);
+                const m2Year = m2Date.getFullYear();
+                const m2Month = m2Date.getMonth();
+
+                const canGoPrevMonth = new Date(m1Year, m1Month, 1) > new Date(nowInit.getFullYear(), nowInit.getMonth(), 1);
+                const isWeekend = !state.dateFlexible && checkWeekendSelected();
+
+                const hasDates = !state.dateFlexible && Boolean(state.startDate);
+                const effectiveEnd = state.endDate || state.startDate;
+                const selectedSummaryText = hasDates
+                    ? `${formatHumanDate(state.startDate)}${effectiveEnd && effectiveEnd !== state.startDate ? ' → ' + formatHumanDate(effectiveEnd) : ''}`
+                    : (state.dateFlexible ? 'Flexible Travel Window' : 'Drag or tap dates below');
+
                 bodyHtml = `
-                    <div class="space-y-4">
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                            ${durations.map(d => `
-                                <button type="button" onclick="state.duration='${d}'; updateProgressUI(); renderStep();"
-                                    class="py-3 px-3 rounded-2xl border-2 text-sm font-extrabold transition ${
-                                        state.duration === d
-                                            ? 'border-phBlue bg-phBlue text-white shadow-xs'
-                                            : 'border-slate-200 bg-white text-slate-800 hover:border-blue-300'
-                                    }">
-                                    ${d}
-                                </button>
-                            `).join('')}
+                    <div class="space-y-3.5">
+                        <!-- Live Selected Range + Auto Days & Nights Banner -->
+                        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-50 via-white to-amber-50 border-2 border-phBlue/25 flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider text-phBlue">
+                                    Selected Travel Schedule
+                                </div>
+                                <div class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5">
+                                    ${selectedSummaryText}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1.5 rounded-xl bg-phBlue text-white font-mono text-xs sm:text-sm font-extrabold shadow-2xs">
+                                    ${getResolvedDurationFull()}
+                                </span>
+                                ${hasDates ? `
+                                    <button type="button" onclick="clearSelectedDates()"
+                                        class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-extrabold text-slate-600">
+                                        Reset
+                                    </button>
+                                ` : ''}
+                            </div>
                         </div>
-                        ${state.duration === 'Custom' ? `
-                            <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-blue-50 border border-blue-200">
+
+                        <!-- Quick Duration Pills -->
+                        <div>
+                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+                                Quick Duration (or drag dates on calendar below)
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${durations.map(d => `
+                                    <button type="button" onclick="selectQuickDurationPill('${d}')"
+                                        class="px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition ${
+                                            state.duration === d
+                                                ? 'border-phBlue bg-phBlue text-white shadow-2xs'
+                                                : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+                                        }">
+                                        ${d}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        ${state.duration === 'Custom' && state.dateFlexible ? `
+                            <div class="grid grid-cols-2 gap-3 p-3 rounded-2xl bg-blue-50 border border-blue-200">
                                 <div>
                                     <label class="block text-[11px] font-extrabold text-phBlue mb-1">Days</label>
                                     <input type="number" min="1" max="30" value="${state.customDays}"
-                                        oninput="state.customDays = Math.max(1, parseInt(this.value)||1); updateProgressUI();"
-                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold">
+                                        oninput="state.customDays = Math.max(1, parseInt(this.value)||1); updateProgressUI(); renderStep();"
+                                        class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-extrabold text-phRed mb-1">Nights</label>
                                     <input type="number" min="0" max="29" value="${state.customNights}"
-                                        oninput="state.customNights = Math.max(0, parseInt(this.value)||0); updateProgressUI();"
-                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-extrabold">
+                                        oninput="state.customNights = Math.max(0, parseInt(this.value)||0); updateProgressUI(); renderStep();"
+                                        class="w-full px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-sm font-extrabold">
                                 </div>
                             </div>
                         ` : ''}
-                    </div>
-                `;
-            } else if (step === 2) {
-                const isWeekend = !state.dateFlexible && checkWeekendSelected();
-                bodyHtml = `
-                    <div class="space-y-4">
-                        <label class="flex items-center justify-between p-3.5 rounded-2xl border-2 cursor-pointer transition ${
-                            state.dateFlexible ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-slate-50'
+
+                        <!-- Flexible Dates Toggle -->
+                        <label class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border cursor-pointer transition ${
+                            state.dateFlexible ? 'border-phBlue bg-blue-50/70' : 'border-slate-200 bg-slate-50/80'
                         }">
                             <div>
-                                <div class="text-sm font-extrabold text-slate-900">Flexible Dates / No Exact Date Yet</div>
-                                <div class="text-xs font-medium text-slate-500">We will recommend the cheapest travel window for you</div>
+                                <div class="text-xs font-extrabold text-slate-900">Flexible Dates / No Exact Date Yet</div>
+                                <div class="text-[11px] font-medium text-slate-500">Skip calendar &amp; let Alvir recommend the lowest promo dates</div>
                             </div>
                             <input type="checkbox" ${state.dateFlexible ? 'checked' : ''}
-                                onchange="state.dateFlexible = this.checked; renderStep();"
-                                class="w-5 h-5 accent-phBlue">
+                                onchange="state.dateFlexible = this.checked; updateProgressUI(); renderStep();"
+                                class="w-4 h-4 accent-phBlue">
                         </label>
 
                         ${!state.dateFlexible ? `
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
-                                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-phBlue mb-1.5">Target Departure Date</label>
-                                    <input type="date" value="${state.startDate}"
-                                        onchange="state.startDate = this.value; renderStep();"
-                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900">
+                            <!-- Two-Month Side-by-Side Drag Calendar -->
+                            <div class="rounded-2xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs relative">
+                                <div class="flex items-center justify-between mb-2">
+                                    <button type="button" onclick="shiftCalendarMonths(-1)" ${!canGoPrevMonth ? 'disabled' : ''}
+                                        class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 font-extrabold text-sm text-slate-700 disabled:opacity-30 transition">
+                                        ‹
+                                    </button>
+                                    <span class="text-[11px] font-bold text-slate-500">
+                                        Click &amp; drag from Start Date to End Date
+                                    </span>
+                                    <button type="button" onclick="shiftCalendarMonths(1)"
+                                        class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 font-extrabold text-sm text-phBlue transition">
+                                        ›
+                                    </button>
                                 </div>
-                                <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50">
-                                    <label class="block text-[11px] font-extrabold uppercase tracking-wider text-phRed mb-1.5">Target Return Date (Optional)</label>
-                                    <input type="date" value="${state.endDate}"
-                                        onchange="state.endDate = this.value; renderStep();"
-                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900">
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:divide-x md:divide-slate-200">
+                                    <div>
+                                        ${buildSingleMonthHtml(m1Year, m1Month, todayISO)}
+                                    </div>
+                                    <div class="md:pl-4">
+                                        ${buildSingleMonthHtml(m2Year, m2Month, todayISO)}
+                                    </div>
                                 </div>
                             </div>
 
                             ${isWeekend ? `
-                                <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-400 space-y-2.5">
+                                <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 space-y-2">
                                     <div class="flex items-start gap-2">
-                                        <span class="text-lg leading-none">⚠️</span>
+                                        <span class="text-base leading-none">⚠️</span>
                                         <div>
-                                            <div class="text-xs sm:text-sm font-extrabold text-amber-950">
-                                                Weekend Dates Notice
-                                            </div>
-                                            <p class="text-xs font-medium text-amber-900 mt-0.5 leading-relaxed">
-                                                Weekend travel dates (Saturday / Sunday) usually have higher flight and hotel rates. Are you flexible with weekday schedules if ever?
+                                            <div class="text-xs font-extrabold text-amber-950">Weekend Dates Notice</div>
+                                            <p class="text-[11px] font-medium text-amber-900 mt-0.5 leading-relaxed">
+                                                Weekend dates (Sat/Sun) usually have higher flight &amp; hotel rates. Are you flexible with weekday schedules?
                                             </p>
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-2 gap-2 pt-1">
+                                    <div class="grid grid-cols-2 gap-2">
                                         <button type="button" onclick="state.flexibleWithWeekdays = true; renderStep();"
-                                            class="py-2 px-3 rounded-xl border-2 text-xs font-extrabold transition ${
+                                            class="py-1.5 px-2.5 rounded-xl border-2 text-[11px] font-extrabold transition ${
                                                 state.flexibleWithWeekdays
                                                     ? 'border-phBlue bg-phBlue text-white'
                                                     : 'border-amber-300 bg-white text-slate-800'
@@ -2888,7 +3181,7 @@
                                             ✓ Yes, Flexible with Weekdays
                                         </button>
                                         <button type="button" onclick="state.flexibleWithWeekdays = false; renderStep();"
-                                            class="py-2 px-3 rounded-xl border-2 text-xs font-extrabold transition ${
+                                            class="py-1.5 px-2.5 rounded-xl border-2 text-[11px] font-extrabold transition ${
                                                 !state.flexibleWithWeekdays
                                                     ? 'border-phRed bg-phRed text-white'
                                                     : 'border-amber-300 bg-white text-slate-800'
@@ -2898,8 +3191,8 @@
                                     </div>
                                 </div>
                             ` : `
-                                <label class="flex items-center justify-between p-3 rounded-2xl border border-slate-200 bg-white cursor-pointer">
-                                    <span class="text-xs font-bold text-slate-700">Are you flexible with +/- 1–2 weekday adjustments for lower rates?</span>
+                                <label class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border border-slate-200 bg-white cursor-pointer">
+                                    <span class="text-xs font-bold text-slate-700">Flexible with +/- 1–2 weekday adjustments for lower rates?</span>
                                     <input type="checkbox" ${state.flexibleWithWeekdays ? 'checked' : ''}
                                         onchange="state.flexibleWithWeekdays = this.checked; renderStep();"
                                         class="w-4 h-4 accent-phBlue">
@@ -2907,14 +3200,15 @@
                             `}
                         ` : `
                             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950">
-                                ✨ Flexible mode active! Alvir will suggest off-peak promo dates with lowest airfare &amp; hotel rates.
+                                ✨ Flexible mode active! Alvir will suggest off-peak promo dates with lowest airfare &amp; hotel rates for your ${getResolvedDurationLabel()} trip.
                             </div>
                         `}
                     </div>
                 `;
-            } else if (step === 3) {
+            } else if (step === 2) {
+                // Step 2: Total Travelers & Age Classification
                 const totalClassified = getAgeTotal();
-                const isMatched = isStep3Valid();
+                const isMatched = isStepTravelersValid();
                 const diff = state.pax - totalClassified;
 
                 bodyHtml = `
@@ -2980,9 +3274,10 @@
                         ` : ''}
                     </div>
                 `;
-            } else if (step === 4) {
+            } else if (step === 3) {
+                // Step 3: Rooms & Room Assignment
                 syncRoomAssignmentArray();
-                const roomsValid = isStep4RoomsValid();
+                const roomsValid = isStepRoomsValid();
                 const totalAssigned = getTotalAssignedInRooms();
 
                 bodyHtml = `
@@ -3058,7 +3353,8 @@
                         `}
                     </div>
                 `;
-            } else if (step === 5) {
+            } else if (step === 4) {
+                // Step 4: Stay
                 const stays = [
                     { name: 'Budget Hotel / Inn', desc: 'Clean, private AC room with private bath' },
                     { name: '3-Star Midrange Hotel', desc: 'Great location, comfy beds, often w/ breakfast' },
@@ -3090,7 +3386,8 @@
                         ` : ''}
                     </div>
                 `;
-            } else if (step === 6) {
+            } else if (step === 5) {
+                // Step 5: Occasion
                 const occasions = [
                     'Just Exploring / Barkada',
                     'Birthday Celebration 🎂',
@@ -3122,7 +3419,8 @@
                         ` : ''}
                     </div>
                 `;
-            } else if (step === 7) {
+            } else if (step === 6) {
+                // Step 6: Budget
                 const activeCur = getActiveCurrencyObj();
                 bodyHtml = `
                     <div class="space-y-3">
@@ -3163,7 +3461,8 @@
                         ` : ''}
                     </div>
                 `;
-            } else if (step === 8) {
+            } else if (step === 7) {
+                // Step 7: Inclusions
                 const incList = [
                     'Hotel / Accommodation',
                     'Airport / Port Transfers',
@@ -3197,7 +3496,8 @@
                             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold">
                     </div>
                 `;
-            } else if (step === 9) {
+            } else if (step === 8) {
+                // Step 8: Flights
                 const airports = ['Manila (MNL)', 'Clark (CRK)', 'Other'];
                 const airlinePrefs = [
                     { val: 'Yes', title: 'Yes, Budget Airlines are okay', sub: 'Cebu Pacific, AirAsia, VietJet, Scoot, etc.' },
@@ -3246,17 +3546,23 @@
                         </div>
                     </div>
                 `;
-            } else if (step === 10) {
+            } else if (step === 9) {
+                // Step 9: Review
                 const sources = ['Facebook', 'TikTok', 'Instagram', 'Referred by a Friend', 'Repeat Client'];
                 const destName = getResolvedDestination();
-                const durLabel = state.duration === 'Custom' ? `${state.customDays}D${state.customNights}N` : state.duration;
+                const durLabel = getResolvedDurationLabel();
                 const budLabel = getCurrentBudgetDisplay();
+                const datePreview = state.dateFlexible
+                    ? 'Flexible Dates'
+                    : (state.startDate
+                        ? `${formatShortDate(state.startDate)}${state.endDate && state.endDate !== state.startDate ? ' – ' + formatShortDate(state.endDate) : ''}`
+                        : 'TBD');
 
                 bodyHtml = `
                     <div class="space-y-3.5">
                         <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 grid grid-cols-2 gap-2 text-xs">
                             <div><span class="text-slate-500 font-semibold">Destination:</span> <strong class="text-slate-900">${destName}</strong></div>
-                            <div><span class="text-slate-500 font-semibold">Duration:</span> <strong class="text-slate-900">${durLabel}</strong></div>
+                            <div><span class="text-slate-500 font-semibold">Schedule:</span> <strong class="text-slate-900">${durLabel} (${datePreview})</strong></div>
                             <div><span class="text-slate-500 font-semibold">Group:</span> <strong class="text-slate-900">${state.pax} Pax (${formatAgeBreakdownSummary()})</strong></div>
                             <div><span class="text-slate-500 font-semibold">Budget (${state.currency}):</span> <strong class="text-phBlue">${budLabel}</strong></div>
                         </div>
@@ -3299,8 +3605,8 @@
             }
 
             const disableNext =
-                (step === 3 && !isStep3Valid()) ||
-                (step === 4 && !isStep4RoomsValid());
+                (step === 2 && !isStepTravelersValid()) ||
+                (step === 3 && !isStepRoomsValid());
 
             card.innerHTML = `
                 <div>
@@ -3343,8 +3649,8 @@
         function goToStep(idx) {
             const totalSteps = getStepsMeta().length;
             const target = Math.max(0, Math.min(totalSteps - 1, idx));
-            if (target > 3 && !isStep3Valid()) return;
-            if (target > 4 && !isStep4RoomsValid()) return;
+            if (target > 2 && !isStepTravelersValid()) return;
+            if (target > 3 && !isStepRoomsValid()) return;
 
             if (target > state.currentStep) {
                 state.lastBoardedIdx = target;
@@ -3362,10 +3668,10 @@
             if (state.currentStep === 0 && !state.isOtherDestination && !state.destination) {
                 state.destination = state.destinationTab === 'local' ? 'Coron, Palawan' : 'Taipei, Taiwan';
             }
-            if (state.currentStep === 3 && !isStep3Valid()) {
+            if (state.currentStep === 2 && !isStepTravelersValid()) {
                 return;
             }
-            if (state.currentStep === 4 && !isStep4RoomsValid()) {
+            if (state.currentStep === 3 && !isStepRoomsValid()) {
                 return;
             }
             if (state.currentStep < totalSteps - 1) {
@@ -3420,10 +3726,11 @@
             const flexTag = state.dateFlexible
                 ? 'Flexible Dates (Lowest Promo Window)'
                 : (state.flexibleWithWeekdays ? 'Flexible with Weekdays' : 'Fixed Dates Only');
+            const effectiveEnd = state.endDate || state.startDate;
             const dateStr = state.dateFlexible
                 ? flexTag
-                : `${state.startDate || 'TBD'}${state.endDate ? ' to ' + state.endDate : ''} (${flexTag})`;
-            const durStr = state.duration === 'Custom' ? `${state.customDays}D${state.customNights}N` : state.duration;
+                : `${state.startDate ? formatHumanDate(state.startDate) : 'TBD'}${effectiveEnd && effectiveEnd !== state.startDate ? ' to ' + formatHumanDate(effectiveEnd) : ''} (${flexTag})`;
+            const durStr = getResolvedDurationFull();
             const ageStr = formatAgeBreakdownSummary();
             const roomStr = formatRoomAssignmentSummary();
             const stayStr = state.accommodation === 'Custom'
